@@ -43,6 +43,7 @@
 | Upgrade Yamli Mobile Pro v2.0 UI and shared engine | AI Studio | Complete | Upgraded index.html, dictionary.html, cheat-sheet.html, settings.html, support.html, sw.js, theme.js, v2-core.js, and server.js to Sahara v2.0 light/dark UI while preserving Yamli API, DeepL Worker translation, local history/bookmarks, and PWA support |
 | Perform pre-push cybersecurity audit and remediation | AI Studio | Complete | Hardened server.js headers/file-exposure blocks, Cloudflare Worker SSRF/timing-safe auth/CORS/error handling, frontend DOM XSS escaping/delegation, and external link rel=noopener |
 | Add centralized Stripe donation configuration | AI Studio | Complete | Created `/stripe-config.js` (`window.YamliStripe`) controlling all Donate CTAs (`data-donate-cta`), per-tier/frequency Payment Links, optional embedded Stripe Buy Button on `support.html`, and fallback notice |
+| Fix GitHub Pages deployment workflow | AI Studio | Complete | Fixed `.github/workflows/pages.yml` (`fatal: not a git repository` & broken `deploy` re-upload), scoped `_site/` artifact to static web files + `/assets/aistudio/screen_7392185d.png`, and removed duplicate `static.yml` |
 
 ## Handoff rules
 
