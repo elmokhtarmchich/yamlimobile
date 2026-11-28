@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const PRECACHE_NAME = `yamli-pro-core-${CACHE_VERSION}`;
 const RUNTIME_ASSETS_CACHE = `yamli-pro-assets-${CACHE_VERSION}`;
 const FONTS_CACHE = `yamli-pro-fonts-${CACHE_VERSION}`;

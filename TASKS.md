@@ -44,6 +44,7 @@
 | Perform pre-push cybersecurity audit and remediation | AI Studio | Complete | Hardened server.js headers/file-exposure blocks, Cloudflare Worker SSRF/timing-safe auth/CORS/error handling, frontend DOM XSS escaping/delegation, and external link rel=noopener |
 | Add centralized Stripe donation configuration | AI Studio | Complete | Created `/stripe-config.js` (`window.YamliStripe`) controlling all Donate CTAs (`data-donate-cta`), per-tier/frequency Payment Links, optional embedded Stripe Buy Button on `support.html`, and fallback notice |
 | Fix GitHub Pages deployment workflow | AI Studio | Complete | Fixed `.github/workflows/pages.yml` (`fatal: not a git repository` & broken `deploy` re-upload), scoped `_site/` artifact to static web files + `/assets/aistudio/screen_7392185d.png`, and removed duplicate `static.yml` |
+| Fix vertical scrolling across all pages | AI Studio | Complete | Replaced `overflow-x: hidden` and `overscroll-behavior-y: none` on `html`/`body` with `overflow-x: clip; overflow-y: visible;` across all pages and bumped `sw.js` to `v7` |
 
 ## Handoff rules
 
