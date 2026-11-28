@@ -32,3 +32,4 @@ VAPID_PUBLIC_KEY = "BL6iSz-YuFdNzbBS7rVLzmJDw0mNiNX-uKXDuPTuPoDXI6qAZiErTQ04FmuD
 # Secrets (set via wrangler secret put)
 # VAPID_PRIVATE_KEY
 # DEEPL_API_KEY
+# ADMIN_PASSWORD

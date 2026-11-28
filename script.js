@@ -135,7 +135,7 @@ function translateText(targetLang) {
   var webUrl = `https://translate.google.com/?sl=${sourceLang}&tl=${targetLang}&text=${textToTranslate}`;
 
   // Open Google Translate web in a new tab
-  window.open(webUrl, '_blank');
+  window.open(webUrl, '_blank', 'noopener,noreferrer');
   
   hideLanguagePrompt();
 }

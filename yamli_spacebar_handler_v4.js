@@ -77,10 +77,15 @@
     
     var color = type === 'error' ? '#f66' : type === 'warn' ? '#ff6' : type === 'success' ? '#0f0' : '#0ff';
     var timestamp = new Date().toLocaleTimeString();
-    var line = '<div style="color:' + color + '; margin:2px 0; border-left:2px solid ' + color + '; padding-left:5px;">' +
-               '<span style="opacity:0.6; font-size:9px;">[' + timestamp + ']</span> ' + msg + '</div>';
+    var row = document.createElement('div');
+    row.style.cssText = 'color:' + color + '; margin:2px 0; border-left:2px solid ' + color + '; padding-left:5px;';
+    var tsSpan = document.createElement('span');
+    tsSpan.style.cssText = 'opacity:0.6; font-size:9px;';
+    tsSpan.textContent = '[' + timestamp + '] ';
+    row.appendChild(tsSpan);
+    row.appendChild(document.createTextNode(String(msg == null ? '' : msg)));
     
-    output.innerHTML += line;
+    output.appendChild(row);
     output.scrollTop = output.scrollHeight;
   }
 

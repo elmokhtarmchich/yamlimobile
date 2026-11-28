@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yamli Mobile Pro - Settings &amp; Preferences | شاشة الإعدادات</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Manrope:wght@300;400;500;600;700;800&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#9fb2dd",
+            "surface": "#f9f9ff",
+            "on-primary-container": "#003a80",
+            "tertiary-fixed": "#8bf8c3",
+            "secondary-dim": "#325b4b",
+            "tertiary-dim": "#005f40",
+            "surface-bright": "#f9f9ff",
+            "on-primary": "#f9f8ff",
+            "on-tertiary-container": "#005e3f",
+            "secondary-fixed-dim": "#c0ecd8",
+            "secondary-fixed": "#cefbe6",
+            "primary": "#315da9",
+            "surface-container-low": "#f1f3ff",
+            "on-tertiary": "#e6ffee",
+            "surface-tint": "#315da9",
+            "on-primary-fixed": "#002658",
+            "surface-container": "#e9edff",
+            "secondary": "#3f6757",
+            "surface-container-highest": "#d8e2ff",
+            "surface-container-high": "#e0e8ff",
+            "inverse-primary": "#82abfc",
+            "on-secondary-fixed": "#274f40",
+            "on-tertiary-fixed": "#004930",
+            "on-secondary-container": "#3a6252",
+            "surface-variant": "#d8e2ff",
+            "outline": "#687aa3",
+            "on-surface": "#1f3256",
+            "inverse-on-surface": "#949db5",
+            "tertiary-container": "#8bf8c3",
+            "error-dim": "#70030f",
+            "on-secondary-fixed-variant": "#446c5c",
+            "surface-dim": "#ccdaff",
+            "on-tertiary-fixed-variant": "#006947",
+            "on-background": "#1f3256",
+            "primary-dim": "#22519c",
+            "error": "#ac3434",
+            "on-primary-fixed-variant": "#0a438d",
+            "inverse-surface": "#050e20",
+            "primary-fixed": "#a4c1ff",
+            "on-error-container": "#65000b",
+            "tertiary-fixed-dim": "#7de9b5",
+            "on-error": "#fff7f6",
+            "on-secondary": "#e5fff1",
+            "primary-fixed-dim": "#8eb3ff",
+            "primary-container": "#a4c1ff",
+            "background": "#f9f9ff",
+            "secondary-container": "#cefbe6",
+            "tertiary": "#006d49",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#f56965",
+            "on-surface-variant": "#4d5f86"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["EB Garamond", "Noto Naskh Arabic", "serif"],
+            "display": ["EB Garamond", "Noto Naskh Arabic", "serif"],
+            "body": ["Manrope", "Noto Naskh Arabic", "sans-serif"],
+            "label": ["Manrope", "Noto Naskh Arabic", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen pb-28 selection:bg-primary-container selection:text-on-primary-container">
+<!-- ================= TOP APP BAR ================= -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 h-16 bg-surface shadow-sm">
+<div class="flex items-center gap-3">
+<button aria-label="الرجوع إلى المحرر" class="w-10 h-10 flex items-center justify-center rounded-lg text-primary hover:bg-surface-container transition-colors duration-150 active:opacity-80" type="button">
+<span class="material-symbols-outlined text-2xl transform rtl:rotate-180">arrow_back</span>
+</button>
+<div class="flex items-center gap-2">
+<img alt="Yamli Logo" class="w-7 h-7 rounded-lg shadow-sm object-contain bg-surface-container-lowest p-0.5 border border-outline-variant/40" src="https://lh3.googleusercontent.com/aida/AEtjO1VLkldKGlcZkcrw36eEQN6VAPhT_cpJ1mSQBrGsMjv46RnFHEr31nRTgKfohCRmVGTenfdL6_-kd14CvqnCQuqascteVu6oQmm8abVsaGaa8Q2UIqn09B4sd_Eg18zWgSkICGaLlEZgaZoNtqUam3JEP10shdV9Gvf7JQrHCGab6_aVmCw_agEbo8OEWo0cKWxoQ2kxpJ6YZBnxr7UXMnb3BUJqHZLugZcG_wjdZhRNfbEGCy2BVmoIDXFj"/>
+<h1 class="font-headline text-xl md:text-2xl font-bold tracking-tight text-on-surface">
+          Settings &amp; Preferences
+        </h1>
+<span class="text-xs px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold tracking-wide border border-tertiary-fixed-dim/40">
+          PRO v2.0
+        </span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="المساعدة والدعم" class="w-10 h-10 flex items-center justify-center rounded-lg text-primary hover:bg-surface-container transition-colors duration-150 active:opacity-80" type="button">
+<span class="material-symbols-outlined text-xl">help_outline</span>
+</button>
+</div>
+</header>
+<!-- ================= MAIN CONTENT CANVAS ================= -->
+<main class="max-w-xl mx-auto pt-20 px-4 md:px-5 space-y-6">
+<!-- USER ACCOUNT BENTO CARD -->
+<section class="bg-surface-container-lowest rounded-xl p-5 md:p-6 shadow-[0_2px_16px_rgba(43,102,194,0.04)] border border-outline-variant/40 relative overflow-hidden">
+<div class="absolute -top-12 -left-12 w-36 h-36 bg-primary-container/20 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-start justify-between gap-4 relative z-10">
+<div class="flex items-center gap-3.5">
+<div class="relative">
+<div class="w-14 h-14 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center text-primary font-headline text-xl font-bold">
+              كم
+            </div>
+<span class="absolute bottom-0 right-0 w-4 h-4 bg-tertiary border-2 border-surface-container-lowest rounded-full" title="متصل"></span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline text-lg font-bold text-on-surface">كريم المنصوري</h2>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                Yamli Pro Active
+              </span>
+</div>
+<p class="text-xs text-on-surface-variant font-mono mt-0.5">kareem.mansoori@yamli.com</p>
+</div>
+</div>
+<button aria-label="تبديل الحساب" class="text-on-surface-variant hover:text-primary transition-colors p-1.5 rounded-lg hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-lg">manage_accounts</span>
+</button>
+</div>
+<!-- Sync Status Pill Grid -->
+<div class="mt-4 pt-3.5 border-t border-outline-variant/30 grid grid-cols-2 gap-2 text-xs">
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-base" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+<div>
+<span class="font-medium text-xs block">المزامنة السحابية</span>
+<span class="text-[10px] text-tertiary font-semibold">مفعلة (آخر تحديث: منذ 5 د)</span>
+</div>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low text-on-surface">
+<span class="material-symbols-outlined text-primary text-base">save</span>
+<div>
+<span class="font-medium text-xs block">النسخ الاحتياطي المحلي</span>
+<span class="text-[10px] text-on-surface-variant">1,420 كلمة مخصصة</span>
+</div>
+</div>
+</div>
+<!-- User Action CTA Buttons -->
+<div class="mt-4 flex items-center gap-2.5">
+<button class="flex-1 py-2 px-3 rounded-lg bg-primary hover:bg-primary-dim text-on-primary text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-base">card_membership</span>
+          ترقية الحساب / إدارة الاشتراك
+        </button>
+<button class="py-2 px-3 rounded-lg border border-outline-variant/60 hover:bg-error-container/20 text-error hover:text-error-dim text-xs font-semibold flex items-center justify-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-base">logout</span>
+          خروج
+        </button>
+</div>
+</section>
+<!-- SECTION: APPEARANCE & TYPOGRAPHY -->
+<section class="bg-surface-container-lowest rounded-xl p-5 md:p-6 shadow-[0_2px_16px_rgba(43,102,194,0.04)] border border-outline-variant/40 space-y-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-primary-container/30 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">palette</span>
+</span>
+<div>
+<h3 class="font-headline text-base font-bold text-on-surface">المظهر وتخصيص العرض</h3>
+<p class="text-xs text-on-surface-variant">اختر نمط الألوان والخط المناسب للكتابة العربية</p>
+</div>
+</div>
+</div>
+<!-- Theme Selector Tabs -->
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant mb-2.5">نمط الألوان (Color Scheme)</label>
+<div class="grid grid-cols-3 gap-2.5">
+<!-- Light (Active) -->
+<button class="flex flex-col items-center justify-center gap-2 p-3 rounded-xl border-2 border-primary bg-surface-container-low text-primary transition-all" type="button">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">light_mode</span>
+<span class="text-xs font-bold">الوضع الفاتح</span>
+<span class="w-2 h-2 rounded-full bg-primary mt-0.5"></span>
+</button>
+<!-- Dark -->
+<button class="flex flex-col items-center justify-center gap-2 p-3 rounded-xl border border-outline-variant/60 bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-all" type="button">
+<span class="material-symbols-outlined text-2xl">dark_mode</span>
+<span class="text-xs font-medium">الوضع الداكن</span>
+<span class="w-2 h-2 rounded-full bg-transparent mt-0.5"></span>
+</button>
+<!-- Auto / System -->
+<button class="flex flex-col items-center justify-center gap-2 p-3 rounded-xl border border-outline-variant/60 bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-all" type="button">
+<span class="material-symbols-outlined text-2xl">devices</span>
+<span class="text-xs font-medium">تلقائي (النظام)</span>
+<span class="w-2 h-2 rounded-full bg-transparent mt-0.5"></span>
+</button>
+</div>
+</div>
+<!-- Typography Choice Preview -->
+<div class="pt-2">
+<label class="block text-xs font-semibold text-on-surface-variant mb-2.5">نوع الخط العربي المفضل للمحرر</label>
+<div class="space-y-2">
+<!-- Amiri / Naskh Active -->
+<div class="flex items-center justify-between p-3 rounded-lg border border-primary bg-surface-container-low/70 cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="w-4 h-4 rounded-full border-2 border-primary flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</span>
+<div>
+<span class="text-xs font-bold text-on-surface">خط أميري الكلاسيكي (Amiri)</span>
+<p class="text-sm font-headline text-primary mt-0.5" dir="rtl">بسم الله الرحمن الرحيم - تجربة كتابة سريعة</p>
+</div>
+</div>
+<span class="text-[11px] font-semibold text-primary px-2 py-0.5 bg-surface rounded">موصى به</span>
+</div>
+<!-- Modern Kufi -->
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant/40 bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="w-4 h-4 rounded-full border border-outline-variant flex items-center justify-center"></span>
+<div>
+<span class="text-xs font-medium text-on-surface">خط كوفي حديث (Modern Kufi)</span>
+<p class="text-xs font-sans text-on-surface-variant mt-0.5" dir="rtl">الكتابة الذكية بلغة الضاد بدقة متناهية</p>
+</div>
+</div>
+</div>
+<!-- System Font -->
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant/40 bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="w-4 h-4 rounded-full border border-outline-variant flex items-center justify-center"></span>
+<div>
+<span class="text-xs font-medium text-on-surface">خط النظام الافتراضي (Native Sans)</span>
+<p class="text-xs font-mono text-on-surface-variant mt-0.5" dir="rtl">Yamli Arabic Engine Auto-Transliteration</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION: SMART ENGINE SETTINGS -->
+<section class="bg-surface-container-lowest rounded-xl p-5 md:p-6 shadow-[0_2px_16px_rgba(43,102,194,0.04)] border border-outline-variant/40 space-y-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-secondary-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">smart_toy</span>
+</span>
+<div>
+<h3 class="font-headline text-base font-bold text-on-surface">محرك يملي الذكي v2.0</h3>
+<p class="text-xs text-on-surface-variant">التحكم في معالجة لغة الفرانكو والتحويل الآلي</p>
+</div>
+</div>
+<span class="text-xs font-mono font-bold text-tertiary bg-secondary-fixed/50 px-2 py-0.5 rounded">AI Neural</span>
+</div>
+<!-- Toggle 1: Auto-convert spacebar -->
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/20">
+<div class="max-w-[80%]">
+<span class="text-xs font-bold text-on-surface block">التحويل التلقائي عند الضغط على مسافة (Spacebar)</span>
+<span class="text-[11px] text-on-surface-variant leading-relaxed">تحويل الكلمة اللاتينية إلى العربية فوراً عند الضغط على مفتاح المسافة أو علامات الترقيم.</span>
+</div>
+<!-- Toggle Switch Active -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Toggle 2: Real-time phonetic suggestions -->
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/20">
+<div class="max-w-[80%]">
+<span class="text-xs font-bold text-on-surface block">عرض شريط الاقتراحات الصوتية الفورية</span>
+<span class="text-[11px] text-on-surface-variant leading-relaxed">إظهار ما يصل إلى 4 بدائل محتملة للكلمة أثناء الكتابة لاختيار الأدق.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Toggle 3: Offline Engine Cache -->
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/20">
+<div class="max-w-[80%]">
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-bold text-on-surface">النموذج الذكي أوفلاين (Offline Engine)</span>
+<span class="text-[10px] bg-secondary-fixed text-on-secondary-fixed px-1.5 py-0.2 rounded font-semibold">14.2 MB</span>
+</div>
+<span class="text-[11px] text-on-surface-variant leading-relaxed">العمل بدون إنترنت عبر تحميل حزمة المعجم العصبي محلياً على الجهاز.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Franco Numeral Mapping Chips -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-semibold text-on-surface-variant">تخصيص أرقام الفرانكو (Numeral Mapping)</span>
+<span class="text-[11px] text-primary font-medium hover:underline cursor-pointer">إعادة تعيين</span>
+</div>
+<div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+<div class="p-2 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<span class="block font-mono text-sm font-bold text-primary">2</span>
+<span class="text-xs font-headline font-bold text-on-surface">ء / أ</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<span class="block font-mono text-sm font-bold text-primary">3</span>
+<span class="text-xs font-headline font-bold text-on-surface">ع</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<span class="block font-mono text-sm font-bold text-primary">5</span>
+<span class="text-xs font-headline font-bold text-on-surface">خ</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<span class="block font-mono text-sm font-bold text-primary">7</span>
+<span class="text-xs font-headline font-bold text-on-surface">ح</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<span class="block font-mono text-sm font-bold text-primary">8</span>
+<span class="text-xs font-headline font-bold text-on-surface">ق / غ</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<span class="block font-mono text-sm font-bold text-primary">9</span>
+<span class="text-xs font-headline font-bold text-on-surface">ص / ط</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION: LANGUAGE & DIALECT PREFERENCES -->
+<section class="bg-surface-container-lowest rounded-xl p-5 md:p-6 shadow-[0_2px_16px_rgba(43,102,194,0.04)] border border-outline-variant/40 space-y-4">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-primary-container/30 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">language</span>
+</span>
+<div>
+<h3 class="font-headline text-base font-bold text-on-surface">اللغة واللهجات العربية المدعومة</h3>
+<p class="text-xs text-on-surface-variant">ضبط المحرك بحسب أسلوب الكلام واللهجة الأكثر استخداماً</p>
+</div>
+</div>
+<!-- App Interface Language Radio -->
+<div class="pt-2">
+<label class="block text-xs font-semibold text-on-surface-variant mb-2">لغة واجهة التطبيق (Interface Language)</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2 px-3 rounded-lg border border-primary bg-primary text-on-primary text-xs font-semibold" type="button">
+            العربية (الافتراضية)
+          </button>
+<button class="py-2 px-3 rounded-lg border border-outline-variant/60 bg-surface text-on-surface text-xs font-medium hover:bg-surface-container-low" type="button">
+            English (US)
+          </button>
+<button class="py-2 px-3 rounded-lg border border-outline-variant/60 bg-surface text-on-surface text-xs font-medium hover:bg-surface-container-low" type="button">
+            Français
+          </button>
+</div>
+</div>
+<!-- Dialect Selector Dropdown / Selection List -->
+<div class="pt-2">
+<label class="block text-xs font-semibold text-on-surface-variant mb-2">ضبط اللهجة الدارجة للفرانكو (Dialect Tuning)</label>
+<div class="space-y-1.5">
+<!-- MSA -->
+<label class="flex items-center justify-between p-2.5 rounded-lg border border-primary bg-surface-container-low cursor-pointer">
+<div class="flex items-center gap-2.5">
+<input checked="" class="text-primary focus:ring-primary h-4 w-4" name="dialect" type="radio"/>
+<div>
+<span class="text-xs font-bold text-on-surface block">الفصحى المعاصرة (Modern Standard Arabic - MSA)</span>
+<span class="text-[11px] text-on-surface-variant">التحويل الدقيق للكلمات والمفردات القياسية</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+</label>
+<!-- Egyptian -->
+<label class="flex items-center justify-between p-2.5 rounded-lg border border-outline-variant/40 hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-2.5">
+<input class="text-primary focus:ring-primary h-4 w-4" name="dialect" type="radio"/>
+<div>
+<span class="text-xs font-semibold text-on-surface block">اللهجة المصرية (Egyptian Franco)</span>
+<span class="text-[11px] text-on-surface-variant">تحسين مفردات مثل: "keda", "2albi", "ezayak"</span>
+</div>
+</div>
+</label>
+<!-- Levantine -->
+<label class="flex items-center justify-between p-2.5 rounded-lg border border-outline-variant/40 hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-2.5">
+<input class="text-primary focus:ring-primary h-4 w-4" name="dialect" type="radio"/>
+<div>
+<span class="text-xs font-semibold text-on-surface block">اللهجة الشامية (Levantine Arabic)</span>
+<span class="text-[11px] text-on-surface-variant">سورية، لبنان، الأردن، فلسطين (شو، هلق، كيفك)</span>
+</div>
+</div>
+</label>
+<!-- Gulf -->
+<label class="flex items-center justify-between p-2.5 rounded-lg border border-outline-variant/40 hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-2.5">
+<input class="text-primary focus:ring-primary h-4 w-4" name="dialect" type="radio"/>
+<div>
+<span class="text-xs font-semibold text-on-surface block">اللهجة الخليجية (Gulf Arabic)</span>
+<span class="text-[11px] text-on-surface-variant">شلونك، زين، وايد، دريشة</span>
+</div>
+</div>
+</label>
+<!-- Maghrebi -->
+<label class="flex items-center justify-between p-2.5 rounded-lg border border-outline-variant/40 hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-2.5">
+<input class="text-primary focus:ring-primary h-4 w-4" name="dialect" type="radio"/>
+<div>
+<span class="text-xs font-semibold text-on-surface block">لهجات المغرب العربي (North African / Darija)</span>
+<span class="text-[11px] text-on-surface-variant">دعم الحروف والرموز المغاربية الشائعة</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- SECTION: PRIVACY & DATA POLICY -->
+<section class="bg-surface-container-lowest rounded-xl p-5 md:p-6 shadow-[0_2px_16px_rgba(43,102,194,0.04)] border border-outline-variant/40 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-8 h-8 rounded-lg bg-secondary-fixed/50 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">security</span>
+</span>
+<div>
+<h3 class="font-headline text-base font-bold text-on-surface">الخصوصية وأمان البيانات</h3>
+<p class="text-xs text-on-surface-variant">سياسة الأمان الصارمة لحماية خصوصية مدخلاتك</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-xl" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border border-outline-variant/30 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">shield</span>
+<div>
+<h4 class="text-xs font-bold text-on-surface">سياسة عدم حفظ النصوص (Zero-Log Architecture)</h4>
+<p class="text-[11px] text-on-surface-variant leading-relaxed mt-0.5">
+            لا يقوم محرك يملي بتسجيل أو تخزين الكلمات أو الرسائل التي تكتبها على أي خادم خارجي. المعالجة تجري بالكامل في جهازك لتأمين أقصى درجات السرية.
+          </p>
+</div>
+</div>
+<!-- Action Items for Cache and Export -->
+<div class="space-y-2 pt-1">
+<div class="flex items-center justify-between p-2.5 rounded-lg border border-outline-variant/30 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">delete_sweep</span>
+<div>
+<span class="text-xs font-semibold text-on-surface block">مسح الذاكرة المؤقتة للكلمات (Local Cache)</span>
+<span class="text-[11px] text-on-surface-variant">حجم السجل: 2.1 ميغابايت</span>
+</div>
+</div>
+<button class="text-xs px-2.5 py-1 rounded border border-error/50 text-error hover:bg-error-container/20 font-semibold transition-colors" type="button">
+            مسح الآن
+          </button>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg border border-outline-variant/30 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">file_download</span>
+<div>
+<span class="text-xs font-semibold text-on-surface block">تصدير المعجم والكلمات المخصصة</span>
+<span class="text-[11px] text-on-surface-variant">نسخة احتياطية بتنسيق JSON أو CSV</span>
+</div>
+</div>
+<button class="text-xs px-2.5 py-1 rounded bg-surface-container text-primary font-semibold hover:bg-surface-container-high transition-colors" type="button">
+            تصدير
+          </button>
+</div>
+</div>
+</section>
+<!-- SECTION: ABOUT & VERSION INFO -->
+<section class="bg-surface-container-lowest rounded-xl p-5 md:p-6 shadow-[0_2px_16px_rgba(43,102,194,0.04)] border border-outline-variant/40 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<img alt="Yamli Logo" class="w-8 h-8 rounded-lg object-contain bg-surface-container-low p-1 border border-outline-variant/40" src="https://lh3.googleusercontent.com/aida/AEtjO1VLkldKGlcZkcrw36eEQN6VAPhT_cpJ1mSQBrGsMjv46RnFHEr31nRTgKfohCRmVGTenfdL6_-kd14CvqnCQuqascteVu6oQmm8abVsaGaa8Q2UIqn09B4sd_Eg18zWgSkICGaLlEZgaZoNtqUam3JEP10shdV9Gvf7JQrHCGab6_aVmCw_agEbo8OEWo0cKWxoQ2kxpJ6YZBnxr7UXMnb3BUJqHZLugZcG_wjdZhRNfbEGCy2BVmoIDXFj"/>
+<div>
+<h3 class="font-headline text-base font-bold text-on-surface">عن Yamli Mobile Pro</h3>
+<p class="text-xs text-on-surface-variant">الإصدار 2.4.1 (Build 2026-v2) | بروتوكول يملي الأصلي</p>
+</div>
+</div>
+<span class="text-xs font-semibold text-primary bg-primary-container/20 px-2 py-0.5 rounded">محدّث</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-center">
+<a class="p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 text-xs font-semibold text-primary transition-colors flex items-center justify-center gap-1.5" href="#cheatsheet">
+<span class="material-symbols-outlined text-base">auto_stories</span>
+          دليل الفرانكو الشامل
+        </a>
+<a class="p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 text-xs font-semibold text-secondary transition-colors flex items-center justify-center gap-1.5" href="#support">
+<span class="material-symbols-outlined text-base">favorite</span>
+          دعم وتطوير المشروع
+        </a>
+<a class="p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant/30 text-xs font-semibold text-on-surface-variant transition-colors flex items-center justify-center gap-1.5" href="#terms">
+<span class="material-symbols-outlined text-base">policy</span>
+          الشروط والخصوصية
+        </a>
+</div>
+<div class="pt-3 border-t border-outline-variant/20 text-center text-xs text-on-surface-variant space-y-1">
+<p>مبني بكل فخر لتمكين اللغة العربية على الويب والهواتف الذكية.</p>
+<p class="font-mono text-[11px] text-outline">Yamli Neural Transliteration Engine © 2006-2026</p>
+</div>
+</section>
+</main>
+<!-- ================= BOTTOM NAVIGATION BAR ================= -->
+<!-- Conforms to JSON BottomNavBar: ["Transliterate", "Saved", "Dictionary", "Settings"] -->
+<!-- Active state assigned to "Settings" (matching the primary intent of this page) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface shadow-[0_-2px_16px_rgba(43,102,194,0.04)]">
+<!-- Item 1: Transliterate (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-normal py-1 hover:text-primary transition-colors duration-150 active:scale-95 transition-transform" href="#transliterate">
+<span class="material-symbols-outlined text-2xl">translate</span>
+<span class="font-body text-xs font-medium tracking-wide mt-0.5">Transliterate</span>
+</a>
+<!-- Item 2: Saved (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-normal py-1 hover:text-primary transition-colors duration-150 active:scale-95 transition-transform" href="#saved">
+<span class="material-symbols-outlined text-2xl">bookmark</span>
+<span class="font-body text-xs font-medium tracking-wide mt-0.5">Saved</span>
+</a>
+<!-- Item 3: Dictionary (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-normal py-1 hover:text-primary transition-colors duration-150 active:scale-95 transition-transform" href="#dictionary">
+<span class="material-symbols-outlined text-2xl">menu_book</span>
+<span class="font-body text-xs font-medium tracking-wide mt-0.5">Dictionary</span>
+</a>
+<!-- Item 4: Settings (ACTIVE MATCH) -->
+<a class="flex flex-col items-center justify-center text-primary font-semibold py-1 hover:text-primary transition-colors duration-150 active:scale-95 transition-transform" href="#settings">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-body text-xs font-medium tracking-wide mt-0.5">Settings</span>
+</a>
+</nav>
+<!-- Interactive script for toggles and visual selection -->
+<script>
+    // Simple micro-interaction feedback
+    document.querySelectorAll('input[type="checkbox"]').forEach(toggle => {
+      toggle.addEventListener('change', (e) => {
+        const title = e.target.closest('.flex')?.querySelector('span')?.innerText || 'الإعداد';
+        // Subtle micro haptic indication simulation
+        console.log(`Setting changed: ${title} -> ${e.target.checked}`);
+      });
+    });
+  </script>
+</body></html>

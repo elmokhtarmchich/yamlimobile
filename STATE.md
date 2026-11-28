@@ -13,9 +13,11 @@ Last updated: 2026-10-31
 - [x] Verify Worker authentication, rate limiting, and Wrangler deployment configuration locally.
 - [x] Configure the Worker admin secret and deploy the protected endpoints.
 - [x] Confirm the working tree contains only intentional changes.
+- [x] Complete pre-push cybersecurity audit & hardening across Express server, Cloudflare Worker, and frontend pages (re-deploy Worker with `wrangler deploy` before relying on updated Worker safeguards in production).
 
 ## Coordination notes
 
+- Yamli Mobile Pro v2.0 UI rollout is complete across `/index.html`, `/dictionary.html`, `/cheat-sheet.html`, `/settings.html`, `/support.html`, `/sw.js`, `/theme.js`, `/v2-core.js`, and `/server.js` using local `/assets/aistudio/screen_7392185d.png` branding, light/dark themes, Yamli API + offline fallback, DeepL Worker translation, and Express 5 static serving on port 3000.
 - Desktop local test passed on `http://127.0.0.1:8000`: `Hello` translated to `Bonjour` and appeared in the translated text section. The local server remains running for further testing.
 - Google translation handoff was removed from the frontend. The translated output button now opens DeepL's web translator with the text and target language.
 - Text-dependent controls now gray out when the input is empty. The translate control remains disabled for non-Arabic text; desktop smoke tests passed for empty, English, and Arabic input states.

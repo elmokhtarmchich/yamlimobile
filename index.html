@@ -1,445 +1,1973 @@
-<!doctype html><html lang="ar">
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="rtl" lang="ar">
 <head>
-  <meta charset = "utf-8" />
-  <title>Yamli Mobile v1.0</title>
-<meta name="msapplication-TileColor" content="#3b5165">
-<meta name="msapplication-TileImage" content="/images/favicon/favicon-32x32.png">
-<meta name="theme-color" content="#3b5165">
-<meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=0' />
-<meta name="mobile-web-app-capable" content"yes"> 
-<meta name="apple-mobile-web-app-capable" content"yes"> 
-<meta name="apple-mobile-web-app-capable" content"yes"> 
-<meta name="mobile-web-app-capable" content"yes"> 
-<meta name="apple-mobile-web-app-status-bar-style" content"black"> 
-<meta name="apple-mobile-web-app-title" content"Roles Chicken"> 
-<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="./style.css">
-<script src="./index.js" defer></script>
-<script src="./listen.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Gulzar&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
-<script type="text/javascript" src="script.js"></script>
-</head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Yamli Mobile Pro v2.0 — المحرر الذكي للفرانكو</title>
+  <meta name="description" content="يملي موبايل برو v2.0 — الكتابة باللغة العربية بدون لوحة مفاتيح عربية عبر التحويل الحرفي الذكي والترجمة الفورية." />
+  <meta property="og:title" content="Yamli Mobile Pro v2.0 — المحرر الذكي للفرانكو" />
+  <meta property="og:description" content="اكتب بالفرانكو اللاتيني وحوّل فوراً إلى العربية الفصحى والعامية مع ترجمة DeepL ومعجم الجذور." />
+  <meta name="theme-color" content="#f9f9ff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Yamli Mobile" />
 
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/images/favicon/favicon-96x96.png" />
+  <link rel="icon" type="image/x-icon" href="/images/favicon/favicon.ico" />
+  <link rel="manifest" href="/site.webmanifest" />
 
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500;600;700&family=Lateef&family=Manrope:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
 
-<body>
-<div id="versionBadge">v1.0</div>
-<div id="copyNotification">Text copied</div>
+  <!-- Theme initialization before paint -->
+  <script src="/theme.js"></script>
+  <script src="/v2-core.js" defer></script>
 
-<div id="languagePrompt">
-  <div id="languageGrid">
-      <button onclick="translateText('en')">English</button>
-      <button onclick="translateText('de')">Deutsch</button>
-      <button onclick="translateText('fr')">Français</button>
-      <button onclick="translateText('es')">Español</button>
-      <button onclick="translateText('zh-CN')">中文</button>
-      <button onclick="translateText('it')">Italiano</button>
-  </div>
-  <br>
-  <button id="cancelbutton" onclick="hideLanguagePrompt()">🗙</button>
-</div>
-
-<div class="container">
-<div class="button-container">
-<div class="button" id="btn_01" onclick="window.open(window.location.href, '_blank')"><img src="./images/newtab.svg"></div>
-<div class="button" id="btn_06" ><img src="./images/share.svg"></div>
-<div class="button" id="btn_02" onclick = "searchtext()" ><img src="./images/search.svg"></div>
-<div class="button" id="btn_03" onclick = "fct_cut()"><img src="./images/cut.svg"></div>
-<div class="button" id="btn_04" onclick = "pasteFromClipboard()"><img src="./images/paste.svg"></div>
-<div class="button" id="btn_05" onclick = "selectAndCopy()"><img src="./images/copy.svg"></div>
-<div class="button" id="btn_07" onclick = "showLanguagePrompt()"><img src="./images/translate.svg"></div>
-</div>   
-
-<div name="myForm" class="center">
-<textarea class="field-input" name="myTextArea" type="text" id="textbox_id_1" onChange="updateConf()" onkeyup="updateConf()" placeholder="Oktob hona..اكتب هنا" autocomplete="on" autofocus></textarea>
-<form style="display: none" name="testform">
-<p  name="TextArea_vide" id="textbox_id_2" ></p>
-</form>
-</div>
-
-
-<div class="button-container">
-  <div class="button" id="btn_12" onclick="changeBackgroundColor()">
-    <img src="./images/background_color.svg" alt="background color">
-  </div>
-  <div class="button" id="btn_08" onclick="toggleAlignment()">
-    <img src="./images/text_center.svg"  alt="Text center" >                                                
-  </div>
-  <div class="button" id="btn_09" onclick="toggleFonts()" alt="Change font">
-    <img src="./images/font_change.svg"   >                                                
-  </div>  
-  <div class="button" id="btn_10" onclick="updateTextColor()" alt="Font color">
-    <img src="./images/font_color.svg"   >                                                
-  </div>
-  <div class="button" id="btn_11" onclick="toggleTextSize()" alt="Font size">
-    <img src="./images/font_size.svg"   >                                                
-  </div>
-  <div class="button" id="btn_13" onclick="toggleFontWeight()" alt="Bold">
-    <img src="./images/font_bold.svg"   >                                                
-  </div>
-  <div class="button" id="btn_14" alt="Listen">
-    <img src="./images/listen.svg"   >                                                
-  </div>
-</div>
-</div>
-</div>   
-
-<div style="display:none"  class="overlay" id="dialog-container">
-<div id="id_confrmdiv">  تأكيد !  
-    <button id="id_truebtn"> نعم </button>
-    <button id="id_falsebtn"> لا </button>
-</div>
-</div>
-
-<div class="box" id="info">
-  <h1>من هو يملي موبايل 🟐</h1>
-
-  <p class="info">يتيح يملي موبايل للمستخدمين الكتابة باللغة العربية بدون لوحة مفاتيح عربية ، من داخل متصفح الويب الخاص بهم و خاصةً على الهواتف الذكية . تعتمد هذه التقنية على محرك التحويل الحرفي في الوقت الفعلي والذي يحول الكلمات المكتوبة بأحرف لاتينية إلى أقرب ما يعادلها باللغة العربية. تعتمد هذه الخدمة على محرك  يملي عربي ، و هو محرك بحث يركز على تقديم نتائج بحث أكثر صلة لاستعلام عربي من خلال توسيعه ليشمل التمثيلات اللاتينية الأكثر استخدامًا.
-  يمكن للمستخدم أيضاً من خلال هذه الخدمة أن يقوم بنسخ ، لصق، حدف، البحث على جوجل و مشاركة النص عبر التطبيقات.</p>	
-</div>
-
-<div class="box" id="webapp">
-  <h1>
-    إضافة على شكل تطبيق ⓘ
-  </h1>
-    <p class="info">هذا الموقع يدعم خاصية التنزيل على شكل تطبيق للويب. يمكنك إضافة تطبيق الويب من خلال النقر على زر في الأسفل</p>
-    <input class="add-button" type="button" value="Add Web App">
-  </div>
-
-<div class="box" id="info1">
-<h1>
-  هام ⚠
-</h1>
-  <p class="info">إذا لم تشتغل هذه الأداة بظهور أيقونة يملي البنفسجية على اليسار وتحول  الكتابة من اليمين إلى اليسار، المرجوا إيقاف تفعيل</p>
-  <p class="info">"Ad Blocker"</p>
-  <p class="info"> . فهذا الموقع لا يحتوي على أية برامج خبيثة أو ضارة.</p>
-</div>
-
-</body>
-
-<footer>
-<div class="footer">
-<a class="active" ><img href="watsapgo.net" class="logo" src="./images/favicon/ms-icon-144x144.png" >Yamli Mobile </a>
-<a href="./contact.html"><img class="img" src="./icon/contact.svg"></a>
-<a onclick="notifyMe()"><img class="img" src="./icon/bell.svg"></a>
-<a href="#home" onclick="window.location.reload(true);"><img class="img" src="./icon/home.svg"></a>
-</footer>
-
-<script>
-// Create a new KeyboardEvent
-const spaceKeyPress = new KeyboardEvent('keydown', {
-  key: ' ',
-  code: 'Space',
-  keyCode: 32,
-  which: 32,
-  charCode: 32,
-});
-
-// Dispatch the event to the target element
-document.dispatchEvent(spaceKeyPress);
-	
-</script>
-
-<script>
-
-// Create a new KeyboardEvent for keyup event
-const spaceKeyRelease = new KeyboardEvent('keyup', {
-  key: ' ',
-  code: 'Space',
-  keyCode: 32,
-  which: 32,
-  charCode: 32,
-});
-
-// Dispatch the event to the target element
-document.dispatchEvent(spaceKeyRelease);
-</script>
-
-
-<script>
-  const fonts = [
-      'Courier New, monospace',
-      'Tajawal, sans-serif',
-        'Lateef, cursive',
-        'Reem Kufi, sans-serif',
-        'Amiri, serif',
-        'Kufam, sans-serif',
-        'Amiri, serif'
-  ];
-
-  let currentFontIndex = 0;
-
-  function toggleFonts() {
-      const textarea = document.getElementById('textbox_id_1');
-      currentFontIndex = (currentFontIndex + 1) % fonts.length;
-      textarea.style.fontFamily = fonts[currentFontIndex];
-  }
-</script> 
-
-    <script>
-      var currentSizeIndex = 0;
-      var sizes = [16, 34, 20];
-
-      function toggleTextSize() {
-          var textarea = document.getElementById("textbox_id_1");
-          currentSizeIndex = (currentSizeIndex + 1) % sizes.length;
-          textarea.style.fontSize = sizes[currentSizeIndex] + "px";
-      }
-  </script>
-
-<script> 
-function updateConf() {
-var myTextArea1 = document.getElementById('textbox_id_1').value;
-var inputBox = document.getElementById('printchatbox');
-//alert(myTextArea1);
-inputBox.focus();
-inputBox.value = myTextArea1 ;
-document.getElementById('textbox_id_1').focus();
-}
-</script> 
-
-<script>
-  function toggleAlignment() {
-      var textarea = document.getElementById("textbox_id_1");
-
-      if (textarea.style.textAlign === "center") {
-          textarea.style.textAlign = "right";
-      } else {
-          textarea.style.textAlign = "center";
-      }
-  }
-</script>
-<script>
-  function toggleFontWeight() {
-      const textarea = document.getElementById('textbox_id_1');
-      const currentWeight = getComputedStyle(textarea).fontWeight;
-
-      // Toggle between normal and bold
-      textarea.style.fontWeight = currentWeight === 'normal' ? 'bold' : 'normal';
-  }
-</script>
-
-<script>
-  function updateTextColor()  {
-      var textarea = document.getElementById("textbox_id_1");
-
-      if (textarea.style.color === "black") {
-          textarea.style.color = "white";
-      } else {
-          textarea.style.color = "black";
-      }
-  }
-</script>
-
-
-<script>
-
-  function changeBackgroundColor() {
-      var colors = ["burlywood", "cadetblue", "chocolate", "coral", "cornflowerblue", "darkcyan", "darkgrey", "darkslategrey","darksalmon"];
-      var textarea = document.getElementById("textbox_id_1");
-      var currentColor = textarea.style.backgroundColor;
-
-      // Get the index of the current color in the array
-      var currentIndex = colors.indexOf(currentColor);
-
-      // Determine the index of the next color
-      var newIndex = (currentIndex + 1) % colors.length;
-
-      textarea.style.backgroundColor = colors[newIndex];
-  }
-
-</script>
-
-		<script> 
-			// Function to get the Selected Text 
-			function getSelectedText() { 
-				var myTextArea = ''; 
-				var myTextArea1 = document.getElementById('textbox_id_1');
-                var myTextArea2 = document.getElementById('textbox_id_2');
-				// window.getSelection 
-				if (window.getSelection) { 
-					myTextArea = window.getSelection(); 
-				} 
-				// document.getSelection 
-				else if (document.getSelection) { 
-					myTextArea = document.getSelection(); 
-				} 
-				// document.selection 
-				else if (document.selection) { 
-					myTextArea = 
-					document.selection.createRange().text; 
-				} else return; 
-				// To write the selected text into the textarea 
-				document.execCommand("copy");
-                myTextArea2.innerHTML = myTextArea; 
-			}
-		</script> 
- <script>
- function selectall(){
-  /* Get the text field */
-  var fct_copy = document.getElementById("textbox_id_1");
-  /* Select the text field */
-  fct_copy.select();
-  fct_copy.setSelectionRange(0, 99999); /*For mobile devices*/
-}
-</script>
- <script>
-    'use strict';
-    function sleep(delay) {
-      return new Promise(resolve => {
-        setTimeout(resolve, delay);
-      });
-    }
-    function logText(message, isError) {
-      if (isError)
-        console.error(message);
-      else
-        console.log(message);
-      const p = document.createElement('p');
-      if (isError)
-        p.setAttribute('class', 'error');
-      document.querySelector('#output').appendChild(p);
-      p.appendChild(document.createTextNode(message));
-    }
-    function logError(message) {
-      logText(message, true);
-    }
-  //  function setShareButtonsEnabled(enabled) {
- //     document.querySelector('#btn_06').disabled = !enabled;
- //   }
-    async function testWebShare() {
-      const text_input = document.querySelector('#textbox_id_1');
-	  
-      const title = 'yamli mobile';
-      const text = text_input.disabled ? undefined : text_input.value;
-      // setShareButtonsEnabled(false);
-      try {
-        await navigator.share({title, text});
-        logText('Successfully sent share');
-      } catch (error) {
-        logError('Error sharing: ' + error);
-      }
-      //setShareButtonsEnabled(true);
-    }
-    function onLoad() {
-      // Checkboxes disable and delete textfields.
-      document.querySelector('#btn_06').addEventListener('click', testWebShare);
-	  
-      if (navigator.share === undefined) {
-       // setShareButtonsEnabled(true);
-        if (window.location.protocol === 'http:') {
-          // navigator.share() is only available in secure contexts.
-          window.location.replace(window.location.href.replace(/^http:/, 'https:'));
-        } else {
-          logError('Error: You need to use a browser that supports this draft ' +
-                   'proposal.');
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f9f9ff",
+            "surface-dim": "#ccdaff",
+            "surface-bright": "#f9f9ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f1f3ff",
+            "surface-container": "#e9edff",
+            "surface-container-high": "#e0e8ff",
+            "surface-container-highest": "#d8e2ff",
+            "surface-variant": "#d8e2ff",
+            "on-surface": "#1f3256",
+            "on-surface-variant": "#4d5f86",
+            "inverse-surface": "#050e20",
+            "inverse-on-surface": "#949db5",
+            "outline": "#687aa3",
+            "outline-variant": "#9fb2dd",
+            "primary": "#315da9",
+            "primary-dim": "#22519c",
+            "on-primary": "#f9f8ff",
+            "primary-container": "#a4c1ff",
+            "on-primary-container": "#003a80",
+            "primary-fixed": "#a4c1ff",
+            "primary-fixed-dim": "#8eb3ff",
+            "on-primary-fixed": "#002658",
+            "on-primary-fixed-variant": "#0a438d",
+            "secondary": "#3f6757",
+            "secondary-dim": "#325b4b",
+            "on-secondary": "#e5fff1",
+            "secondary-container": "#cefbe6",
+            "on-secondary-container": "#3a6252",
+            "secondary-fixed": "#cefbe6",
+            "secondary-fixed-dim": "#c0ecd8",
+            "on-secondary-fixed": "#274f40",
+            "on-secondary-fixed-variant": "#446c5c",
+            "tertiary": "#006d49",
+            "tertiary-dim": "#005f40",
+            "on-tertiary": "#e6ffee",
+            "tertiary-container": "#8bf8c3",
+            "on-tertiary-container": "#005e3f",
+            "tertiary-fixed": "#8bf8c3",
+            "tertiary-fixed-dim": "#7de9b5",
+            "on-tertiary-fixed": "#004930",
+            "on-tertiary-fixed-variant": "#006947",
+            "error": "#ac3434",
+            "error-dim": "#70030f",
+            "on-error": "#fff7f6",
+            "error-container": "#f56965",
+            "on-error-container": "#65000b",
+            "background": "#f9f9ff",
+            "on-background": "#1f3256"
+          },
+          fontFamily: {
+            headline: ["Amiri", "EB Garamond", "Noto Naskh Arabic", "serif"],
+            display: ["Amiri", "EB Garamond", "serif"],
+            body: ["Manrope", "Noto Naskh Arabic", "Tajawal", "sans-serif"],
+            label: ["Manrope", "Noto Naskh Arabic", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
         }
       }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+      body {
+        overscroll-behavior-y: none;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
     }
-    window.addEventListener('load', onLoad);
-</script>
-<script>
-function insertAtCaret() {
-        var text = document.getElementById('textbox_id_2').innerHTML;
-		var txtarea = document.getElementById('textbox_id_1');
-		var scrollPos = txtarea.scrollTop;
-		var strPos = 0;
-		var br = ((txtarea.selectionStart || txtarea.selectionStart == '0') ? 
-			"ff" : (document.selection ? "ie" : false ) );
-		if (br == "ie") { 
-			txtarea.focus();
-			var range = document.selection.createRange();
-			range.moveStart ('character', -txtarea.value.length);
-			strPos = range.text.length;
-		}
-		else if (br == "ff") strPos = txtarea.selectionStart;
-	
-		var front = (txtarea.value).substring(0,strPos);  
-		var back = (txtarea.value).substring(strPos,txtarea.value.length); 
-		txtarea.value=front+text+back;
-		strPos = strPos + text.length;
-		if (br == "ie") { 
-			txtarea.focus();
-			var range = document.selection.createRange();
-			range.moveStart ('character', -txtarea.value.length);
-			range.moveStart ('character', strPos);
-			range.moveEnd ('character', 0);
-			range.select();
-		}
-		else if (br == "ff") {
-			txtarea.selectionStart = strPos;
-			txtarea.selectionEnd = strPos;
-			txtarea.focus();
-		}
-		txtarea.scrollTop = scrollPos;
-	}
-</script>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script>
-</script>
-<!-- YAMLI CODE START -->
-<script type="text/javascript" src="https://api.yamli.com/js/yamli_api.js"></script>
-<script type="text/javascript">
-  if (typeof(Yamli) == "object" && Yamli.init( { uiLanguage: "ar" ,  startMode: "onOrUserDefault" , uiFontFamily: 'Amiri' , settingsColor: '#dbb44f' , settingsLinkColor: '#dbb44f'} ))
-  {
-    Yamli.yamlify( "textbox_id_1", { settingsPlacement: 'inside' , showTutorialLink: true, showDirectionLink: true} );
-  }
-</script>
-<script src="yamli_spacebar_handler_v4.js"></script>
-<script>
-function searchtext() {
-  /* Get the text field */
-  var SerText = document.getElementById("textbox_id_1");
-  /* Select the text field */
-  SerText.select();
-  SerText.setSelectionRange(0, 99999); /*For mobile devices*/
-  /* Copy the text inside the text field */
-  window.open('http://google.com/search?q='+SerText.value,"_blank");
-  /* Alert the copied text 
-  alert("Copied the text: " + fct_copy.value);*/
-}
-</script>
-<script>
-function doConfirm(msg, yesFn, noFn)
-{
-    var confirmBox = $("#confirmBox");
-    confirmBox.find(".message").text(msg);
-    confirmBox.find(".yes,.no").unbind().click(function()
-    {
-        confirmBox.hide();
-    });
-    confirmBox.find(".yes").click(yesFn);
-    confirmBox.find(".no").click(noFn);
-    confirmBox.show();
-}
-</script>
-<script>
-doConfirm("Are you sure?", function yes()
-{
-    form.submit();
-}, function no()
-{
-    // do nothing
-});
-</script>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Keep Yamli's floating popup readable above modals on dark and light modes */
+    .yamliapi_menuPanel, .yamliapi_menuContent {
+      z-index: 90 !important;
+      border-radius: 10px !important;
+      box-shadow: 0 8px 24px rgba(15, 20, 28, 0.18) !important;
+    }
+    #textbox_id_1 {
+      min-height: 170px;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      transition: min-height 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #engineStatusSection {
+      max-height: 180px;
+      transition: max-height 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #editorCardSection {
+      transition: margin-top 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 280ms ease;
+    }
+    body.editor-focused #engineStatusSection {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-14px);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    body.editor-focused #editorCardSection {
+      margin-top: 0 !important;
+      border-color: rgba(49, 93, 169, 0.45);
+      box-shadow: 0 12px 36px rgba(49, 93, 169, 0.14);
+    }
+    html.dark body.editor-focused #editorCardSection {
+      border-color: rgba(96, 165, 250, 0.5);
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.55);
+    }
+    body.editor-focused #textbox_id_1 {
+      min-height: 210px;
+    }
+    html.dark body {
+      background-color: #0f141c;
+      color: #f0f4f9;
+    }
+  </style>
+</head>
+<body class="bg-surface dark:bg-[#0f141c] font-body text-on-surface dark:text-[#f0f4f9] min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
 
-<script> //if the website Is not opened an app mode show (i.e. in a browser) the add to homescreen prompt 
-	if ((("standalone" in window.navigator) && !window.navigator.standalone) || (!window.matchMedia('(display-mode: standalone)').matches )) // android 
-	 {
-			addToHomescreen();
-		}
-	</script> 
+  <!-- ================= FLOATING TOAST ================= -->
+  <div id="v2Toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] bg-inverse-surface dark:bg-[#1e293b] text-white px-4 py-2.5 rounded-full shadow-lg text-xs font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-2 border border-white/10">
+    <span class="material-symbols-outlined text-[16px] text-tertiary-fixed">check_circle</span>
+    <span id="v2ToastMsg">تم النسخ بنجاح</span>
+  </div>
 
+  <!-- ================= DESKTOP LEFT SIDEBAR (lg+) ================= -->
+  <aside class="hidden lg:flex fixed left-0 top-0 h-full w-64 bg-surface-container-low dark:bg-[#131924] border-r border-outline-variant/30 dark:border-[#2e3d56] z-50 flex-col justify-between py-6 px-4 shadow-[0_1px_8px_rgba(43,102,194,0.04)]" dir="ltr">
+    <div class="flex flex-col gap-6">
+      <a href="/index.html" class="flex items-center gap-3 px-2 group">
+        <img src="/assets/aistudio/screen_7392185d.png" alt="Yamli Mobile Logo" class="w-9 h-9 rounded-xl shadow-sm object-cover bg-white shrink-0 ring-1 ring-black/5" />
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-headline text-xl font-bold tracking-tight text-on-surface dark:text-white leading-none">Yamli</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white">PRO</span>
+          </div>
+          <span class="font-body text-[11px] font-medium text-primary dark:text-blue-400 tracking-wide mt-0.5">Mobile &amp; Web v2.0</span>
+        </div>
+      </a>
 
+      <nav class="flex flex-col gap-1">
+        <a href="/index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-primary-container/70 dark:bg-blue-600/20 text-on-primary-container dark:text-blue-300 font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[20px]">translate</span>
+          <span class="text-sm">Transliterate / Editor</span>
+        </a>
+        <a href="/dictionary.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] hover:text-on-surface dark:hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">menu_book</span>
+          <span class="text-sm font-medium">Dictionary</span>
+        </a>
+        <a href="/cheat-sheet.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] hover:text-on-surface dark:hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">tag</span>
+          <span class="text-sm font-medium">Franco Cheat Sheet</span>
+        </a>
+        <button type="button" onclick="openSearchModal()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] hover:text-on-surface dark:hover:text-white transition-colors text-left w-full">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+          <span class="text-sm font-medium">Arabic Search</span>
+        </button>
+        <button type="button" onclick="openHistoryModal()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] hover:text-on-surface dark:hover:text-white transition-colors text-left w-full">
+          <span class="material-symbols-outlined text-[20px]">history</span>
+          <span class="text-sm font-medium">Saved History</span>
+        </button>
+        <button type="button" data-pwa-install-btn onclick="YamliV2.promptInstallPwa()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] hover:text-on-surface dark:hover:text-white transition-colors text-left w-full">
+          <span class="material-symbols-outlined text-[20px]">install_mobile</span>
+          <span class="text-sm font-medium">Download App</span>
+        </button>
+        <a href="/settings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] hover:text-on-surface dark:hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span class="text-sm font-medium">Settings</span>
+        </a>
+        <a href="/support.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] hover:text-on-surface dark:hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-orange-500">favorite</span>
+          <span class="text-sm font-medium">Support / Donate</span>
+        </a>
+      </nav>
+    </div>
 
+    <div class="flex flex-col gap-2 pt-4 border-t border-outline-variant/40 dark:border-[#2e3d56]">
+      <div class="flex items-center justify-between px-3 py-2 text-on-surface-variant dark:text-slate-400">
+        <span class="text-xs font-medium uppercase tracking-wider">Theme Mode</span>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded-lg bg-surface-container dark:bg-[#1c2637] hover:bg-surface-container-high text-primary dark:text-amber-400 transition-colors" aria-label="Toggle theme">
+          <span data-theme-icon class="material-symbols-outlined text-[18px]">dark_mode</span>
+        </button>
+      </div>
+      <div class="px-3 py-1 text-[11px] text-on-surface-variant dark:text-slate-400 font-medium leading-relaxed">
+        © 2026 Yamli Mobile • v2.0 Pro
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= DESKTOP TOP HEADER (lg+) ================= -->
+  <header class="hidden lg:flex fixed top-0 left-64 right-0 h-16 bg-surface/85 dark:bg-[#0f141c]/90 backdrop-blur-xl border-b border-outline-variant/25 dark:border-[#222d40] z-40 items-center justify-between px-8" dir="ltr">
+    <div class="flex items-center gap-3 flex-1 max-w-xl">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary dark:text-slate-400 text-[19px]">search</span>
+        <input id="desktopQuickInput" type="text" placeholder="Type Franco & press Enter to convert or search Arabic (e.g. marhaban, 7abibi)..." class="w-full bg-surface-container-lowest dark:bg-[#182030] text-on-surface dark:text-white text-sm pl-11 pr-4 py-2 rounded-xl border border-outline-variant/50 dark:border-[#2e3d56] focus:outline-none focus:ring-2 focus:ring-primary transition-all placeholder:text-on-surface-variant/60 dark:placeholder:text-slate-500" />
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <div class="relative flex items-center bg-surface-container-low dark:bg-[#182030] px-2.5 py-1.5 rounded-xl border border-outline-variant/40 dark:border-[#2e3d56]">
+        <span class="material-symbols-outlined text-[17px] text-primary dark:text-blue-400 mr-1.5">translate</span>
+        <select id="desktopTranslateLang" onchange="syncTargetLanguage(this.value)" class="bg-transparent text-on-surface dark:text-white text-xs font-semibold border-0 p-0 pr-5 focus:ring-0 cursor-pointer">
+          <option value="en">English (EN)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="de">Deutsch (DE)</option>
+          <option value="es">Español (ES)</option>
+          <option value="it">Italiano (IT)</option>
+          <option value="zh-CN">中文 (ZH)</option>
+          <option value="ar">العربية (AR)</option>
+        </select>
+      </div>
+
+      <button type="button" onclick="copyEditorText()" class="px-3.5 py-2 bg-primary hover:bg-primary-dim text-on-primary text-xs font-semibold rounded-xl transition-colors shadow-sm flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[16px]">content_copy</span>
+        <span>Quick Copy</span>
+      </button>
+
+      <a href="/support.html" class="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-bold flex items-center gap-1 shadow-sm transition-all">
+        <span class="material-symbols-outlined text-[15px]">favorite</span>
+        <span>Donate</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE TOP BAR (< lg) ================= -->
+  <header class="lg:hidden fixed top-0 w-full z-50 pt-safe bg-surface/90 dark:bg-[#0f141c]/90 backdrop-blur-xl border-b border-surface-container dark:border-[#222d40] shadow-[0_1px_12px_rgba(49,93,169,0.06)]">
+    <div class="h-16 px-3.5 flex items-center justify-between gap-2">
+      <!-- Logo & Brand Identity -->
+      <a href="/index.html" class="flex items-center gap-2.5 shrink-0" dir="ltr">
+        <div class="relative w-9 h-9 rounded-xl overflow-hidden shadow-sm ring-1 ring-black/5 dark:ring-amber-500/30 shrink-0 bg-white flex items-center justify-center">
+          <img src="/assets/aistudio/screen_7392185d.png" alt="Yamli Mobile Pro" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex flex-col leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-extrabold tracking-tight text-primary dark:text-blue-400">Yamli Mobile</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-xs">PRO</span>
+          </div>
+          <span class="text-[11px] font-medium text-on-surface-variant dark:text-slate-400 font-headline">المحرر الذكي للفرانكو</span>
+        </div>
+      </a>
+
+      <!-- Mobile Action Items -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Translate Target Dropdown Toggle -->
+        <div class="relative">
+          <button id="mobileLangToggleBtn" type="button" onclick="toggleLanguageMenu()" class="h-8 px-2 rounded-lg bg-surface-container dark:bg-[#182030] hover:bg-surface-container-high dark:hover:bg-[#222d40] text-primary dark:text-blue-400 font-semibold text-[11px] flex items-center gap-1 transition-colors border border-outline-variant/30 dark:border-[#2e3d56]" title="لغة الترجمة">
+            <span class="material-symbols-outlined text-[15px]">translate</span>
+            <span id="mobileLangCode">EN</span>
+            <span class="material-symbols-outlined text-[12px] opacity-70">expand_more</span>
+          </button>
+        </div>
+
+        <!-- Dark/Light Toggle -->
+        <button id="themeToggle" type="button" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي" class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-amber-500/15 hover:bg-surface-container dark:hover:bg-amber-500/25 text-on-surface-variant dark:text-amber-400 border border-transparent dark:border-amber-500/30 flex items-center justify-center transition-colors" title="تبديل المظهر">
+          <span id="themeIcon" class="text-[14px]">🌙</span>
+        </button>
+
+        <!-- Donate CTA -->
+        <a href="/support.html" class="h-8 px-2.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-[11px] flex items-center gap-1 shadow-xs active:scale-95 transition-all" title="تبرع لدعم يملي">
+          <span class="material-symbols-outlined text-[14px]">favorite</span>
+          <span class="hidden sm:inline">تبرع</span>
+        </a>
+
+        <!-- Share Button -->
+        <button type="button" onclick="shareEditorText()" aria-label="مشاركة" class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#182030] hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 border border-transparent dark:border-[#2e3d56] flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-[17px]">share</span>
+        </button>
+
+        <!-- Settings link -->
+        <a href="/settings.html" aria-label="الإعدادات" class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#182030] hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 border border-transparent dark:border-[#2e3d56] flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-[17px]">tune</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= TRANSLATION LANGUAGE PICKER POPOVER ================= -->
+  <div id="languagePrompt" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/45 backdrop-blur-xs px-4">
+    <div class="w-full max-w-sm rounded-2xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/40 dark:border-[#2e3d56] p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary dark:text-blue-400">translate</span>
+          <h3 class="text-sm font-bold text-on-surface dark:text-white">اختر لغة الترجمة الفورية (DeepL)</h3>
+        </div>
+        <button type="button" onclick="hideLanguagePrompt()" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-400 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+        <button type="button" onclick="translateEditorText('en')" class="py-2.5 px-3 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary hover:text-white dark:hover:bg-blue-600 text-on-surface dark:text-slate-200 border border-outline-variant/30 dark:border-[#2e3d56] transition-colors">English</button>
+        <button type="button" onclick="translateEditorText('fr')" class="py-2.5 px-3 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary hover:text-white dark:hover:bg-blue-600 text-on-surface dark:text-slate-200 border border-outline-variant/30 dark:border-[#2e3d56] transition-colors">Français</button>
+        <button type="button" onclick="translateEditorText('de')" class="py-2.5 px-3 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary hover:text-white dark:hover:bg-blue-600 text-on-surface dark:text-slate-200 border border-outline-variant/30 dark:border-[#2e3d56] transition-colors">Deutsch</button>
+        <button type="button" onclick="translateEditorText('es')" class="py-2.5 px-3 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary hover:text-white dark:hover:bg-blue-600 text-on-surface dark:text-slate-200 border border-outline-variant/30 dark:border-[#2e3d56] transition-colors">Español</button>
+        <button type="button" onclick="translateEditorText('it')" class="py-2.5 px-3 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary hover:text-white dark:hover:bg-blue-600 text-on-surface dark:text-slate-200 border border-outline-variant/30 dark:border-[#2e3d56] transition-colors">Italiano</button>
+        <button type="button" onclick="translateEditorText('zh-CN')" class="py-2.5 px-3 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary hover:text-white dark:hover:bg-blue-600 text-on-surface dark:text-slate-200 border border-outline-variant/30 dark:border-[#2e3d56] transition-colors">中文 (Chinese)</button>
+        <button type="button" onclick="translateEditorText('ar')" class="col-span-2 py-2.5 px-3 rounded-xl bg-secondary-container/70 dark:bg-emerald-950/60 hover:bg-tertiary hover:text-white text-on-secondary-container dark:text-emerald-300 border border-tertiary/20 transition-colors">العربية (Arabic)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ARABIC FONT POPUP MENU ================= -->
+  <div id="fontPopupMenu" role="menu" aria-label="اختيار الخط العربي" class="hidden fixed z-[75] w-52 rounded-2xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/40 dark:border-[#2e3d56] shadow-xl p-1.5 space-y-0.5">
+    <div class="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400 border-b border-outline-variant/20 dark:border-[#2e3d56] mb-1">
+      الخط العربي للمحرر
+    </div>
+    <button type="button" role="menuitem" data-font-option="Amiri" onclick="applyEditorFont('Amiri')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-on-surface dark:text-slate-200 hover:bg-surface-container-low dark:hover:bg-[#222d40] transition-colors">
+      <span style="font-family: 'Amiri', serif;" class="text-sm">أميري (Amiri)</span>
+      <span data-font-check class="material-symbols-outlined text-[16px] opacity-0">check</span>
+    </button>
+    <button type="button" role="menuitem" data-font-option="Tajawal" onclick="applyEditorFont('Tajawal')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-on-surface dark:text-slate-200 hover:bg-surface-container-low dark:hover:bg-[#222d40] transition-colors">
+      <span style="font-family: 'Tajawal', sans-serif;" class="text-sm">تجوال (Tajawal)</span>
+      <span data-font-check class="material-symbols-outlined text-[16px] opacity-0">check</span>
+    </button>
+    <button type="button" role="menuitem" data-font-option="Noto Naskh Arabic" onclick="applyEditorFont('Noto Naskh Arabic')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-on-surface dark:text-slate-200 hover:bg-surface-container-low dark:hover:bg-[#222d40] transition-colors">
+      <span style="font-family: 'Noto Naskh Arabic', serif;" class="text-sm">نسخ (Noto Naskh)</span>
+      <span data-font-check class="material-symbols-outlined text-[16px] opacity-0">check</span>
+    </button>
+    <button type="button" role="menuitem" data-font-option="Lateef" onclick="applyEditorFont('Lateef')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-on-surface dark:text-slate-200 hover:bg-surface-container-low dark:hover:bg-[#222d40] transition-colors">
+      <span style="font-family: 'Lateef', serif;" class="text-base">لطيف (Lateef)</span>
+      <span data-font-check class="material-symbols-outlined text-[16px] opacity-0">check</span>
+    </button>
+    <button type="button" role="menuitem" data-font-option="Reem Kufi" onclick="applyEditorFont('Reem Kufi')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-on-surface dark:text-slate-200 hover:bg-surface-container-low dark:hover:bg-[#222d40] transition-colors">
+      <span style="font-family: 'Reem Kufi', sans-serif;" class="text-sm">ريم كوفي (Reem Kufi)</span>
+      <span data-font-check class="material-symbols-outlined text-[16px] opacity-0">check</span>
+    </button>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="lg:pl-64 pt-20 pb-28 lg:pb-12 flex-1">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-5">
+
+      <!-- Engine Status & Desktop Mode / Font Bar -->
+      <section id="engineStatusSection" class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Status Pill Banner (matches screen_067709da.png) -->
+        <div class="flex items-center justify-between gap-3 bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/30 dark:border-[#2e3d56] rounded-2xl px-4 py-2.5 shadow-sm flex-1 md:flex-initial">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-tertiary dark:bg-emerald-400 animate-pulse shrink-0"></span>
+            <div>
+              <div class="text-xs font-extrabold text-on-surface dark:text-white flex items-center gap-1.5">
+                <span>محرك يملي الذكي v2.0 Pro</span>
+                <span class="hidden sm:inline text-[10px] font-mono px-1.5 py-0.5 rounded bg-primary-container/50 dark:bg-blue-500/20 text-on-primary-container dark:text-blue-300">Live</span>
+              </div>
+              <div id="engineStatusSub" class="text-[11px] text-on-surface-variant dark:text-slate-400">
+                جاهز ويعمل دون إنترنت (Offline Ready)
+              </div>
+            </div>
+          </div>
+          <span id="yamliApiBadge" class="text-[11px] font-semibold text-primary dark:text-blue-400 bg-surface-container-low dark:bg-[#222d40] px-2.5 py-1 rounded-lg border border-outline-variant/30 dark:border-[#2e3d56]">يملي مفعل</span>
+        </div>
+
+        <!-- Desktop Workspace Mode Controls -->
+        <div class="hidden lg:flex items-center justify-end gap-2">
+          <div class="flex items-center bg-surface-container dark:bg-[#182030] rounded-xl p-1 border border-outline-variant/30 dark:border-[#2e3d56]">
+            <button id="modeUnifiedBtn" type="button" onclick="setWorkspaceMode('unified')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-primary dark:bg-blue-600 text-white shadow-xs transition-all">محرر موحد</button>
+            <button id="modeSplitBtn" type="button" onclick="setWorkspaceMode('split')" class="px-3 py-1 rounded-lg text-xs font-medium text-on-surface-variant dark:text-slate-300 hover:text-on-surface dark:hover:text-white transition-all">عرض ثنائي (Split)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MAIN PRO EDITOR CARD ================= -->
+      <section id="editorCardSection" class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl border border-outline-variant/35 dark:border-[#2e3d56] shadow-[0_2px_16px_rgba(43,102,194,0.05)] overflow-hidden">
+
+        <!-- Rich Formatting & Action Toolbar -->
+        <div class="flex items-center justify-between gap-1.5 px-3 py-2.5 border-b border-surface-container dark:border-[#222d40] bg-surface-container-low/50 dark:bg-[#131924] overflow-x-auto no-scrollbar">
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="newDocument()" title="نص جديد (حفظ الحالي في السجل)" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 hover:text-primary flex items-center justify-center transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[18px]">note_add</span>
+            </button>
+            <button type="button" onclick="cutEditorText()" data-requires-text title="قص" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 hover:text-primary flex items-center justify-center transition-colors shrink-0 disabled:opacity-35">
+              <span class="material-symbols-outlined text-[18px]">content_cut</span>
+            </button>
+            <button type="button" onclick="copyEditorText()" data-requires-text title="نسخ" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 hover:text-primary flex items-center justify-center transition-colors shrink-0 disabled:opacity-35">
+              <span class="material-symbols-outlined text-[18px]">content_copy</span>
+            </button>
+            <button type="button" onclick="pasteToEditor()" title="لصق" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 hover:text-primary flex items-center justify-center transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[18px]">content_paste</span>
+            </button>
+            <button type="button" onclick="selectAllEditor()" data-requires-text title="تحديد الكل" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 hover:text-primary flex items-center justify-center transition-colors shrink-0 disabled:opacity-35">
+              <span class="material-symbols-outlined text-[18px]">select_all</span>
+            </button>
+            <span class="h-4 w-px bg-outline-variant/40 dark:bg-[#2e3d56] mx-0.5 shrink-0"></span>
+            <button id="alignBtn" type="button" onclick="toggleEditorAlignment()" title="محاذاة النص" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 hover:text-primary flex items-center justify-center transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[18px]">format_align_center</span>
+            </button>
+            <button id="boldBtn" type="button" onclick="toggleEditorBold()" title="خط عريض" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface dark:text-slate-200 font-bold text-sm flex items-center justify-center transition-colors shrink-0">
+              B
+            </button>
+            <button id="fontMenuBtn" type="button" onclick="toggleFontMenu(event)" title="اختيار الخط العربي" aria-label="اختيار الخط العربي" aria-haspopup="true" aria-expanded="false" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 hover:text-primary flex items-center justify-center transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[18px]">font_download</span>
+            </button>
+            <button type="button" onclick="adjustEditorFontSize(2)" title="تكبير الخط" class="h-8 px-1.5 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 hover:text-primary text-xs font-bold flex items-center justify-center transition-colors shrink-0">
+              +A
+            </button>
+            <button type="button" onclick="adjustEditorFontSize(-2)" title="تصغير الخط" class="h-8 px-1.5 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 hover:text-primary text-xs font-bold flex items-center justify-center transition-colors shrink-0">
+              -A
+            </button>
+            <span class="h-4 w-px bg-outline-variant/40 dark:bg-[#2e3d56] mx-0.5 shrink-0"></span>
+            <button type="button" onclick="listenEditorText()" data-requires-text title="استماع صوتي" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 hover:text-primary flex items-center justify-center transition-colors shrink-0 disabled:opacity-35">
+              <span class="material-symbols-outlined text-[18px]">volume_up</span>
+            </button>
+            <button type="button" onclick="openHistoryModal()" title="سجل النصوص المحفوظة" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 hover:text-primary flex items-center justify-center transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[18px]">history</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="exitEditorFocusBtn" type="button" onclick="exitEditorFocusMode()" title="إظهار الشريط العلوي" aria-label="إظهار الشريط العلوي" class="hidden w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-primary dark:text-blue-400 items-center justify-center transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[18px]">close_fullscreen</span>
+            </button>
+            <button type="button" onclick="requestClearEditor()" data-requires-text title="مسح النص" class="w-8 h-8 rounded-lg hover:bg-error-container/20 text-on-surface-variant dark:text-slate-400 hover:text-error flex items-center justify-center transition-colors shrink-0 disabled:opacity-35">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Candidate Suggestions Strip -->
+        <div id="suggestionsRow" class="px-3.5 py-2 border-b border-surface-container-low dark:border-[#222d40] flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] font-bold text-primary dark:text-blue-400 shrink-0 flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+            <span>اقتراحات:</span>
+          </span>
+          <div id="suggestionsChips" class="flex items-center gap-1.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Workspace Body (Unified or Split View on Desktop) -->
+        <div id="workspaceGrid" class="grid grid-cols-1">
+          <!-- Optional Split Left Column (hidden in Unified Mode) -->
+          <div id="splitLatinPane" class="hidden p-4 border-b md:border-b-0 md:border-l border-surface-container dark:border-[#2e3d56] bg-surface-container-low/30 dark:bg-[#131924]/50 flex-col justify-between" dir="ltr">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-secondary dark:text-teal-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-secondary dark:bg-teal-400"></span>
+                  Latin / Franco Input
+                </span>
+                <span class="text-[11px] font-mono text-on-surface-variant dark:text-slate-400">e.g. marhaban bikum</span>
+              </div>
+              <textarea id="splitLatinInput" rows="6" placeholder="Type Franco here (e.g. marhaban bikum fi yamli mobile)..." class="w-full bg-transparent border-0 p-0 text-sm font-mono text-on-surface dark:text-white placeholder:text-on-surface-variant/50 focus:ring-0 resize-none leading-relaxed"></textarea>
+            </div>
+            <div class="pt-2 border-t border-outline-variant/20 dark:border-[#2e3d56] flex items-center justify-between text-[11px] text-on-surface-variant dark:text-slate-400">
+              <span>Live offline phonetic mirror</span>
+              <button type="button" onclick="convertWholeEditor()" class="text-primary dark:text-blue-400 font-semibold hover:underline">Sync →</button>
+            </div>
+          </div>
+
+          <!-- Primary Real Yamli Editor Area -->
+          <div class="p-4 flex flex-col justify-between">
+            <textarea id="textbox_id_1" name="myTextArea" dir="rtl" autocomplete="on" autofocus placeholder="Oktob hona.. اكتب هنا بالفرانكو أو بالعربية (مثال: marhaban bikum)..." class="w-full text-on-surface dark:text-white placeholder:text-on-surface-variant/45 dark:placeholder:text-slate-500 resize-y leading-relaxed transition-all p-0" style="font-family: 'Amiri', 'Noto Naskh Arabic', serif; font-size: 26px;"></textarea>
+
+            <!-- Caret Franco Hint & Counter Bar -->
+            <div class="mt-3 pt-2.5 border-t border-surface-container dark:border-[#222d40] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span id="editorCounter" class="text-[11px] font-medium text-on-surface-variant dark:text-slate-400">0 حرفاً • 0 كلمات</span>
+                <button type="button" id="autoConvertNowBtn" onclick="convertWholeEditor()" class="hidden px-2 py-0.5 rounded-md bg-tertiary-container/60 dark:bg-emerald-950/70 text-on-tertiary-container dark:text-emerald-300 text-[11px] font-bold hover:opacity-90 transition-opacity">
+                  تحويل الفرانكو ← عربي
+                </button>
+              </div>
+              <div id="francoHintPill" class="flex items-center gap-1.5 font-mono text-[11px] text-primary dark:text-blue-400 bg-surface-container-low dark:bg-[#131924] px-2.5 py-1 rounded-lg border border-outline-variant/25 dark:border-[#2e3d56]" dir="ltr">
+                <span class="material-symbols-outlined text-[13px]">keyboard</span>
+                <span id="francoHintText">Space = auto-convert</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- One-Tap Bottom Action Row inside Card (matches screen_067709da.png) -->
+        <div class="px-3.5 pb-3.5 pt-1 flex items-center gap-2">
+          <button type="button" onclick="copyEditorText()" data-requires-text class="flex-1 h-11 px-4 rounded-xl bg-primary hover:bg-primary-dim dark:bg-blue-600 dark:hover:bg-blue-500 text-on-primary font-bold text-xs flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all disabled:opacity-45">
+            <span class="material-symbols-outlined text-[18px]">content_copy</span>
+            <span>نسخ النص</span>
+          </button>
+
+          <button type="button" onclick="searchGoogleFromEditor()" data-requires-text class="h-11 px-3.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface dark:text-slate-200 border border-outline-variant/30 dark:border-[#2e3d56] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors disabled:opacity-45">
+            <span class="material-symbols-outlined text-[18px]">search</span>
+            <span class="hidden sm:inline">بحث جوجل</span>
+          </button>
+
+          <button type="button" onclick="shareEditorText()" data-requires-text class="h-11 px-3.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface dark:text-slate-200 border border-outline-variant/30 dark:border-[#2e3d56] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors disabled:opacity-45">
+            <span class="material-symbols-outlined text-[18px]">share</span>
+            <span class="hidden sm:inline">مشاركة</span>
+          </button>
+
+          <button type="button" onclick="showLanguagePrompt()" data-requires-text title="ترجمة عبر DeepL" class="h-11 px-3.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/50 dark:hover:bg-blue-500/20 text-primary dark:text-blue-400 border border-outline-variant/30 dark:border-[#2e3d56] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors disabled:opacity-45">
+            <span class="material-symbols-outlined text-[18px]">g_translate</span>
+            <span class="hidden md:inline">ترجمة</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= TRANSLATED OUTPUT PANEL (Standalone, appears after DeepL request) ================= -->
+      <section id="translatedPanel" class="hidden bg-surface-container-lowest dark:bg-[#182030] rounded-2xl border border-primary/30 dark:border-blue-500/40 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-primary/10 dark:bg-blue-950/50 border-b border-primary/15 dark:border-blue-500/20 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary dark:text-blue-400 text-[19px]">translate</span>
+            <h2 class="text-xs font-bold text-on-surface dark:text-white">النص المترجم (DeepL Translation)</h2>
+            <span id="translatedLangBadge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-primary text-white">EN</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="toggleTranslationVisBtn" type="button" onclick="toggleTranslationBody()" title="إخفاء / إظهار الترجمة" class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center hover:bg-primary-dim transition-colors">
+              <span id="translationVisIcon" class="material-symbols-outlined text-[17px] text-white">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="translatedBody" class="p-4 space-y-3">
+          <div id="translatedLoading" class="hidden items-center gap-2 text-xs text-primary dark:text-blue-400 font-semibold py-2">
+            <span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span>
+            <span>جاري الترجمة عبر DeepL...</span>
+          </div>
+          <div id="translatedOutput" dir="auto" class="text-base leading-relaxed text-on-surface dark:text-white bg-surface-container-low/60 dark:bg-[#131924] p-3.5 rounded-xl border border-outline-variant/25 dark:border-[#2e3d56] min-h-[72px] select-all"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="copyTranslatedText()" class="h-9 px-3 rounded-lg bg-surface-container dark:bg-[#222d40] hover:bg-surface-container-high text-on-surface dark:text-white text-xs font-semibold flex items-center gap-1 transition-colors">
+                <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                <span>نسخ</span>
+              </button>
+              <button type="button" onclick="shareTranslatedText()" class="h-9 px-3 rounded-lg bg-surface-container dark:bg-[#222d40] hover:bg-surface-container-high text-on-surface dark:text-white text-xs font-semibold flex items-center gap-1 transition-colors">
+                <span class="material-symbols-outlined text-[16px]">share</span>
+                <span>مشاركة</span>
+              </button>
+              <button type="button" onclick="searchTranslatedText()" class="h-9 px-3 rounded-lg bg-surface-container dark:bg-[#222d40] hover:bg-surface-container-high text-on-surface dark:text-white text-xs font-semibold flex items-center gap-1 transition-colors">
+                <span class="material-symbols-outlined text-[16px]">search</span>
+                <span>بحث</span>
+              </button>
+              <button type="button" onclick="listenTranslatedText()" class="h-9 px-3 rounded-lg bg-surface-container dark:bg-[#222d40] hover:bg-surface-container-high text-on-surface dark:text-white text-xs font-semibold flex items-center gap-1 transition-colors">
+                <span class="material-symbols-outlined text-[16px]">volume_up</span>
+                <span>نطق</span>
+              </button>
+            </div>
+            <a id="openInDeepLBtn" href="https://www.deepl.com/translator" target="_blank" rel="noopener noreferrer" class="h-9 px-3.5 rounded-lg bg-primary dark:bg-blue-600 text-white text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition-opacity">
+              <span>Open in DeepL</span>
+              <span class="material-symbols-outlined text-[15px]">open_in_new</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DESKTOP SPECIMEN VARIATIONS (lg+) ================= -->
+      <section class="hidden lg:flex flex-col gap-3 bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-5 border border-outline-variant/30 dark:border-[#2e3d56] shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs uppercase font-bold text-on-surface-variant dark:text-slate-400 tracking-wider">معاينة الخطوط العربية المتوفرة • Specimen Variations</span>
+          <span class="text-xs text-tertiary dark:text-emerald-400 font-semibold">Auto-synced</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-surface-container-low/60 dark:bg-[#131924] flex items-center justify-between gap-3 border border-outline-variant/20 dark:border-[#2e3d56]">
+            <div class="min-w-0">
+              <span class="text-[10px] font-mono text-on-surface-variant dark:text-slate-400 block">Amiri Classic</span>
+              <p id="specimenAmiri" class="text-lg text-on-surface dark:text-white truncate mt-0.5" style="font-family: 'Amiri', serif;">مرحباً بكم في يملي موبايل الجديد</p>
+            </div>
+            <button type="button" onclick="applyEditorFont('Amiri')" class="shrink-0 text-xs font-bold text-primary dark:text-blue-400 hover:underline">استخدام</button>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-container-low/60 dark:bg-[#131924] flex items-center justify-between gap-3 border border-outline-variant/20 dark:border-[#2e3d56]">
+            <div class="min-w-0">
+              <span class="text-[10px] font-mono text-on-surface-variant dark:text-slate-400 block">Tajawal Modern</span>
+              <p id="specimenTajawal" class="text-base text-on-surface dark:text-white truncate mt-0.5" style="font-family: 'Tajawal', sans-serif;">مرحباً بكم في يملي موبايل الجديد</p>
+            </div>
+            <button type="button" onclick="applyEditorFont('Tajawal')" class="shrink-0 text-xs font-bold text-primary dark:text-blue-400 hover:underline">استخدام</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FRANCO NUMERAL QUICK REFERENCE ================= -->
+      <section class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-4 sm:p-5 border border-outline-variant/30 dark:border-[#2e3d56] shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-primary dark:text-blue-400 font-mono font-bold text-sm">#</span>
+            <h2 class="text-xs sm:text-sm font-bold text-on-surface dark:text-white">دليل أرقام الفرانكو (Franco Arabic Key)</h2>
+          </div>
+          <span class="text-[11px] text-on-surface-variant dark:text-slate-400">اضغط للإدراج الفوري</span>
+        </div>
+
+        <div class="grid grid-cols-4 sm:grid-cols-8 gap-2 text-center">
+          <button type="button" onclick="insertTokenAtCursor('2')" class="p-2.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/40 dark:hover:bg-[#222d40] border border-outline-variant/25 dark:border-[#2e3d56] transition-all active:scale-95">
+            <span class="block font-mono text-sm font-bold text-on-surface dark:text-white">2</span>
+            <span class="block font-headline text-base font-bold text-primary dark:text-blue-400">ء / ق</span>
+            <span class="block font-mono text-[10px] text-on-surface-variant dark:text-slate-400">2ahwa</span>
+          </button>
+          <button type="button" onclick="insertTokenAtCursor('3')" class="p-2.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/40 dark:hover:bg-[#222d40] border border-outline-variant/25 dark:border-[#2e3d56] transition-all active:scale-95">
+            <span class="block font-mono text-sm font-bold text-on-surface dark:text-white">3</span>
+            <span class="block font-headline text-base font-bold text-primary dark:text-blue-400">ع</span>
+            <span class="block font-mono text-[10px] text-on-surface-variant dark:text-slate-400">3alam</span>
+          </button>
+          <button type="button" onclick="insertTokenAtCursor('4')" class="p-2.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/40 dark:hover:bg-[#222d40] border border-outline-variant/25 dark:border-[#2e3d56] transition-all active:scale-95">
+            <span class="block font-mono text-sm font-bold text-on-surface dark:text-white">4</span>
+            <span class="block font-headline text-base font-bold text-primary dark:text-blue-400">ش</span>
+            <span class="block font-mono text-[10px] text-on-surface-variant dark:text-slate-400">4ams</span>
+          </button>
+          <button type="button" onclick="insertTokenAtCursor('5')" class="p-2.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/40 dark:hover:bg-[#222d40] border border-outline-variant/25 dark:border-[#2e3d56] transition-all active:scale-95">
+            <span class="block font-mono text-sm font-bold text-on-surface dark:text-white">5</span>
+            <span class="block font-headline text-base font-bold text-primary dark:text-blue-400">خ</span>
+            <span class="block font-mono text-[10px] text-on-surface-variant dark:text-slate-400">5obz</span>
+          </button>
+          <button type="button" onclick="insertTokenAtCursor('6')" class="p-2.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/40 dark:hover:bg-[#222d40] border border-outline-variant/25 dark:border-[#2e3d56] transition-all active:scale-95">
+            <span class="block font-mono text-sm font-bold text-on-surface dark:text-white">6</span>
+            <span class="block font-headline text-base font-bold text-primary dark:text-blue-400">ط</span>
+            <span class="block font-mono text-[10px] text-on-surface-variant dark:text-slate-400">6ayeb</span>
+          </button>
+          <button type="button" onclick="insertTokenAtCursor('7')" class="p-2.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/40 dark:hover:bg-[#222d40] border border-outline-variant/25 dark:border-[#2e3d56] transition-all active:scale-95">
+            <span class="block font-mono text-sm font-bold text-on-surface dark:text-white">7</span>
+            <span class="block font-headline text-base font-bold text-primary dark:text-blue-400">ح</span>
+            <span class="block font-mono text-[10px] text-on-surface-variant dark:text-slate-400">7alwa</span>
+          </button>
+          <button type="button" onclick="insertTokenAtCursor('8')" class="p-2.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/40 dark:hover:bg-[#222d40] border border-outline-variant/25 dark:border-[#2e3d56] transition-all active:scale-95">
+            <span class="block font-mono text-sm font-bold text-on-surface dark:text-white">8</span>
+            <span class="block font-headline text-base font-bold text-primary dark:text-blue-400">غ</span>
+            <span class="block font-mono text-[10px] text-on-surface-variant dark:text-slate-400">8aym</span>
+          </button>
+          <button type="button" onclick="insertTokenAtCursor('9')" class="p-2.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/40 dark:hover:bg-[#222d40] border border-outline-variant/25 dark:border-[#2e3d56] transition-all active:scale-95">
+            <span class="block font-mono text-sm font-bold text-on-surface dark:text-white">9</span>
+            <span class="block font-headline text-base font-bold text-primary dark:text-blue-400">ص</span>
+            <span class="block font-mono text-[10px] text-on-surface-variant dark:text-slate-400">9aba7</span>
+          </button>
+        </div>
+
+        <!-- Quick Common Phrases -->
+        <div class="pt-2 border-t border-surface-container dark:border-[#222d40] flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
+          <span class="text-[11px] font-semibold text-on-surface-variant dark:text-slate-400 shrink-0">عبارات شائعة:</span>
+          <button type="button" onclick="insertArabicWord('شكراً')" class="shrink-0 px-2.5 py-1 rounded-lg bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/40 text-on-surface dark:text-slate-200 border border-outline-variant/25 dark:border-[#2e3d56] transition-colors">
+            <span class="font-mono text-primary dark:text-blue-400">shukran</span> → شكراً
+          </button>
+          <button type="button" onclick="insertArabicWord('إن شاء الله')" class="shrink-0 px-2.5 py-1 rounded-lg bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/40 text-on-surface dark:text-slate-200 border border-outline-variant/25 dark:border-[#2e3d56] transition-colors">
+            <span class="font-mono text-primary dark:text-blue-400">inshallah</span> → إن شاء الله
+          </button>
+          <button type="button" onclick="insertArabicWord('حبيبي')" class="shrink-0 px-2.5 py-1 rounded-lg bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/40 text-on-surface dark:text-slate-200 border border-outline-variant/25 dark:border-[#2e3d56] transition-colors">
+            <span class="font-mono text-primary dark:text-blue-400">habibi</span> → حبيبي
+          </button>
+          <button type="button" onclick="insertArabicWord('صباح الخير')" class="shrink-0 px-2.5 py-1 rounded-lg bg-surface-container-low dark:bg-[#131924] hover:bg-primary-container/40 text-on-surface dark:text-slate-200 border border-outline-variant/25 dark:border-[#2e3d56] transition-colors">
+            <span class="font-mono text-primary dark:text-blue-400">sba7 el 5er</span> → صباح الخير
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= PRO INTEGRATED TOOLS GRID ================= -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/dictionary.html" class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-4 border border-outline-variant/30 dark:border-[#2e3d56] shadow-sm hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-xl bg-primary-container/40 dark:bg-blue-500/15 text-primary dark:text-blue-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">menu_book</span>
+            </span>
+            <span class="text-[11px] font-semibold text-primary dark:text-blue-400">المعجم</span>
+          </div>
+          <h3 class="text-xs sm:text-sm font-bold text-on-surface dark:text-white">قاموس المعاني والجذور</h3>
+          <p class="text-[11px] text-on-surface-variant dark:text-slate-400 leading-relaxed">ابحث عن أصول الكلمات والمترادفات الفورية.</p>
+        </a>
+
+        <button type="button" onclick="showLanguagePrompt()" class="text-right bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-4 border border-outline-variant/30 dark:border-[#2e3d56] shadow-sm hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-2">
+          <div class="flex items-center justify-between w-full">
+            <span class="w-9 h-9 rounded-xl bg-secondary-container/70 dark:bg-emerald-500/15 text-tertiary dark:text-emerald-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">translate</span>
+            </span>
+            <span class="text-[11px] font-semibold text-tertiary dark:text-emerald-400">ترجمة سريعة</span>
+          </div>
+          <h3 class="text-xs sm:text-sm font-bold text-on-surface dark:text-white">ترجمة فورية DeepL</h3>
+          <p class="text-[11px] text-on-surface-variant dark:text-slate-400 leading-relaxed">ترجمة دقيقة للنص إلى الإنجليزية والفرنسية وغيرها.</p>
+        </button>
+
+        <a href="/cheat-sheet.html" class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-4 border border-outline-variant/30 dark:border-[#2e3d56] shadow-sm hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">tag</span>
+            </span>
+            <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">الفرانكو</span>
+          </div>
+          <h3 class="text-xs sm:text-sm font-bold text-on-surface dark:text-white">دليل الفرانكو الشامل</h3>
+          <p class="text-[11px] text-on-surface-variant dark:text-slate-400 leading-relaxed">أرقام الحروف، التركيبات الصوتية، ومختبر التحويل.</p>
+        </a>
+
+        <a href="/settings.html" class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-4 border border-outline-variant/30 dark:border-[#2e3d56] shadow-sm hover:shadow-md hover:border-primary/40 transition-all flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="w-9 h-9 rounded-xl bg-surface-container dark:bg-[#222d40] text-on-surface-variant dark:text-slate-300 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">settings</span>
+            </span>
+            <span class="text-[11px] font-semibold text-on-surface-variant dark:text-slate-400">التخصيص</span>
+          </div>
+          <h3 class="text-xs sm:text-sm font-bold text-on-surface dark:text-white">الإعدادات والتفضيلات</h3>
+          <p class="text-[11px] text-on-surface-variant dark:text-slate-400 leading-relaxed">اختر الخط، المظهر، واللهجة، وتصدير السجل.</p>
+        </a>
+      </section>
+
+      <!-- ================= PWA INSTALL & ADBLOCKER NOTICE ROW ================= -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- PWA Install Card -->
+        <div class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-5 border border-outline-variant/30 dark:border-[#2e3d56] shadow-sm flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-primary dark:bg-blue-600 text-white flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">install_mobile</span>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-on-surface dark:text-white">إضافة على شكل تطبيق (Install PWA)</h3>
+                <p class="text-[11px] text-on-surface-variant dark:text-slate-400 mt-0.5">احصل على لوحة مفاتيح يملي مباشرة على شاشة هاتفك</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary-container dark:bg-emerald-950/70 text-on-secondary-container dark:text-emerald-300 shrink-0">Offline Ready</span>
+          </div>
+          <p class="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed">
+            هذا الموقع يدعم خاصية التنزيل على شكل تطبيق للويب. يمكنك إضافة تطبيق الويب من خلال النقر على زر في الأسفل للوصول الفوري دون فتح المتصفح.
+          </p>
+          <button type="button" data-pwa-install-btn onclick="YamliV2.promptInstallPwa()" class="w-full h-10 rounded-xl bg-primary hover:bg-primary-dim dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs">
+            <span class="material-symbols-outlined text-[18px]">add_to_home_screen</span>
+            <span>تثبيت تطبيق يملي للويب</span>
+          </button>
+        </div>
+
+        <!-- Ad Blocker Advisory Card -->
+        <div class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-5 border border-outline-variant/30 dark:border-[#2e3d56] shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 mb-2">
+              <span class="material-symbols-outlined text-[20px]">warning</span>
+              <h3 class="text-sm font-bold">هام ⚠ ملاحظة التوافق</h3>
+            </div>
+            <p class="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed">
+              إذا لم تشتغل أداة يملي بظهور أيقونة يملي البنفسجية وتحول الكتابة من اليمين إلى اليسار، المرجو إيقاف تفعيل <strong class="font-mono text-on-surface dark:text-white">"Ad Blocker"</strong> مؤقتاً. هذا الموقع لا يحتوي على أية برمجيات خبيثة أو ضارة، كما يتوفر المحرك المحلي كبديل فوري دائماً.
+            </p>
+          </div>
+          <details class="rounded-xl bg-surface-container-low dark:bg-[#131924] p-3 border border-outline-variant/25 dark:border-[#2e3d56]">
+            <summary class="text-xs font-bold text-primary dark:text-blue-400 cursor-pointer flex items-center justify-between list-none">
+              <span>كيفية إيقاف مانع الإعلانات</span>
+              <span class="material-symbols-outlined text-[16px]">expand_more</span>
+            </summary>
+            <p class="text-[11px] text-on-surface-variant dark:text-slate-400 mt-2 leading-relaxed">
+              لا يستطيع الموقع إيقاف مانع الإعلانات تلقائياً. افتح إعدادات المتصفح أو إضافة الحجب، اسمح لهذا الموقع، ثم أعد تحميل الصفحة.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================= ABOUT YAMLI MOBILE SECTION ================= -->
+      <section class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-5 sm:p-7 border border-outline-variant/30 dark:border-[#2e3d56] shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-primary dark:bg-blue-400"></span>
+            <h2 class="text-lg sm:text-xl font-bold font-headline text-on-surface dark:text-white">من هو يملي موبايل 🟐</h2>
+          </div>
+          <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-surface-container-low dark:bg-[#131924] text-on-surface-variant dark:text-slate-300">Yamli Mobile Core v2.0</span>
+        </div>
+        <p class="text-xs sm:text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+          يتيح يملي موبايل للمستخدمين الكتابة باللغة العربية بدون لوحة مفاتيح عربية، من داخل متصفح الويب الخاص بهم وخاصةً على الهواتف الذكية. تعتمد هذه التقنية على محرك التحويل الحرفي في الوقت الفعلي والذي يحول الكلمات المكتوبة بأحرف لاتينية إلى أقرب ما يعادلها باللغة العربية. تعتمد هذه الخدمة على محرك يملي عربي، وهو محرك بحث يركز على تقديم نتائج بحث أكثر صلة لاستعلام عربي من خلال توسيعه ليشمل التمثيلات اللاتينية الأكثر استخدامًا. يمكن للمستخدم أيضاً من خلال هذه الخدمة أن يقوم بنسخ، لصق، حذف، البحث على جوجل، الترجمة عبر DeepL، ومشاركة النص عبر التطبيقات.
+        </p>
+      </section>
+
+      <!-- ================= SUPPORT / DONATE BANNER CARD ================= -->
+      <section class="rounded-2xl bg-gradient-to-br from-[#0f172a] via-[#172554] to-[#1e3a8a] text-white p-5 sm:p-6 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-blue-500/25">
+        <div class="space-y-1">
+          <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-300">SUPPORT THE PROJECT</span>
+          <h3 class="text-lg font-bold font-headline">Help keep Yamli Mobile free</h3>
+          <p class="text-xs text-slate-200 max-w-lg leading-relaxed">
+            Support the work behind Arabic typing, DeepL translation, and continued open improvements without ads.
+          </p>
+        </div>
+        <a href="/support.html" class="shrink-0 h-11 px-5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs flex items-center gap-2 shadow-md transition-all active:scale-95">
+          <span class="material-symbols-outlined text-[17px]">favorite</span>
+          <span>تبرع / Donate</span>
+        </a>
+      </section>
+
+      <!-- ================= FOOTER ================= -->
+      <footer class="pt-4 pb-6 border-t border-outline-variant/25 dark:border-[#222d40] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant dark:text-slate-400">
+        <div class="flex items-center gap-2">
+          <span class="font-mono">© 2026 Yamli Mobile.</span>
+          <span>جميع الحقوق محفوظة.</span>
+          <span class="font-mono px-2 py-0.5 rounded bg-surface-container dark:bg-[#182030] text-[10px] font-semibold">v2.0 Pro</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="/dictionary.html" class="hover:text-primary dark:hover:text-blue-400 transition-colors">المعجم</a>
+          <a href="/cheat-sheet.html" class="hover:text-primary dark:hover:text-blue-400 transition-colors">دليل الفرانكو</a>
+          <a href="/support.html" class="hover:text-primary dark:hover:text-blue-400 transition-colors">تبرع / Support</a>
+          <a href="/contact.html" class="hover:text-primary dark:hover:text-blue-400 transition-colors">اتصل بنا</a>
+          <a href="/return-policy/" class="hover:text-primary dark:hover:text-blue-400 transition-colors">سياسة الاسترجاع</a>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- ================= CLEAR CONFIRMATION MODAL ================= -->
+  <div id="clearConfirmModal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/50 backdrop-blur-xs px-4">
+    <div class="w-full max-w-xs rounded-2xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/40 dark:border-[#2e3d56] p-5 shadow-2xl text-center space-y-4">
+      <div class="w-11 h-11 rounded-full bg-error-container/20 text-error mx-auto flex items-center justify-center">
+        <span class="material-symbols-outlined text-2xl">delete_forever</span>
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-on-surface dark:text-white">تأكيد !</h3>
+        <p class="text-xs text-on-surface-variant dark:text-slate-400 mt-1">هل تريد مسح النص الحالي من المحرر؟</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="confirmClearYes" type="button" class="flex-1 h-10 rounded-xl bg-error text-white font-bold text-xs hover:opacity-90 transition-opacity">نعم، مسح</button>
+        <button id="confirmClearNo" type="button" class="flex-1 h-10 rounded-xl bg-surface-container dark:bg-[#222d40] text-on-surface dark:text-white font-semibold text-xs hover:bg-surface-container-high transition-colors">لا، إبقاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HISTORY DRAWER MODAL ================= -->
+  <div id="historyDrawerModal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/50 backdrop-blur-xs px-4">
+    <div class="w-full max-w-md max-h-[80vh] flex flex-col rounded-2xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/40 dark:border-[#2e3d56] shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-outline-variant/25 dark:border-[#2e3d56] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary dark:text-blue-400">history</span>
+          <h3 class="text-sm font-bold text-on-surface dark:text-white">سجل النصوص المحفوظة محلياً</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="clearSavedHistory()" class="text-[11px] font-semibold text-error hover:underline">مسح السجل</button>
+          <button type="button" onclick="closeHistoryModal()" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] flex items-center justify-center text-on-surface-variant dark:text-slate-400">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+      </div>
+      <div id="historyListContainer" class="p-4 space-y-2.5 overflow-y-auto flex-1">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ARABIC SEARCH MODAL ================= -->
+  <div id="searchModal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/50 backdrop-blur-xs px-4">
+    <div id="searchModalCard" class="w-full max-w-md rounded-2xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/40 dark:border-[#2e3d56] p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary dark:text-blue-400">manage_search</span>
+          <h3 class="text-sm font-bold text-on-surface dark:text-white">بحث عربي ذكي عبر جوجل</h3>
+        </div>
+        <button type="button" onclick="closeSearchModal()" aria-label="إغلاق نافذة البحث" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] flex items-center justify-center text-on-surface-variant dark:text-slate-400">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div class="space-y-2.5">
+        <div class="relative">
+          <input id="searchModalInput" type="text" dir="rtl" autocomplete="off" placeholder="اكتب بالفرانكو أو بالعربية للبحث (مثال: marhaban)..." class="w-full h-11 pl-9 pr-3.5 rounded-xl bg-surface-container-low dark:bg-[#131924] text-sm text-on-surface dark:text-white border border-outline-variant/40 dark:border-[#2e3d56] focus:outline-none focus:ring-2 focus:ring-primary" style="font-family: 'Amiri', 'Noto Naskh Arabic', serif;" />
+          <button id="searchModalClearBtn" type="button" onclick="clearSearchModalInput()" title="مسح" aria-label="مسح مربع البحث" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-400 items-center justify-center">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+          </button>
+        </div>
+        <div id="searchModalSuggestions" class="hidden flex-wrap items-center gap-1.5"></div>
+        <div class="flex items-center justify-between gap-2 min-h-[20px]">
+          <p id="searchModalPreview" class="text-xs text-primary dark:text-blue-400 font-semibold truncate"></p>
+          <button id="searchConvertBtn" type="button" onclick="convertSearchModalText()" class="hidden shrink-0 px-2.5 py-0.5 rounded-md bg-tertiary-container/60 dark:bg-emerald-950/70 text-on-tertiary-container dark:text-emerald-300 text-[11px] font-bold hover:opacity-90 transition-opacity">
+            تحويل الآن
+          </button>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="executeSearchModal()" class="flex-1 h-10 rounded-xl bg-primary dark:bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-[17px]">search</span>
+          <span>بحث على جوجل</span>
+        </button>
+        <button type="button" onclick="insertSearchToEditor()" class="h-10 px-4 rounded-xl bg-surface-container dark:bg-[#222d40] text-on-surface dark:text-white font-semibold text-xs">
+          نقل للمحرر
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PWA INSTALL INSTRUCTIONS MODAL ================= -->
+  <div id="pwaInstallModal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/50 backdrop-blur-xs px-4">
+    <div class="w-full max-w-sm rounded-2xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/40 dark:border-[#2e3d56] p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary dark:text-blue-400">install_mobile</span>
+          <h3 class="text-sm font-bold text-on-surface dark:text-white">تثبيت تطبيق يملي موبايل</h3>
+        </div>
+        <button type="button" onclick="closePwaModal()" class="w-8 h-8 rounded-lg hover:bg-surface-container dark:hover:bg-[#222d40] flex items-center justify-center text-on-surface-variant dark:text-slate-400">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div class="space-y-2.5 text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed">
+        <div class="p-3 rounded-xl bg-surface-container-low dark:bg-[#131924]">
+          <strong class="text-on-surface dark:text-white block mb-1">Android / Chrome:</strong>
+          اضغط على قائمة المتصفح <span class="font-mono font-bold">(⋮)</span> ثم اختر <strong>"إضافة إلى الشاشة الرئيسية"</strong> أو <strong>"Install App"</strong>.
+        </div>
+        <div class="p-3 rounded-xl bg-surface-container-low dark:bg-[#131924]">
+          <strong class="text-on-surface dark:text-white block mb-1">iPhone / iPad (Safari):</strong>
+          اضغط على زر المشاركة <span class="font-mono font-bold">(⎋)</span> في الأسفل ثم اختر <strong>"إضافة إلى الصفحة الرئيسية"</strong> (Add to Home Screen).
+        </div>
+      </div>
+      <button type="button" onclick="closePwaModal()" class="w-full h-10 rounded-xl bg-primary dark:bg-blue-600 text-white font-bold text-xs">حسناً</button>
+    </div>
+  </div>
+
+  <!-- ================= FIXED MOBILE BOTTOM TAB NAVIGATION (< lg) ================= -->
+  <nav class="lg:hidden fixed bottom-0 w-full z-50 pb-safe bg-surface/90 dark:bg-[#0f141c]/95 backdrop-blur-xl border-t border-surface-container dark:border-[#222d40] shadow-[0_-2px_16px_rgba(49,93,169,0.06)]" dir="ltr">
+    <div class="flex items-center justify-around h-16 px-1 max-w-md mx-auto">
+      <a href="/index.html" class="flex flex-col items-center justify-center w-14 h-14 text-primary dark:text-blue-400 font-bold transition-colors">
+        <span class="material-symbols-outlined text-[22px]">edit_note</span>
+        <span class="text-[10px] mt-0.5 tracking-tight font-label">المحرر</span>
+      </a>
+      <a href="/dictionary.html" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-white transition-colors">
+        <span class="material-symbols-outlined text-[22px]">menu_book</span>
+        <span class="text-[10px] mt-0.5 tracking-tight font-label">المعجم</span>
+      </a>
+      <button type="button" onclick="openSearchModal()" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-white transition-colors">
+        <span class="material-symbols-outlined text-[22px]">search</span>
+        <span class="text-[10px] mt-0.5 tracking-tight font-label">البحث</span>
+      </button>
+      <a href="/cheat-sheet.html" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-white transition-colors">
+        <span class="material-symbols-outlined text-[22px]">tag</span>
+        <span class="text-[10px] mt-0.5 tracking-tight font-label">الفرانكو</span>
+      </a>
+      <button type="button" data-pwa-install-btn onclick="YamliV2.promptInstallPwa()" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-white transition-colors">
+        <span class="material-symbols-outlined text-[22px]">download</span>
+        <span class="text-[10px] mt-0.5 tracking-tight font-label">التطبيق</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= YAMLI EXTERNAL API + V2 CONTROLLER ================= -->
+  <script type="text/javascript" src="https://api.yamli.com/js/yamli_api.js"></script>
+  <script src="/yamli_spacebar_handler_v4.js"></script>
+  <script>
+    (function() {
+      var editor = document.getElementById('textbox_id_1');
+      var splitInput = document.getElementById('splitLatinInput');
+      var desktopQuickInput = document.getElementById('desktopQuickInput');
+      var suggestionsChips = document.getElementById('suggestionsChips');
+      var editorCounter = document.getElementById('editorCounter');
+      var francoHintText = document.getElementById('francoHintText');
+      var autoConvertNowBtn = document.getElementById('autoConvertNowBtn');
+      var fontMenuBtn = document.getElementById('fontMenuBtn');
+      var fontPopupMenu = document.getElementById('fontPopupMenu');
+
+      var currentTargetLang = 'en';
+      var currentFont = 'Amiri';
+      var currentFontSize = 26;
+      var yamliExternalReady = false;
+      var isBold = false;
+      var isCentered = false;
+      var lastTranslationVisible = true;
+      var lastTranslatedText = '';
+      var lastAutoSavedText = '';
+
+      // Initialize external Yamli API safely
+      try {
+        if (typeof Yamli === 'object' && Yamli.init({
+          uiLanguage: 'ar',
+          startMode: 'onOrUserDefault',
+          uiFontFamily: 'Amiri',
+          settingsColor: '#315da9',
+          settingsLinkColor: '#315da9'
+        })) {
+          Yamli.yamlify('textbox_id_1', {
+            settingsPlacement: 'inside',
+            showTutorialLink: true,
+            showDirectionLink: true
+          });
+          yamliExternalReady = true;
+        }
+      } catch (err) {
+        yamliExternalReady = false;
+      }
+
+      function updateApiStatusBadge() {
+        var badge = document.getElementById('yamliApiBadge');
+        var sub = document.getElementById('engineStatusSub');
+        var online = window.YamliV2 ? window.YamliV2.isOnline() : (typeof navigator === 'undefined' || navigator.onLine !== false);
+        if (!online) {
+          if (badge) badge.textContent = 'وضع أوفلاين نشط';
+          if (sub) sub.textContent = 'لا يوجد اتصال — المحرك المحلي والخطوط المخبأة جاهزة';
+        } else if (yamliExternalReady) {
+          if (badge) badge.textContent = 'يملي متصل + أوفلاين';
+          if (sub) sub.textContent = 'محرك يملي الرسمي نشط مع النسخة الاحتياطية المحلية';
+        } else {
+          if (badge) badge.textContent = 'المحرك المحلي نشط';
+          if (sub) sub.textContent = 'جاهز للتحويل الفوري محلياً بدون قيود';
+        }
+      }
+
+      window.addEventListener('yamli:connectivity', updateApiStatusBadge);
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function applySettingsOnLoad() {
+        if (!window.YamliV2) return;
+        var s = window.YamliV2.getSettings();
+        currentFontSize = s.fontSize || 26;
+        applyEditorFont(s.font || 'Amiri', true);
+        editor.style.fontSize = currentFontSize + 'px';
+
+        // Support prefill via ?text=... (e.g. from Dictionary / Cheat Sheet)
+        var params = new URLSearchParams(window.location.search);
+        var queryText = params.get('text');
+        if (queryText) {
+          editor.value = queryText.slice(0, 10000);
+        }
+        refreshEditorState();
+      }
+
+      function hasLatinTokens(text) {
+        return /[a-zA-Z]/.test(text || '');
+      }
+
+      function getActiveTrailingToken(value, caretPos) {
+        var before = (value || '').slice(0, caretPos);
+        var match = before.match(/([a-zA-Z0-9']+)$/);
+        return match ? { token: match[1], start: before.length - match[1].length, end: caretPos } : null;
+      }
+
+      function renderSuggestions() {
+        if (!window.YamliV2 || !suggestionsChips) return;
+        var s = window.YamliV2.getSettings();
+        var row = document.getElementById('suggestionsRow');
+        if (!s.showSuggestions) {
+          if (row) row.classList.add('hidden');
+          return;
+        }
+        if (row) row.classList.remove('hidden');
+
+        var val = editor.value || '';
+        var caret = typeof editor.selectionStart === 'number' ? editor.selectionStart : val.length;
+        var active = getActiveTrailingToken(val, caret);
+        var items = [];
+
+        if (active && active.token) {
+          items = window.YamliV2.getSuggestionsForWord(active.token);
+          if (francoHintText) {
+            francoHintText.textContent = 'Franco: ' + active.token;
+          }
+        } else {
+          if (francoHintText) {
+            francoHintText.textContent = 'Space = auto-convert';
+          }
+          items = [
+            { ar: 'مرحباً', lat: 'marhaban' },
+            { ar: 'شكراً', lat: 'shukran' },
+            { ar: 'إن شاء الله', lat: 'inshallah' },
+            { ar: 'صباح الخير', lat: 'sba7 el 5er' }
+          ];
+        }
+
+        suggestionsChips.innerHTML = items.map(function(item, idx) {
+          var cls = idx === 0
+            ? 'bg-primary dark:bg-blue-600 text-white'
+            : 'bg-surface-container dark:bg-[#222d40] text-on-surface dark:text-slate-200 hover:bg-primary-container/60 dark:hover:bg-blue-500/20';
+          return '<button type="button" data-ar="' + escapeHtml(item.ar) + '" class="suggestion-chip shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all active:scale-95 ' + cls + '">' +
+            '<span>' + escapeHtml(item.ar) + '</span>' +
+            '<span class="text-[10px] opacity-75 font-mono">(' + escapeHtml(item.lat) + ')</span>' +
+          '</button>';
+        }).join('');
+
+        suggestionsChips.querySelectorAll('.suggestion-chip').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var arabicWord = btn.getAttribute('data-ar');
+            applySuggestionWord(arabicWord);
+          });
+        });
+      }
+
+      function applySuggestionWord(arabicWord) {
+        var val = editor.value || '';
+        var caret = typeof editor.selectionStart === 'number' ? editor.selectionStart : val.length;
+        var active = getActiveTrailingToken(val, caret);
+        if (active) {
+          var nextVal = val.slice(0, active.start) + arabicWord + ' ' + val.slice(active.end);
+          editor.value = nextVal;
+          var nextCaret = active.start + arabicWord.length + 1;
+          editor.setSelectionRange(nextCaret, nextCaret);
+        } else {
+          insertArabicWord(arabicWord);
+          return;
+        }
+        editor.focus();
+        refreshEditorState();
+      }
+
+      function refreshEditorState() {
+        var val = editor.value || '';
+        var trimmed = val.trim();
+        var chars = val.length;
+        var words = trimmed ? trimmed.split(/\s+/).length : 0;
+
+        if (editorCounter) {
+          editorCounter.textContent = chars + ' حرفاً • ' + words + ' كلمات';
+        }
+
+        var hasText = trimmed.length > 0;
+        document.querySelectorAll('[data-requires-text]').forEach(function(el) {
+          el.disabled = !hasText;
+        });
+
+        if (autoConvertNowBtn) {
+          if (hasLatinTokens(val)) {
+            autoConvertNowBtn.classList.remove('hidden');
+          } else {
+            autoConvertNowBtn.classList.add('hidden');
+          }
+        }
+
+        // Update desktop font specimens
+        var preview = trimmed || 'مرحباً بكم في يملي موبايل الجديد';
+        var specAmiri = document.getElementById('specimenAmiri');
+        var specTajawal = document.getElementById('specimenTajawal');
+        if (specAmiri) specAmiri.textContent = preview;
+        if (specTajawal) specTajawal.textContent = preview;
+
+        renderSuggestions();
+      }
+
+      // Spacebar fallback conversion when external Yamli menu didn't intercept
+      editor.addEventListener('keydown', function(e) {
+        if (!window.YamliV2) return;
+        var s = window.YamliV2.getSettings();
+        if (!s.autoSpaceConvert) return;
+
+        if (e.key === ' ' || e.code === 'Space') {
+          var manager = editor.yamliManager || editor._yamliManager;
+          if (manager && manager.isMenuVisible && manager.isMenuVisible()) {
+            // Let Yamli's own handler / spacebar v4 handle it
+            setTimeout(refreshEditorState, 60);
+            return;
+          }
+          var caret = typeof editor.selectionStart === 'number' ? editor.selectionStart : editor.value.length;
+          var active = getActiveTrailingToken(editor.value, caret);
+          if (active && active.token) {
+            var converted = window.YamliV2.transliterateWord(active.token);
+            if (converted && converted !== active.token) {
+              e.preventDefault();
+              var nextVal = editor.value.slice(0, active.start) + converted + ' ' + editor.value.slice(active.end);
+              editor.value = nextVal;
+              var nextCaret = active.start + converted.length + 1;
+              editor.setSelectionRange(nextCaret, nextCaret);
+              refreshEditorState();
+            }
+          }
+        }
+      });
+
+      // Editor Focus / Slide-Up Mode when the user starts using it
+      var editorCardSection = document.getElementById('editorCardSection');
+      var exitEditorFocusBtn = document.getElementById('exitEditorFocusBtn');
+      var isEditorFocused = false;
+
+      window.enterEditorFocusMode = function() {
+        if (!isEditorFocused) {
+          isEditorFocused = true;
+          document.body.classList.add('editor-focused');
+          if (exitEditorFocusBtn) {
+            exitEditorFocusBtn.classList.remove('hidden');
+            exitEditorFocusBtn.classList.add('flex');
+          }
+        }
+        if (window.scrollY > 12) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+
+      window.exitEditorFocusMode = function() {
+        if (!isEditorFocused) return;
+        isEditorFocused = false;
+        document.body.classList.remove('editor-focused');
+        if (exitEditorFocusBtn) {
+          exitEditorFocusBtn.classList.add('hidden');
+          exitEditorFocusBtn.classList.remove('flex');
+        }
+      };
+
+      editor.addEventListener('pointerdown', window.enterEditorFocusMode);
+      editor.addEventListener('input', function() {
+        window.enterEditorFocusMode();
+        refreshEditorState();
+      });
+      editor.addEventListener('keyup', renderSuggestions);
+      editor.addEventListener('click', renderSuggestions);
+
+      // Split View live input sync
+      if (splitInput) {
+        splitInput.addEventListener('pointerdown', window.enterEditorFocusMode);
+        splitInput.addEventListener('input', function() {
+          if (!window.YamliV2) return;
+          window.enterEditorFocusMode();
+          editor.value = window.YamliV2.transliterateText(splitInput.value);
+          refreshEditorState();
+        });
+      }
+
+      document.addEventListener('pointerdown', function(e) {
+        if (!isEditorFocused || !editorCardSection) return;
+        var t = e.target;
+        if (editorCardSection.contains(t)) return;
+        if (fontPopupMenu && fontPopupMenu.contains(t)) return;
+        if (t && t.closest && t.closest('#languagePrompt, #clearConfirmModal, #historyDrawerModal, #searchModal, #pwaInstallModal, .yamliapi_menuPanel')) return;
+        window.exitEditorFocusMode();
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && isEditorFocused) {
+          if (fontPopupMenu && !fontPopupMenu.classList.contains('hidden')) return;
+          window.exitEditorFocusMode();
+          editor.blur();
+        }
+      });
+
+      // Desktop top bar quick convert / search
+      if (desktopQuickInput) {
+        desktopQuickInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' && desktopQuickInput.value.trim()) {
+            e.preventDefault();
+            var converted = window.YamliV2 ? window.YamliV2.transliterateText(desktopQuickInput.value) : desktopQuickInput.value;
+            editor.value = converted;
+            refreshEditorState();
+            editor.focus();
+            window.YamliV2.showToast('تم تحويل العبارة إلى المحرر');
+          }
+        });
+      }
+
+      // Auto-save to local history every 10s (from TASKS.md)
+      setInterval(function() {
+        if (!window.YamliV2) return;
+        var val = (editor.value || '').trim();
+        if (val && val !== lastAutoSavedText) {
+          window.YamliV2.saveToHistory(val);
+          lastAutoSavedText = val;
+        }
+      }, 10000);
+
+      function updateFontMenuActive(fontName) {
+        if (!fontPopupMenu) return;
+        fontPopupMenu.querySelectorAll('[data-font-option]').forEach(function(item) {
+          var isMatch = item.getAttribute('data-font-option') === fontName;
+          var check = item.querySelector('[data-font-check]');
+          item.classList.toggle('bg-primary/10', isMatch);
+          item.classList.toggle('dark:bg-blue-500/20', isMatch);
+          item.classList.toggle('text-primary', isMatch);
+          item.classList.toggle('dark:text-blue-300', isMatch);
+          if (check) check.classList.toggle('opacity-0', !isMatch);
+        });
+      }
+
+      window.closeFontMenu = function() {
+        if (!fontPopupMenu) return;
+        fontPopupMenu.classList.add('hidden');
+        if (fontMenuBtn) {
+          fontMenuBtn.setAttribute('aria-expanded', 'false');
+          fontMenuBtn.classList.remove('bg-primary', 'text-white');
+        }
+      };
+
+      window.toggleFontMenu = function(e) {
+        if (e) e.stopPropagation();
+        if (!fontPopupMenu || !fontMenuBtn) return;
+        var willOpen = fontPopupMenu.classList.contains('hidden');
+        if (!willOpen) {
+          window.closeFontMenu();
+          return;
+        }
+        var rect = fontMenuBtn.getBoundingClientRect();
+        var menuWidth = 208;
+        var leftPos = Math.max(12, Math.min(window.innerWidth - menuWidth - 12, rect.left + rect.width / 2 - menuWidth / 2));
+        fontPopupMenu.style.top = (rect.bottom + 8) + 'px';
+        fontPopupMenu.style.left = leftPos + 'px';
+        fontPopupMenu.classList.remove('hidden');
+        fontMenuBtn.setAttribute('aria-expanded', 'true');
+        fontMenuBtn.classList.add('bg-primary', 'text-white');
+        updateFontMenuActive(currentFont);
+      };
+
+      document.addEventListener('click', function(e) {
+        if (!fontPopupMenu || fontPopupMenu.classList.contains('hidden')) return;
+        if (!fontPopupMenu.contains(e.target) && fontMenuBtn && !fontMenuBtn.contains(e.target)) {
+          window.closeFontMenu();
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') window.closeFontMenu();
+      });
+
+      // Expose global UI handlers
+      window.applyEditorFont = function(fontName, silent) {
+        var stackMap = {
+          'Amiri': "'Amiri', 'Noto Naskh Arabic', serif",
+          'Tajawal': "'Tajawal', 'Noto Naskh Arabic', sans-serif",
+          'Noto Naskh Arabic': "'Noto Naskh Arabic', 'Amiri', serif",
+          'Lateef': "'Lateef', 'Amiri', serif",
+          'Reem Kufi': "'Reem Kufi', 'Tajawal', sans-serif"
+        };
+        currentFont = stackMap[fontName] ? fontName : 'Amiri';
+        editor.style.fontFamily = stackMap[currentFont];
+        updateFontMenuActive(currentFont);
+        window.closeFontMenu();
+        if (!silent && window.YamliV2) {
+          window.YamliV2.saveSettings({ font: currentFont });
+          window.YamliV2.showToast('تم تغيير الخط إلى ' + currentFont);
+        }
+      };
+
+      window.adjustEditorFontSize = function(delta) {
+        currentFontSize = Math.max(16, Math.min(46, currentFontSize + delta));
+        editor.style.fontSize = currentFontSize + 'px';
+        if (window.YamliV2) {
+          window.YamliV2.saveSettings({ fontSize: currentFontSize });
+        }
+      };
+
+      window.toggleEditorBold = function() {
+        isBold = !isBold;
+        editor.style.fontWeight = isBold ? '700' : '400';
+        var btn = document.getElementById('boldBtn');
+        if (btn) {
+          btn.classList.toggle('bg-primary', isBold);
+          btn.classList.toggle('text-white', isBold);
+        }
+      };
+
+      window.toggleEditorAlignment = function() {
+        isCentered = !isCentered;
+        editor.style.textAlign = isCentered ? 'center' : 'right';
+        var btn = document.getElementById('alignBtn');
+        if (btn) {
+          btn.classList.toggle('bg-primary', isCentered);
+          btn.classList.toggle('text-white', isCentered);
+        }
+      };
+
+      window.setWorkspaceMode = function(mode) {
+        var grid = document.getElementById('workspaceGrid');
+        var splitPane = document.getElementById('splitLatinPane');
+        var uBtn = document.getElementById('modeUnifiedBtn');
+        var sBtn = document.getElementById('modeSplitBtn');
+
+        if (mode === 'split') {
+          if (grid) grid.className = 'grid grid-cols-1 md:grid-cols-2';
+          if (splitPane) splitPane.classList.remove('hidden');
+          if (splitPane) splitPane.classList.add('flex');
+          if (sBtn) sBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-primary dark:bg-blue-600 text-white shadow-xs transition-all';
+          if (uBtn) uBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium text-on-surface-variant dark:text-slate-300 hover:text-on-surface dark:hover:text-white transition-all';
+        } else {
+          if (grid) grid.className = 'grid grid-cols-1';
+          if (splitPane) splitPane.classList.add('hidden');
+          if (splitPane) splitPane.classList.remove('flex');
+          if (uBtn) uBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-primary dark:bg-blue-600 text-white shadow-xs transition-all';
+          if (sBtn) sBtn.className = 'px-3 py-1 rounded-lg text-xs font-medium text-on-surface-variant dark:text-slate-300 hover:text-on-surface dark:hover:text-white transition-all';
+        }
+      };
+
+      window.convertWholeEditor = function() {
+        if (!window.YamliV2) return;
+        editor.value = window.YamliV2.transliterateText(editor.value);
+        refreshEditorState();
+        window.YamliV2.showToast('تم تحويل النص إلى العربية');
+      };
+
+      window.insertTokenAtCursor = function(token) {
+        var start = typeof editor.selectionStart === 'number' ? editor.selectionStart : editor.value.length;
+        var end = typeof editor.selectionEnd === 'number' ? editor.selectionEnd : editor.value.length;
+        editor.value = editor.value.slice(0, start) + token + editor.value.slice(end);
+        editor.setSelectionRange(start + token.length, start + token.length);
+        editor.focus();
+        refreshEditorState();
+      };
+
+      window.insertArabicWord = function(word) {
+        var current = editor.value || '';
+        var needsSpace = current.length > 0 && !/\s$/.test(current);
+        editor.value = current + (needsSpace ? ' ' : '') + word + ' ';
+        editor.focus();
+        refreshEditorState();
+      };
+
+      window.newDocument = function() {
+        var val = (editor.value || '').trim();
+        if (val && window.YamliV2) {
+          window.YamliV2.saveToHistory(val);
+          lastAutoSavedText = val;
+        }
+        editor.value = '';
+        if (splitInput) splitInput.value = '';
+        refreshEditorState();
+        editor.focus();
+        if (window.YamliV2) window.YamliV2.showToast(val ? 'تم حفظ النص في السجل وفتح صفحة جديدة' : 'محرر جديد جاهز');
+      };
+
+      window.copyEditorText = function() {
+        if (!window.YamliV2) return;
+        var val = (editor.value || '').trim();
+        if (val) {
+          window.YamliV2.saveToHistory(val);
+          lastAutoSavedText = val;
+        }
+        window.YamliV2.copyToClipboard(editor.value, 'تم نسخ النص إلى الحافظة');
+      };
+
+      window.cutEditorText = function() {
+        var val = (editor.value || '').trim();
+        if (!val) return;
+        if (window.YamliV2) {
+          window.YamliV2.saveToHistory(val);
+          window.YamliV2.copyToClipboard(editor.value, 'تم قص النص إلى الحافظة');
+        }
+        editor.value = '';
+        if (splitInput) splitInput.value = '';
+        refreshEditorState();
+      };
+
+      window.pasteToEditor = function() {
+        if (!navigator.clipboard || !navigator.clipboard.readText) {
+          if (window.YamliV2) window.YamliV2.showToast('استخدم Ctrl+V أو اللصق من لوحة المفاتيح');
+          editor.focus();
+          return;
+        }
+        navigator.clipboard.readText().then(function(clipText) {
+          if (!clipText) {
+            if (window.YamliV2) window.YamliV2.showToast('الحافظة فارغة');
+            return;
+          }
+          window.insertTokenAtCursor(clipText);
+        }).catch(function() {
+          if (window.YamliV2) window.YamliV2.showToast('اسمح بالوصول للحافظة أو استخدم Ctrl+V');
+        });
+      };
+
+      window.selectAllEditor = function() {
+        editor.focus();
+        editor.select();
+        editor.setSelectionRange(0, editor.value.length);
+      };
+
+      window.listenEditorText = function() {
+        if (window.YamliV2) window.YamliV2.speakArabic(editor.value, 'ar-SA');
+      };
+
+      window.shareEditorText = function() {
+        var val = (editor.value || '').trim();
+        if (!val) {
+          if (navigator.share) {
+            navigator.share({ title: 'Yamli Mobile Pro', text: 'اكتب بالعربية بدون كيبورد عربي مع Yamli Mobile Pro', url: window.location.href }).catch(function() {});
+          } else if (window.YamliV2) {
+            window.YamliV2.copyToClipboard(window.location.href, 'تم نسخ رابط التطبيق للمشاركة');
+          }
+          return;
+        }
+        if (navigator.share) {
+          navigator.share({ title: 'Yamli Mobile Pro', text: val }).catch(function() {});
+        } else if (window.YamliV2) {
+          window.YamliV2.copyToClipboard(val, 'تم نسخ النص للمشاركة');
+        }
+      };
+
+      window.searchGoogleFromEditor = function() {
+        var val = (editor.value || '').trim();
+        if (!val) {
+          if (window.YamliV2) window.YamliV2.showToast('اكتب نصاً أولاً للبحث');
+          return;
+        }
+        window.open('https://www.google.com/search?q=' + encodeURIComponent(val) + '&hl=ar', '_blank', 'noopener');
+      };
+
+      // Clear confirmation modal
+      window.requestClearEditor = function() {
+        if (!(editor.value || '').trim()) return;
+        var modal = document.getElementById('clearConfirmModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      document.getElementById('confirmClearYes').addEventListener('click', function() {
+        editor.value = '';
+        if (splitInput) splitInput.value = '';
+        refreshEditorState();
+        var modal = document.getElementById('clearConfirmModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (window.YamliV2) window.YamliV2.showToast('تم مسح المحرر');
+      });
+
+      document.getElementById('confirmClearNo').addEventListener('click', function() {
+        var modal = document.getElementById('clearConfirmModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      // Translation via DeepL Cloudflare Worker
+      window.syncTargetLanguage = function(lang) {
+        currentTargetLang = lang;
+        var mCode = document.getElementById('mobileLangCode');
+        if (mCode) mCode.textContent = lang.toUpperCase().slice(0, 2);
+        var dSel = document.getElementById('desktopTranslateLang');
+        if (dSel) dSel.value = lang;
+      };
+
+      window.toggleLanguageMenu = function() {
+        window.showLanguagePrompt();
+      };
+
+      window.showLanguagePrompt = function() {
+        if (!(editor.value || '').trim()) {
+          if (window.YamliV2) window.YamliV2.showToast('اكتب نصاً أولاً قبل الترجمة');
+          return;
+        }
+        var modal = document.getElementById('languagePrompt');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      window.hideLanguagePrompt = function() {
+        var modal = document.getElementById('languagePrompt');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      window.translateEditorText = function(targetLang) {
+        window.syncTargetLanguage(targetLang);
+        window.hideLanguagePrompt();
+
+        var sourceText = (editor.value || '').trim();
+        if (!sourceText) return;
+
+        // If user left Franco in box, transliterate to Arabic first when translating from Arabic
+        if (hasLatinTokens(sourceText) && targetLang !== 'ar' && window.YamliV2) {
+          sourceText = window.YamliV2.transliterateText(sourceText);
+        }
+
+        var panel = document.getElementById('translatedPanel');
+        var body = document.getElementById('translatedBody');
+        var loading = document.getElementById('translatedLoading');
+        var output = document.getElementById('translatedOutput');
+        var badge = document.getElementById('translatedLangBadge');
+        var deeplBtn = document.getElementById('openInDeepLBtn');
+
+        panel.classList.remove('hidden');
+        body.classList.remove('hidden');
+        lastTranslationVisible = true;
+        document.getElementById('translationVisIcon').textContent = 'visibility';
+        badge.textContent = targetLang.toUpperCase();
+        loading.classList.remove('hidden');
+        loading.classList.add('flex');
+        output.textContent = '';
+
+        deeplBtn.href = window.YamliV2.getDeepLUrl(sourceText, targetLang);
+
+        window.YamliV2.translateViaWorker(sourceText, targetLang)
+          .then(function(data) {
+            loading.classList.add('hidden');
+            loading.classList.remove('flex');
+            var translated = data.translatedText || data.translation || (data.translations && data.translations[0] && data.translations[0].text) || '';
+            if (!translated) {
+              output.textContent = 'تعذر الحصول على نص مترجم. يمكنك المتابعة عبر Open in DeepL.';
+              return;
+            }
+            lastTranslatedText = translated;
+            output.textContent = translated;
+            deeplBtn.href = window.YamliV2.getDeepLUrl(sourceText, targetLang);
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          })
+          .catch(function() {
+            loading.classList.add('hidden');
+            loading.classList.remove('flex');
+            output.textContent = 'خدمة الترجمة السريعة غير متاحة مؤقتاً. اضغط على "Open in DeepL" لإتمام الترجمة مباشرة.';
+            if (window.YamliV2) window.YamliV2.showToast('يمكنك فتح الترجمة مباشرة في DeepL');
+          });
+      };
+
+      window.toggleTranslationBody = function() {
+        lastTranslationVisible = !lastTranslationVisible;
+        var body = document.getElementById('translatedBody');
+        var icon = document.getElementById('translationVisIcon');
+        body.classList.toggle('hidden', !lastTranslationVisible);
+        icon.textContent = lastTranslationVisible ? 'visibility' : 'visibility_off';
+      };
+
+      window.copyTranslatedText = function() {
+        var text = document.getElementById('translatedOutput').textContent;
+        if (window.YamliV2) window.YamliV2.copyToClipboard(text, 'تم نسخ الترجمة');
+      };
+
+      window.shareTranslatedText = function() {
+        var text = (document.getElementById('translatedOutput').textContent || '').trim();
+        if (!text) return;
+        if (navigator.share) {
+          navigator.share({ title: 'Yamli Translation', text: text }).catch(function() {});
+        } else if (window.YamliV2) {
+          window.YamliV2.copyToClipboard(text, 'تم نسخ الترجمة للمشاركة');
+        }
+      };
+
+      window.searchTranslatedText = function() {
+        var text = (document.getElementById('translatedOutput').textContent || '').trim();
+        if (!text) return;
+        window.open('https://www.google.com/search?q=' + encodeURIComponent(text), '_blank', 'noopener');
+      };
+
+      window.listenTranslatedText = function() {
+        var text = (document.getElementById('translatedOutput').textContent || '').trim();
+        if (!text || !window.YamliV2) return;
+        var langMap = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', it: 'it-IT', 'zh-CN': 'zh-CN', ar: 'ar-SA' };
+        window.YamliV2.speakArabic(text, langMap[currentTargetLang] || 'en-US');
+      };
+
+      // History Modal
+      window.openHistoryModal = function() {
+        renderHistoryList();
+        var modal = document.getElementById('historyDrawerModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      };
+
+      window.closeHistoryModal = function() {
+        var modal = document.getElementById('historyDrawerModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      function renderHistoryList() {
+        var container = document.getElementById('historyListContainer');
+        if (!container || !window.YamliV2) return;
+        var list = window.YamliV2.getHistory();
+        if (!list.length) {
+          container.innerHTML = '<div class="text-center py-8 text-xs text-on-surface-variant dark:text-slate-400">لا توجد نصوص محفوظة بعد. يتم الحفظ تلقائياً أثناء الكتابة والنسخ.</div>';
+          return;
+        }
+        container.innerHTML = list.map(function(item) {
+          var dateStr = '';
+          try { dateStr = new Date(item.timestamp).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) {}
+          var safeText = escapeHtml(item.text);
+          var safeId = escapeHtml(item.id);
+          return '<div class="p-3 rounded-xl bg-surface-container-low dark:bg-[#131924] border border-outline-variant/25 dark:border-[#2e3d56] space-y-2">' +
+            '<p class="text-sm text-on-surface dark:text-white font-headline line-clamp-2">' + safeText + '</p>' +
+            '<div class="flex items-center justify-between text-[11px]">' +
+              '<span class="text-on-surface-variant dark:text-slate-400">' + escapeHtml(dateStr) + '</span>' +
+              '<div class="flex items-center gap-2">' +
+                '<button type="button" data-history-load="' + safeId + '" class="text-primary dark:text-blue-400 font-bold hover:underline">فتح في المحرر</button>' +
+                '<button type="button" data-history-copy="' + safeId + '" class="text-on-surface-variant dark:text-slate-300 hover:underline">نسخ</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        if (!container._delegatedHistoryClick) {
+          container._delegatedHistoryClick = true;
+          container.addEventListener('click', function(e) {
+            var loadBtn = e.target && e.target.closest ? e.target.closest('[data-history-load]') : null;
+            if (loadBtn) {
+              window.loadHistoryItem(loadBtn.getAttribute('data-history-load'));
+              return;
+            }
+            var copyBtn = e.target && e.target.closest ? e.target.closest('[data-history-copy]') : null;
+            if (copyBtn) {
+              window.copyHistoryItem(copyBtn.getAttribute('data-history-copy'));
+            }
+          });
+        }
+      }
+
+      window.loadHistoryItem = function(id) {
+        var list = window.YamliV2.getHistory();
+        var found = list.find(function(x) { return x.id === id; });
+        if (found) {
+          editor.value = found.text;
+          refreshEditorState();
+          window.closeHistoryModal();
+          window.YamliV2.showToast('تم تحميل النص في المحرر');
+        }
+      };
+
+      window.copyHistoryItem = function(id) {
+        var list = window.YamliV2.getHistory();
+        var found = list.find(function(x) { return x.id === id; });
+        if (found) window.YamliV2.copyToClipboard(found.text, 'تم نسخ النص');
+      };
+
+      window.clearSavedHistory = function() {
+        try { localStorage.removeItem('yamliHistory'); } catch (e) {}
+        renderHistoryList();
+        if (window.YamliV2) window.YamliV2.showToast('تم مسح السجل المحلي');
+      };
+
+      // Search Modal (Yamli + Live Auto-Transform + Click-Outside Dismiss)
+      var searchModalEl = document.getElementById('searchModal');
+      var searchModalCard = document.getElementById('searchModalCard');
+      var searchModalInput = document.getElementById('searchModalInput');
+      var searchYamlified = false;
+
+      function ensureSearchModalYamlified() {
+        if (searchYamlified || !searchModalInput) return;
+        try {
+          if (typeof Yamli === 'object' && typeof Yamli.yamlify === 'function') {
+            Yamli.yamlify('searchModalInput', {
+              settingsPlacement: 'inside',
+              showTutorialLink: false,
+              showDirectionLink: true
+            });
+            searchYamlified = true;
+          }
+        } catch (err) {}
+      }
+
+      window.openSearchModal = function() {
+        if (!searchModalEl) return;
+        if (searchModalInput && !searchModalInput.value && editor.value.trim()) {
+          searchModalInput.value = editor.value.trim();
+        }
+        searchModalEl.classList.remove('hidden');
+        searchModalEl.classList.add('flex');
+        ensureSearchModalYamlified();
+        updateSearchPreview();
+        setTimeout(function() { if (searchModalInput) searchModalInput.focus(); }, 60);
+      };
+
+      window.closeSearchModal = function() {
+        if (!searchModalEl) return;
+        searchModalEl.classList.add('hidden');
+        searchModalEl.classList.remove('flex');
+        if (searchModalInput) {
+          var manager = searchModalInput.yamliManager || searchModalInput._yamliManager;
+          if (manager && manager.hideTransliterations) {
+            try { manager.hideTransliterations(); } catch (e) {}
+          }
+        }
+      };
+
+      window.clearSearchModalInput = function() {
+        if (!searchModalInput) return;
+        searchModalInput.value = '';
+        updateSearchPreview();
+        searchModalInput.focus();
+      };
+
+      window.convertSearchModalText = function() {
+        if (!searchModalInput || !window.YamliV2) return;
+        searchModalInput.value = window.YamliV2.transliterateText(searchModalInput.value);
+        updateSearchPreview();
+        searchModalInput.focus();
+      };
+
+      function applySearchSuggestionWord(arabicWord) {
+        if (!searchModalInput) return;
+        var val = searchModalInput.value || '';
+        var caret = typeof searchModalInput.selectionStart === 'number' ? searchModalInput.selectionStart : val.length;
+        var active = getActiveTrailingToken(val, caret);
+        if (active) {
+          var nextVal = val.slice(0, active.start) + arabicWord + ' ' + val.slice(active.end);
+          searchModalInput.value = nextVal;
+          var nextCaret = active.start + arabicWord.length + 1;
+          searchModalInput.setSelectionRange(nextCaret, nextCaret);
+        } else {
+          var needsSpace = val.length > 0 && !/\s$/.test(val);
+          searchModalInput.value = val + (needsSpace ? ' ' : '') + arabicWord + ' ';
+        }
+        updateSearchPreview();
+        searchModalInput.focus();
+      }
+
+      function updateSearchPreview() {
+        var prev = document.getElementById('searchModalPreview');
+        var clearBtn = document.getElementById('searchModalClearBtn');
+        var convertBtn = document.getElementById('searchConvertBtn');
+        var suggBox = document.getElementById('searchModalSuggestions');
+        if (!searchModalInput || !prev || !window.YamliV2) return;
+
+        var rawVal = searchModalInput.value || '';
+        var trimmed = rawVal.trim();
+        var hasLatin = hasLatinTokens(rawVal);
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('hidden', !rawVal.length);
+          clearBtn.classList.toggle('flex', rawVal.length > 0);
+        }
+        if (convertBtn) {
+          convertBtn.classList.toggle('hidden', !hasLatin);
+        }
+        prev.textContent = trimmed && hasLatin ? 'التحويل المتوقع: ' + window.YamliV2.transliterateText(trimmed) : '';
+
+        if (suggBox) {
+          var caret = typeof searchModalInput.selectionStart === 'number' ? searchModalInput.selectionStart : rawVal.length;
+          var active = getActiveTrailingToken(rawVal, caret);
+          if (active && active.token) {
+            var items = window.YamliV2.getSuggestionsForWord(active.token);
+            suggBox.innerHTML = items.map(function(item, idx) {
+              var cls = idx === 0
+                ? 'bg-primary dark:bg-blue-600 text-white'
+                : 'bg-surface-container dark:bg-[#222d40] text-on-surface dark:text-slate-200 hover:bg-primary-container/60';
+              return '<button type="button" data-search-ar="' + escapeHtml(item.ar) + '" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ' + cls + '">' + escapeHtml(item.ar) + '</button>';
+            }).join('');
+            suggBox.classList.remove('hidden');
+            suggBox.classList.add('flex');
+            suggBox.querySelectorAll('[data-search-ar]').forEach(function(btn) {
+              btn.addEventListener('click', function() {
+                applySearchSuggestionWord(btn.getAttribute('data-search-ar'));
+              });
+            });
+          } else {
+            suggBox.innerHTML = '';
+            suggBox.classList.add('hidden');
+            suggBox.classList.remove('flex');
+          }
+        }
+      }
+
+      function fallbackConvertSpaceAtCaret() {
+        if (!window.YamliV2 || !searchModalInput) return;
+        var val = searchModalInput.value || '';
+        var caret = typeof searchModalInput.selectionStart === 'number' ? searchModalInput.selectionStart : val.length;
+        if (caret > 0 && (val[caret - 1] === ' ' || val[caret - 1] === '\u00A0')) {
+          var active = getActiveTrailingToken(val, caret - 1);
+          if (active && active.token) {
+            var converted = window.YamliV2.transliterateWord(active.token);
+            if (converted && converted !== active.token) {
+              searchModalInput.value = val.slice(0, active.start) + converted + ' ' + val.slice(caret);
+              var nextCaret = active.start + converted.length + 1;
+              searchModalInput.setSelectionRange(nextCaret, nextCaret);
+            }
+          }
+        }
+      }
+
+      if (searchModalInput) {
+        searchModalInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            window.executeSearchModal();
+            return;
+          }
+          if ((e.key === ' ' || e.code === 'Space') && window.YamliV2) {
+            var manager = searchModalInput.yamliManager || searchModalInput._yamliManager;
+            if (manager && manager.isMenuVisible && manager.isMenuVisible()) {
+              setTimeout(function() {
+                fallbackConvertSpaceAtCaret();
+                updateSearchPreview();
+              }, 80);
+              return;
+            }
+            var caret = typeof searchModalInput.selectionStart === 'number' ? searchModalInput.selectionStart : searchModalInput.value.length;
+            var active = getActiveTrailingToken(searchModalInput.value, caret);
+            if (active && active.token) {
+              var converted = window.YamliV2.transliterateWord(active.token);
+              if (converted && converted !== active.token) {
+                e.preventDefault();
+                var nextVal = searchModalInput.value.slice(0, active.start) + converted + ' ' + searchModalInput.value.slice(active.end);
+                searchModalInput.value = nextVal;
+                var nextCaret = active.start + converted.length + 1;
+                searchModalInput.setSelectionRange(nextCaret, nextCaret);
+                updateSearchPreview();
+              }
+            }
+          }
+        });
+
+        searchModalInput.addEventListener('input', function() {
+          if (window.YamliV2) {
+            var val = searchModalInput.value || '';
+            var caret = typeof searchModalInput.selectionStart === 'number' ? searchModalInput.selectionStart : val.length;
+            if (caret > 0 && (val[caret - 1] === ' ' || val[caret - 1] === '\u00A0')) {
+              var manager = searchModalInput.yamliManager || searchModalInput._yamliManager;
+              if (manager && manager.isMenuVisible && manager.isMenuVisible()) {
+                setTimeout(function() {
+                  fallbackConvertSpaceAtCaret();
+                  updateSearchPreview();
+                }, 80);
+              } else {
+                fallbackConvertSpaceAtCaret();
+              }
+            }
+          }
+          updateSearchPreview();
+        });
+
+        searchModalInput.addEventListener('keyup', updateSearchPreview);
+        searchModalInput.addEventListener('click', updateSearchPreview);
+      }
+
+      // Click outside search popup card (without dismissing when clicking Yamli suggestion menu)
+      if (searchModalEl) {
+        searchModalEl.addEventListener('pointerdown', function(e) {
+          if (!searchModalCard || searchModalCard.contains(e.target)) return;
+          if (e.target && e.target.closest && e.target.closest('.yamliapi_menuPanel')) return;
+          window.closeSearchModal();
+        });
+      }
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && searchModalEl && !searchModalEl.classList.contains('hidden')) {
+          window.closeSearchModal();
+        }
+      });
+
+      window.executeSearchModal = function() {
+        var val = (searchModalInput ? searchModalInput.value : '').trim();
+        if (!val) return;
+        var query = hasLatinTokens(val) && window.YamliV2 ? window.YamliV2.transliterateText(val) : val;
+        if (searchModalInput && query !== val) {
+          searchModalInput.value = query;
+        }
+        window.open('https://www.google.com/search?q=' + encodeURIComponent(query) + '&hl=ar', '_blank', 'noopener');
+        window.closeSearchModal();
+      };
+
+      window.insertSearchToEditor = function() {
+        var val = (searchModalInput ? searchModalInput.value : '').trim();
+        if (!val) return;
+        var query = hasLatinTokens(val) && window.YamliV2 ? window.YamliV2.transliterateText(val) : val;
+        editor.value = query;
+        refreshEditorState();
+        window.closeSearchModal();
+      };
+
+      window.closePwaModal = function() {
+        var modal = document.getElementById('pwaInstallModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      document.addEventListener('DOMContentLoaded', function() {
+        updateApiStatusBadge();
+        applySettingsOnLoad();
+      });
+    })();
+  </script>
+</body>
 </html>

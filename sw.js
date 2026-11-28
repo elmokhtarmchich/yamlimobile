@@ -1,139 +1,324 @@
-const CACHE_NAME = 'yamli-store-v3';
+const CACHE_VERSION = 'v5';
+const PRECACHE_NAME = `yamli-pro-core-${CACHE_VERSION}`;
+const RUNTIME_ASSETS_CACHE = `yamli-pro-assets-${CACHE_VERSION}`;
+const FONTS_CACHE = `yamli-pro-fonts-${CACHE_VERSION}`;
+const CDN_CACHE = `yamli-pro-cdn-${CACHE_VERSION}`;
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      // Cache essential files, but don't fail if some are missing
-      return cache.addAll([
-        '/index.html',
-        '/support.html',
-        '/support.html?v=3',
-        '/return-policy/index.html',
-        '/return-policy/',
-        '/index.js',
-        '/theme.js',
-        '/style.css',
-        '/style.css?v=4',
-        '/sw.js',
-      ]).catch(err => {
-        console.warn('Some files failed to cache:', err);
-        // Continue even if caching fails
+const ALL_ACTIVE_CACHES = [
+  PRECACHE_NAME,
+  RUNTIME_ASSETS_CACHE,
+  FONTS_CACHE,
+  CDN_CACHE
+];
+
+// Critical local shell, scripts, styles, fonts, and icons required offline
+const PRECACHE_URLS = [
+  '/',
+  '/index.html',
+  '/dictionary.html',
+  '/cheat-sheet.html',
+  '/settings.html',
+  '/support.html',
+  '/contact.html',
+  '/return-policy/',
+  '/return-policy/index.html',
+  '/theme.js',
+  '/v2-core.js',
+  '/yamli_spacebar_handler_v4.js',
+  '/style.css',
+  '/site.webmanifest',
+  '/font/regular.woff2',
+  '/assets/aistudio/screen_7392185d.png',
+  '/images/favicon/apple-touch-icon.png',
+  '/images/favicon/favicon-96x96.png',
+  '/images/favicon/favicon.svg',
+  '/images/favicon/favicon.ico',
+  '/images/favicon/web-app-manifest-192x192.png',
+  '/images/favicon/web-app-manifest-512x512.png',
+  '/icon/home.svg',
+  '/icon/pwa.svg'
+];
+
+// Best-effort external critical assets (fonts CSS, Material Icons CSS, Tailwind Play CDN)
+const EXTERNAL_WARM_URLS = [
+  {
+    url: 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500;600;700&family=Lateef&family=Manrope:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap',
+    cache: FONTS_CACHE
+  },
+  {
+    url: 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200',
+    cache: FONTS_CACHE
+  },
+  {
+    url: 'https://cdn.tailwindcss.com?plugins=forms,container-queries',
+    cache: CDN_CACHE
+  }
+];
+
+function fetchWithTimeout(request, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('Network timeout')), timeoutMs);
+    fetch(request)
+      .then((res) => {
+        clearTimeout(timer);
+        resolve(res);
+      })
+      .catch((err) => {
+        clearTimeout(timer);
+        reject(err);
       });
-    }).then(() => {
-      console.log('Service Worker installed, skipping waiting');
-      self.skipWaiting(); // Activate immediately
-    }),
+  });
+}
+
+async function precacheResilient() {
+  const coreCache = await caches.open(PRECACHE_NAME);
+  await Promise.allSettled(
+    PRECACHE_URLS.map(async (url) => {
+      try {
+        const res = await fetch(url, { cache: 'reload' });
+        if (res && res.ok) {
+          await coreCache.put(url, res);
+        }
+      } catch (err) {
+        console.warn('[SW] Precache skipped:', url, err);
+      }
+    })
+  );
+
+  // Best-effort warming of external font stylesheets & Tailwind runtime
+  await Promise.allSettled(
+    EXTERNAL_WARM_URLS.map(async (entry) => {
+      try {
+        const cache = await caches.open(entry.cache);
+        const res = await fetch(entry.url, { mode: 'no-cors' });
+        if (res && (res.ok || res.type === 'opaque')) {
+          await cache.put(entry.url, res);
+        }
+      } catch (err) {
+        // Ignore offline/network failures during optional external warm-up
+      }
+    })
+  );
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    precacheResilient().then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((cacheNames) => Promise.all(
-      cacheNames
-        .filter((cacheName) => cacheName.startsWith('yamli-store') && cacheName !== CACHE_NAME)
-        .map((cacheName) => caches.delete(cacheName))
-    )).then(() => self.clients.claim())
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      if (self.registration && self.registration.navigationPreload) {
+        try {
+          await self.registration.navigationPreload.enable();
+        } catch (err) {}
+      }
+      const cacheNames = await caches.keys();
+      await Promise.all(
+        cacheNames
+          .filter((name) => (name.startsWith('yamli-store') || name.startsWith('yamli-pro-')) && !ALL_ACTIVE_CACHES.includes(name))
+          .map((name) => caches.delete(name))
+      );
+      await self.clients.claim();
+    })()
   );
 });
 
-// Listen for skip waiting message
-self.addEventListener('message', (e) => {
-  if (e.data && e.data.type === 'SKIP_WAITING') {
+self.addEventListener('message', (event) => {
+  if (!event.data) return;
+  if (event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
-  }
-  if (e.data && e.data.type === 'CLAIM_CLIENTS') {
+  } else if (event.data.type === 'CLAIM_CLIENTS') {
     self.clients.claim();
+  } else if (event.data.type === 'WARM_CACHE') {
+    event.waitUntil(precacheResilient());
   }
 });
 
-self.addEventListener('fetch', (e) => {
-  console.log(e.request.url);
-  if (e.request.method !== 'GET') {
-    e.respondWith(fetch(e.request));
+// Strategy 1: Network-first with 2.5s low-connectivity timeout + offline cache fallback (for HTML pages)
+async function handleNavigationRequest(event) {
+  const request = event.request;
+  const cache = await caches.open(PRECACHE_NAME);
+
+  try {
+    const preload = await event.preloadResponse;
+    if (preload && preload.ok) {
+      cache.put(request, preload.clone());
+      return preload;
+    }
+    const networkResponse = await fetchWithTimeout(request, 2500);
+    if (networkResponse && networkResponse.ok) {
+      cache.put(request, networkResponse.clone());
+      return networkResponse;
+    }
+  } catch (err) {
+    // Slow network ("lie-fi") or offline -> fall back to cached shell immediately
+  }
+
+  const cachedExact = await caches.match(request, { ignoreSearch: true });
+  if (cachedExact) return cachedExact;
+
+  const fallbackHome = await caches.match('/index.html');
+  if (fallbackHome) return fallbackHome;
+
+  return new Response('<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><title>Yamli Mobile Offline</title><body style="font-family:sans-serif;text-align:center;padding:3rem"><h2>تعذر الاتصال بالشبكة</h2><p>أعد المحاولة عند توفر الاتصال.</p></body></html>', {
+    status: 503,
+    headers: { 'Content-Type': 'text/html; charset=utf-8' }
+  });
+}
+
+// Strategy 2: Cache-first for immutable font files & Google Fonts stylesheets
+async function handleFontsRequest(request) {
+  const cache = await caches.open(FONTS_CACHE);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+
+  try {
+    const networkResponse = await fetch(request);
+    if (networkResponse && (networkResponse.ok || networkResponse.type === 'opaque')) {
+      cache.put(request, networkResponse.clone());
+    }
+    return networkResponse;
+  } catch (err) {
+    return Response.error();
+  }
+}
+
+// Strategy 3: Stale-while-revalidate for local static assets & Tailwind CDN
+async function handleStaleWhileRevalidate(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
+
+  const networkFetch = fetch(request)
+    .then((networkResponse) => {
+      if (networkResponse && (networkResponse.ok || networkResponse.type === 'opaque')) {
+        cache.put(request, networkResponse.clone());
+      }
+      return networkResponse;
+    })
+    .catch(() => null);
+
+  if (cached) {
+    return cached;
+  }
+
+  const networkRes = await networkFetch;
+  if (networkRes) return networkRes;
+
+  return Response.error();
+}
+
+// Strategy 4: Network-first with short timeout for Yamli external JS bundle
+async function handleExternalScriptWithFallback(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  try {
+    const networkResponse = await fetchWithTimeout(request, 2500);
+    if (networkResponse && (networkResponse.ok || networkResponse.type === 'opaque')) {
+      cache.put(request, networkResponse.clone());
+      return networkResponse;
+    }
+  } catch (err) {}
+
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  return Response.error();
+}
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') {
     return;
   }
-  e.respondWith(
-    caches.match(e.request).then((response) => response || fetch(e.request)),
-  );
+
+  const reqUrl = new URL(request.url);
+
+  // External critical resources (Google Fonts, Material Symbols, Tailwind CDN, Yamli API JS)
+  if (reqUrl.origin !== self.location.origin) {
+    if (reqUrl.hostname === 'fonts.googleapis.com' || reqUrl.hostname === 'fonts.gstatic.com') {
+      event.respondWith(handleFontsRequest(request));
+      return;
+    }
+    if (reqUrl.hostname === 'cdn.tailwindcss.com') {
+      event.respondWith(handleStaleWhileRevalidate(request, CDN_CACHE));
+      return;
+    }
+    if (reqUrl.hostname === 'api.yamli.com' && reqUrl.pathname.startsWith('/js/')) {
+      event.respondWith(handleExternalScriptWithFallback(request, CDN_CACHE));
+      return;
+    }
+    return;
+  }
+
+  // Do not self-cache sw.js aggressively during fetch so browser SW update checks stay fresh
+  if (reqUrl.pathname === '/sw.js') {
+    return;
+  }
+
+  // Same-origin HTML navigation requests
+  if (request.mode === 'navigate' || (request.headers.get('accept') || '').includes('text/html')) {
+    event.respondWith(handleNavigationRequest(event));
+    return;
+  }
+
+  // Same-origin static assets (JS, CSS, WOFF2 fonts, SVG/PNG/ICO icons, Web App Manifest)
+  event.respondWith(handleStaleWhileRevalidate(request, RUNTIME_ASSETS_CACHE));
 });
 
-// Push notification handling
-self.addEventListener('push', (e) => {
-  console.log('[SW] Push event received:', e);
-  
+self.addEventListener('push', (event) => {
   let data = {};
-  
-  // Try to get data from the push event
-  if (e.data) {
+  if (event.data) {
     try {
-      // Try JSON first
-      data = e.data.json();
-      console.log('[SW] Push data (JSON):', data);
+      data = event.data.json();
     } catch (jsonErr) {
       try {
-        // Try text as fallback
-        const text = e.data.text();
-        console.log('[SW] Push data (text):', text);
+        const text = event.data.text();
         try {
           data = JSON.parse(text);
         } catch {
           data = { title: 'Yamli Mobile', body: text };
         }
       } catch (textErr) {
-        console.error('[SW] Failed to parse push data:', textErr);
         data = { title: 'Yamli Mobile', body: 'New notification' };
       }
     }
   } else {
-    console.log('[SW] No push data received, using default');
-    // Try to get data from notification data if stored
     data = { title: 'Yamli Mobile', body: 'New notification received' };
   }
-  
-  // Ensure data has required fields
+
   const title = data.title || data.notification?.title || 'Yamli Mobile';
   const body = data.body || data.message || data.notification?.body || 'New notification';
-  const icon = data.icon || './images/favicon/web-app-manifest-192x192.png';
-  
+  const icon = data.icon || '/images/favicon/web-app-manifest-192x192.png';
+
   const options = {
-    body: body,
-    icon: icon,
-    badge: './images/favicon/favicon-96x96.png',
+    body,
+    icon,
+    badge: '/images/favicon/favicon-96x96.png',
     tag: data.tag || 'yamli-notification',
     requireInteraction: false,
     renotify: false,
     silent: false,
     actions: [
-      { action: 'open', title: 'فتح', icon: './icon/home.svg' },
-      { action: 'close', title: 'إغلاق', icon: './icon/cancel.svg' }
+      { action: 'open', title: 'فتح', icon: '/icon/home.svg' },
+      { action: 'close', title: 'إغلاق' }
     ],
-    data: data
+    data
   };
-  
-  console.log('[SW] Showing notification:', title, options);
-  
-  e.waitUntil(
-    self.registration.showNotification(title, options)
-      .then(() => console.log('[SW] Notification shown successfully'))
-      .catch(err => {
-        console.error('[SW] Failed to show notification:', err);
-        // Fallback: show simple notification
-        return self.registration.showNotification('Yamli Mobile', {
-          body: 'New notification',
-          icon: './images/favicon/web-app-manifest-192x192.png'
-        });
-      })
+
+  event.waitUntil(
+    self.registration.showNotification(title, options).catch(() => {
+      return self.registration.showNotification('Yamli Mobile', {
+        body: 'New notification',
+        icon: '/images/favicon/web-app-manifest-192x192.png'
+      });
+    })
   );
 });
 
-// Notification click handling
-self.addEventListener('notificationclick', (e) => {
-  e.notification.close();
-  
-  if (e.action === 'open' || !e.action) {
-    e.waitUntil(
-      clients.openWindow('/')
-    );
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  if (event.action === 'open' || !event.action) {
+    event.waitUntil(clients.openWindow('/'));
   }
 });
-

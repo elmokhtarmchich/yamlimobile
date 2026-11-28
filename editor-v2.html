@@ -949,10 +949,15 @@
       recentItems.slice(0, 5).forEach(item => {
         const itemEl = document.createElement('div');
         itemEl.className = 'recent-item animate-in';
-        itemEl.innerHTML = `
-          <div class="recent-preview">${item.text.substring(0, 30)}${item.text.length > 30 ? '...' : ''}</div>
-          <div class="recent-time">${formatTime(item.time)}</div>
-        `;
+        const previewEl = document.createElement('div');
+        previewEl.className = 'recent-preview';
+        const txt = String(item.text || '');
+        previewEl.textContent = txt.substring(0, 30) + (txt.length > 30 ? '...' : '');
+        const timeEl = document.createElement('div');
+        timeEl.className = 'recent-time';
+        timeEl.textContent = formatTime(item.time);
+        itemEl.appendChild(previewEl);
+        itemEl.appendChild(timeEl);
         itemEl.onclick = () => loadRecentItem(item);
         container.appendChild(itemEl);
       });
@@ -1198,11 +1203,15 @@
         itemEl.className = 'recent-item';
         itemEl.onclick = () => loadRecentItem(item.text);
 
-        const preview = item.text.length > 50 ? item.text.substring(0, 50) + '...' : item.text;
-        itemEl.innerHTML = `
-          <div class="recent-preview">${preview}</div>
-          <div class="recent-time">${new Date(item.timestamp).toLocaleString()}</div>
-        `;
+        const txt = String(item.text || '');
+        const previewEl = document.createElement('div');
+        previewEl.className = 'recent-preview';
+        previewEl.textContent = txt.length > 50 ? txt.substring(0, 50) + '...' : txt;
+        const timeEl = document.createElement('div');
+        timeEl.className = 'recent-time';
+        timeEl.textContent = new Date(item.timestamp).toLocaleString();
+        itemEl.appendChild(previewEl);
+        itemEl.appendChild(timeEl);
 
         container.appendChild(itemEl);
       });

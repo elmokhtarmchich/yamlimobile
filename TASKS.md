@@ -40,6 +40,8 @@
 | Verify GitHub security workflows | Codex | Complete | Secret scan and Security checks succeeded on `main` at `a49b440` on 2026-10-30 |
 | Configure production Claude Code models | Copilot | Blocked | Updated and JSON-validated the user-level model defaults and picker; production API verification requires revoking the exposed key and replacing it with an active GLM Coding Plan key |
 | Integrate history management into index.html | Codex | Complete | Added saveToHistory(), extractTags(), auto-save every 10s, and quickSave() functions to persist Arabic text entries |
+| Upgrade Yamli Mobile Pro v2.0 UI and shared engine | AI Studio | Complete | Upgraded index.html, dictionary.html, cheat-sheet.html, settings.html, support.html, sw.js, theme.js, v2-core.js, and server.js to Sahara v2.0 light/dark UI while preserving Yamli API, DeepL Worker translation, local history/bookmarks, and PWA support |
+| Perform pre-push cybersecurity audit and remediation | AI Studio | Complete | Hardened server.js headers/file-exposure blocks, Cloudflare Worker SSRF/timing-safe auth/CORS/error handling, frontend DOM XSS escaping/delegation, and external link rel=noopener |
 
 ## Handoff rules
 

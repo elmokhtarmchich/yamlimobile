@@ -1,1252 +1,564 @@
-<!doctype html>
-<html lang="ar">
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="rtl" lang="ar">
 <head>
-  <meta charset="utf-8">
-  <title>Yamli Mobile - Franco Cheat Sheet</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#c2652a">
-  <meta name="apple-mobile-web-app-title" content="Yamli Mobile">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>دليل الفرانكو الشامل — Yamli Mobile Pro</title>
+  <meta name="description" content="مرجعك السريع لفهم وكتابة أرقام وحروف الفرانكو وتحويلها الفوري عبر محرك يملي إلى العربية." />
+  <meta name="theme-color" content="#f9f9ff" />
 
-  <link rel="apple-touch-icon" href="/images/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg">
-  <link rel="icon" type="image/x-icon" href="/images/favicon/favicon.ico">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="/images/favicon/favicon.ico" />
+  <link rel="manifest" href="/site.webmanifest" />
 
-  <!-- Material Design Icons -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Manrope:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-
-  <!-- Legacy fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=El+Messiri:wght@400;700&family=Lateef&family=Noto+Naskh:Arabic:wght@400;700&family=Noto+Sans:Arabic:wght@400;700&family=Reem+Kufi:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="./style.css?v=5">
-  <script src="./theme.js"></script>
-
+  <script src="/theme.js"></script>
+  <script src="/v2-core.js" defer></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f9f9ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f1f3ff",
+            "surface-container": "#e9edff",
+            "surface-container-high": "#e0e8ff",
+            "surface-container-highest": "#d8e2ff",
+            "on-surface": "#1f3256",
+            "on-surface-variant": "#4d5f86",
+            "inverse-surface": "#050e20",
+            "outline": "#687aa3",
+            "outline-variant": "#9fb2dd",
+            "primary": "#315da9",
+            "primary-dim": "#22519c",
+            "on-primary": "#f9f8ff",
+            "primary-container": "#a4c1ff",
+            "on-primary-container": "#003a80",
+            "on-primary-fixed": "#002658",
+            "secondary": "#3f6757",
+            "secondary-container": "#cefbe6",
+            "on-secondary-container": "#3a6252",
+            "secondary-fixed": "#cefbe6",
+            "tertiary": "#006d49",
+            "tertiary-fixed": "#8bf8c3",
+            "background": "#f9f9ff"
+          },
+          fontFamily: {
+            headline: ["Amiri", "EB Garamond", "Noto Naskh Arabic", "serif"],
+            body: ["Manrope", "Noto Naskh Arabic", "sans-serif"],
+            label: ["Manrope", "Noto Naskh Arabic", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
   <style>
     @layer base {
-      html, body {
-        width: 100vw;
-        margin: 0;
-        padding: 0;
-        font-family: 'Manrope', sans-serif;
-        background-color: #faf5ee;
-        color: #3a302a;
-        overscroll-behavior: none;
-      }
-
-      ::-webkit-scrollbar {
-        display: none;
-      }
-
-      .pb-safe {
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-
-      .pt-safe {
-        padding-top: env(safe-area-inset-top, 0px);
-      }
-    }
-
-    /* Colors from the design system */
-    :root {
-      --primary: #c2652a;
-      --primary-light: #e08850;
-      --primary-dark: #8a4518;
-      --surface: #faf5ee;
-      --surface-container: #f2ece4;
-      --surface-container-high: #ece6dc;
-      --surface-container-low: #f6f0e8;
-      --surface-container-lowest: #ffffff;
-      --on-surface: #3a302a;
-      --on-surface-variant: #605850;
-      --secondary: #78706a;
-      --secondary-light: #eae2da;
-      --secondary-dark: #504840;
-      --tertiary: #8c3c3c;
-      --tertiary-light: #d47070;
-      --tertiary-dark: #6e3030;
-      --error: #c0392b;
-      --outline: #9a9088;
-      --outline-variant: #d8d0c8;
-    }
-
-    /* Header Styles */
-    .header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4rem;
-      background-color: rgba(250, 245, 238, 0.9);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--outline-variant);
-      z-index: 100;
-    }
-
-    .header-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1rem;
-      height: 100%;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .logo img {
-      height: 2rem;
-      width: auto;
-    }
-
-    .logo-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .logo-title {
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .logo-subtitle {
-      font-size: 0.75rem;
-      color: var(--on-surface-variant);
-    }
-
-    /* Main Content */
-    .main-content {
-      padding: 5rem 1rem 7rem;
-      min-height: 100vh;
-    }
-
-    /* Quick Reference Hero */
-    .hero-section {
-      background-color: var(--primary);
-      color: white;
-      border-radius: 1rem;
-      padding: 2rem;
-      margin-bottom: 2rem;
-      text-align: center;
-    }
-
-    .hero-section h1 {
-      font-family: 'EB Garamond', serif;
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
-
-    .hero-description {
-      font-size: 1.125rem;
-      margin-bottom: 1.5rem;
-      opacity: 0.9;
-    }
-
-    .quick-key-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-    }
-
-    .quick-key-item {
-      background-color: rgba(255, 255, 255, 0.2);
-      padding: 1.5rem;
-      border-radius: 0.75rem;
-      text-align: center;
-    }
-
-    .quick-key {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      background-color: white;
-      color: var(--primary);
-      width: 3rem;
-      height: 3rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 0.5rem;
-      border-radius: 0.5rem;
-    }
-
-    .quick-arabic {
-      font-family: 'Amiri', serif;
-      font-size: 2rem;
-      font-weight: 700;
-    }
-
-    /* Cheat Sheet Sections */
-    .cheat-sheet-section {
-      background-color: var(--surface-container);
-      border: 1px solid var(--outline-variant);
-      border-radius: 1rem;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .section-header h2 {
-      font-family: 'EB Garamond', serif;
-      margin: 0;
-      color: var(--on-surface);
-    }
-
-    .section-header .icon {
-      color: var(--primary);
-      font-size: 1.5rem;
-    }
-
-    /* Franco Key Cards */
-    .franco-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .franco-card {
-      background-color: var(--surface-container-lowest);
-      border: 1px solid var(--outline-variant);
-      border-radius: 0.75rem;
-      padding: 1.25rem;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .franco-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      border-color: var(--primary);
-    }
-
-    .franco-key {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 0.5rem;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .franco-arabic {
-      font-family: 'Amiri', serif;
-      font-size: 1.75rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .franco-pronunciation {
-      font-size: 0.75rem;
-      color: var(--on-surface-variant);
-      font-family: 'Manrope', sans-serif;
-    }
-
-    /* Patterns Section */
-    .patterns-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-    }
-
-    .pattern-card {
-      background-color: var(--surface-container-lowest);
-      border: 1px solid var(--outline-variant);
-      border-radius: 0.75rem;
-      padding: 1rem;
-    }
-
-    .pattern-latin {
-      font-family: 'Manrope', sans-serif;
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      margin-bottom: 0.5rem;
-    }
-
-    .pattern-arabic {
-      font-family: 'Amiri', serif;
-      font-size: 1.125rem;
-      color: var(--on-surface);
-    }
-
-    /* Examples */
-    .examples-container {
-      background-color: var(--surface-container-lowest);
-      border: 1px solid var(--outline-variant);
-      border-radius: 0.75rem;
-      padding: 1.5rem;
-      margin-top: 1rem;
-    }
-
-    .example-item {
-      padding: 1rem;
-      border-bottom: 1px solid var(--outline-variant);
-    }
-
-    .example-item:last-child {
-      border-bottom: none;
-    }
-
-    .example-header {
-      font-family: 'Manrope', sans-serif;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-      color: var(--primary);
-    }
-
-    .example-text {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .latin {
-      font-family: 'Manrope', sans-serif;
-      color: var(--on-surface-variant);
-    }
-
-    .arabic {
-      font-family: 'Amiri', serif;
-      color: var(--on-surface);
-      direction: rtl;
-    }
-
-    /* Tips Section */
-    .tips-section {
-      background-color: var(--tertiary-light);
-      border: 1px solid var(--tertiary);
-      border-radius: 1rem;
-      padding: 1.5rem;
-      margin-top: 1.5rem;
-    }
-
-    .tips-section h3 {
-      font-family: 'EB Garamond', serif;
-      color: var(--tertiary-dark);
-      margin-top: 0;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .tips-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .tips-list li {
-      padding: 0.75rem;
-      margin-bottom: 0.5rem;
-      background-color: rgba(255, 255, 255, 0.3);
-      border-radius: 0.5rem;
-      color: var(--tertiary-dark);
-    }
-
-    /* Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 4rem;
-      background-color: rgba(250, 245, 238, 0.9);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--outline-variant);
-      padding-bottom: env(safe-area-inset-bottom);
-      z-index: 50;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-    }
-
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 3.5rem;
-      height: 3.5rem;
-      gap: 0.25rem;
-      color: var(--on-surface-variant);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .nav-item:hover {
-      color: var(--primary);
-    }
-
-    .nav-item.active {
-      color: var(--primary);
-    }
-
-    .nav-item span.material-symbols-outlined {
-      font-size: 1.375rem;
-    }
-
-    .nav-item span {
-      font-size: 0.625rem;
-      font-weight: 600;
-      letter-spacing: 0.025em;
-    }
-
-    /* Theme Toggle */
-    .theme-toggle-btn {
-      position: fixed;
-      bottom: 6rem;
-      right: 1rem;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background-color: var(--primary);
-      color: white;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(194, 101, 42, 0.2);
-      transition: all 0.2s ease;
-      z-index: 40;
-    }
-
-    .theme-toggle-btn:hover {
-      background-color: var(--primary-dark);
-      transform: scale(1.05);
-    }
-
-    #themeIcon {
-      font-size: 1.25rem;
-    }
-
-    /* Toast Notification */
-    .toast-notification {
-      position: fixed;
-      bottom: 6rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background-color: var(--primary);
-      color: white;
-      padding: 0.75rem 1.5rem;
-      border-radius: 0.5rem;
-      font-weight: 500;
-      font-size: 0.875rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      z-index: 1000;
-      opacity: 0;
-      transition: all 0.3s ease;
-    }
-
-    .toast-notification.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    /* Viewed character indicator */
-    .franco-card.viewed {
-      background-color: var(--primary-light);
-      border-color: var(--primary);
-    }
-
-    .franco-card.copied {
-      background-color: var(--primary);
-      color: white;
-      transform: scale(1.05);
-    }
-
-    /* Recent patterns sidebar */
-    .sidebar-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: rgba(0, 0, 0, 0.5);
-      z-index: 200;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .sidebar-overlay.show {
-      opacity: 1;
-    }
-
-    .recent-patterns-sidebar {
-      position: fixed;
-      top: 50%;
-      right: -400px;
-      transform: translateY(-50%);
-      width: 400px;
-      max-height: 80vh;
-      background-color: var(--surface-container-high);
-      border: 1px solid var(--outline-variant);
-      border-radius: 1rem 0 0 1rem;
-      padding: 1.5rem;
-      overflow-y: auto;
-      box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1);
-      z-index: 201;
-      transition: right 0.3s ease;
-    }
-
-    .recent-patterns-sidebar.show {
-      right: 0;
-    }
-
-    .sidebar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-
-    .sidebar-header h3 {
-      font-family: 'EB Garamond', serif;
-      margin: 0;
-      color: var(--on-surface);
-    }
-
-    .close-btn {
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: var(--on-surface-variant);
-      padding: 0;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      transition: all 0.2s ease;
-    }
-
-    .close-btn:hover {
-      background-color: var(--outline-variant);
-      color: var(--on-surface);
-    }
-
-    .recent-patterns-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .recent-pattern-item {
-      background-color: var(--surface-container);
-      border: 1px solid var(--outline-variant);
-      border-radius: 0.5rem;
-      padding: 0.75rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .recent-pattern-item:hover {
-      background-color: var(--primary);
-      color: white;
-      transform: translateX(-4px);
-    }
-
-    .recent-pattern-latin {
-      font-family: 'Manrope', sans-serif;
-      font-weight: 500;
-    }
-
-    .recent-pattern-arrow {
-      opacity: 0.5;
-    }
-
-    .recent-pattern-arabic {
-      font-family: 'Amiri', serif;
-      direction: rtl;
-    }
-
-    /* Animation Classes */
-    @keyframes animate-in {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes pulse {
-      0% {
-        opacity: 1;
-      }
-      50% {
-        opacity: 0.5;
-      }
-      100% {
-        opacity: 1;
-      }
-    }
-
-    @keyframes slide-in {
-      from {
-        transform: translateX(100%);
-      }
-      to {
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes slide-out {
-      from {
-        transform: translateX(0);
-      }
-      to {
-        transform: translateX(100%);
-      }
-    }
-
-    .animate-in {
-      animation: animate-in 0.3s ease-out;
-    }
-
-    .animate-pulse {
-      animation: pulse 0.5s ease-in-out;
-    }
-
-    /* Dark mode styles */
-    .dark {
-      background-color: #1a1a1a;
-      color: #f5f5f5;
-    }
-
-    .dark .header {
-      background-color: rgba(26, 26, 26, 0.9);
-      border-color: #333;
-    }
-
-    .dark .main-content {
-      background-color: #1a1a1a;
-    }
-
-    .dark .cheat-sheet-section,
-    .dark .franco-card,
-    .dark .pattern-card,
-    .dark .examples-container,
-    .dark .sidebar-overlay,
-    .dark .recent-patterns-sidebar,
-    .dark .recent-pattern-item {
-      background-color: #2a2a2a;
-      border-color: #333;
-    }
-
-    .dark .surface-container,
-    .dark .surface-container-high {
-      background-color: #2a2a2a;
-    }
-
-    .dark .surface-container-low,
-    .dark .surface-container-lowest {
-      background-color: #1f1f1f;
-    }
-
-    .dark .on-surface {
-      color: #f5f5f5;
-    }
-
-    .dark .on-surface-variant {
-      color: #ccc;
-    }
-
-    .dark .outline-variant {
-      border-color: #333;
-    }
-
-    .dark .toast-notification {
-      background-color: #c2652a;
-    }
-
-    .dark .tips-section {
-      background-color: #3e2c2c;
-      border-color: #8c3c3c;
-    }
-
-    .dark .tips-section h3,
-    .dark .tips-list li {
-      color: #f5f5f5;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      .main-content {
-        padding: 5rem 0.75rem 7rem;
-      }
-
-      .quick-key-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .franco-cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .patterns-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .recent-patterns-sidebar {
-        width: 100%;
-        right: -100%;
-        border-radius: 1rem;
-      }
-
-      .recent-patterns-sidebar.show {
-        right: 0;
-      }
-    }
+      html, body { margin: 0; padding: 0; overflow-x: hidden; }
+      body { overscroll-behavior-y: none; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block; vertical-align: middle; line-height: 1;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    html.dark body { background-color: #0f141c; color: #f0f4f9; }
   </style>
 </head>
-<body>
+<body class="bg-surface dark:bg-[#0f141c] font-body text-on-surface dark:text-[#f0f4f9] flex flex-col min-h-screen antialiased">
 
-  <!-- Header -->
-  <header class="header">
-    <div class="header-content">
-      <div class="logo">
-        <img src="https://yamlimobile.com/images/favicon/favicon-128x128.png" alt="Yamli Mobile">
-        <div class="logo-text">
-          <div class="logo-title">Yamli Mobile</div>
-          <div class="logo-subtitle">Franco Cheat Sheet</div>
+  <!-- Toast -->
+  <div id="v2Toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] bg-inverse-surface dark:bg-[#1e293b] text-white px-4 py-2.5 rounded-full shadow-lg text-xs font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-2 border border-white/10">
+    <span class="material-symbols-outlined text-[16px] text-tertiary-fixed">check_circle</span>
+    <span id="v2ToastMsg">تم النسخ بنجاح!</span>
+  </div>
+
+  <!-- ================= DESKTOP SIDEBAR (lg+) ================= -->
+  <aside class="hidden lg:flex fixed left-0 top-0 h-full w-64 bg-surface-container-low dark:bg-[#131924] border-r border-outline-variant/30 dark:border-[#2e3d56] z-50 flex-col justify-between py-6 px-4" dir="ltr">
+    <div class="flex flex-col gap-6">
+      <a href="/index.html" class="flex items-center gap-3 px-2">
+        <img src="/assets/aistudio/screen_7392185d.png" alt="Yamli Mobile Logo" class="w-9 h-9 rounded-xl shadow-sm object-cover bg-white shrink-0" />
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-headline text-xl font-bold text-on-surface dark:text-white leading-none">Yamli</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white">PRO</span>
+          </div>
+          <span class="text-[11px] font-medium text-primary dark:text-blue-400 mt-0.5">Mobile &amp; Web v2.0</span>
         </div>
+      </a>
+      <nav class="flex flex-col gap-1">
+        <a href="/index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">translate</span>
+          <span class="text-sm font-medium">Transliterate / Editor</span>
+        </a>
+        <a href="/dictionary.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">menu_book</span>
+          <span class="text-sm font-medium">Dictionary</span>
+        </a>
+        <a href="/cheat-sheet.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-primary-container/70 dark:bg-blue-600/20 text-on-primary-container dark:text-blue-300 font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[20px]">tag</span>
+          <span class="text-sm">Franco Cheat Sheet</span>
+        </a>
+        <a href="/settings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span class="text-sm font-medium">Settings</span>
+        </a>
+        <a href="/support.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-orange-500">favorite</span>
+          <span class="text-sm font-medium">Support / Donate</span>
+        </a>
+      </nav>
+    </div>
+    <div class="flex items-center justify-between px-3 py-2 border-t border-outline-variant/40 dark:border-[#2e3d56] text-on-surface-variant dark:text-slate-400">
+      <span class="text-xs font-medium uppercase tracking-wider">Theme Mode</span>
+      <button type="button" onclick="toggleTheme()" class="p-1.5 rounded-lg bg-surface-container dark:bg-[#1c2637] text-primary dark:text-amber-400">
+        <span data-theme-icon class="material-symbols-outlined text-[18px]">dark_mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= TOP HEADER ================= -->
+  <header class="fixed top-0 left-0 lg:left-64 right-0 z-50 pt-safe bg-surface/90 dark:bg-[#0f141c]/90 backdrop-blur-xl border-b border-surface-container dark:border-[#222d40]">
+    <div class="h-16 px-3.5 lg:px-8 flex items-center justify-between gap-2">
+      <a href="/index.html" class="flex items-center gap-2.5 shrink-0 lg:hidden" dir="ltr">
+        <div class="w-9 h-9 rounded-xl overflow-hidden shadow-sm ring-1 ring-black/5 bg-white flex items-center justify-center">
+          <img alt="Yamli Mobile Pro" class="w-full h-full object-cover" src="/assets/aistudio/screen_7392185d.png" />
+        </div>
+        <div class="flex flex-col leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-extrabold tracking-tight text-primary dark:text-blue-400">Yamli Mobile</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white">PRO</span>
+          </div>
+          <span class="text-[11px] font-medium text-on-surface-variant dark:text-slate-400 font-headline">دليل الفرانكو الشامل</span>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary dark:text-blue-400">tag</span>
+        <h1 class="text-base font-bold text-on-surface dark:text-white">دليل الفرانكو الشامل (Franco Guide)</h1>
       </div>
-      <div class="flex items-center gap-2">
-        <button class="btn btn-ghost" aria-label="Share" onclick="shareCheatSheet()">
-          <span class="material-symbols-outlined">share</span>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="/dictionary.html" class="h-8 px-2.5 rounded-lg bg-surface-container dark:bg-[#182030] text-primary dark:text-blue-400 font-semibold text-[11px] flex items-center gap-1 border border-outline-variant/30 dark:border-[#2e3d56]">
+          <span class="material-symbols-outlined text-[15px]">menu_book</span>
+          <span>المعجم</span>
+        </a>
+        <button id="themeToggle" type="button" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي" class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-amber-500/15 text-on-surface-variant dark:text-amber-400 border border-transparent dark:border-amber-500/30 flex items-center justify-center">
+          <span id="themeIcon" class="text-[14px]">🌙</span>
         </button>
-        <button class="btn btn-ghost" aria-label="View Patterns" onclick="showRecentPatterns()">
-          <span class="material-symbols-outlined">history</span>
-        </button>
-        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-          <span class="material-symbols-outlined text-white text-sm">person</span>
-        </div>
+        <a href="/support.html" class="h-8 px-2.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-[11px] flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px]">favorite</span>
+          <span class="hidden sm:inline">تبرع</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="main-content">
-    <!-- Hero Quick Reference -->
-    <section class="hero-section">
-      <h1> Franco Quick Reference</h1>
-      <p class="hero-description">The essential Franco key mappings for Arabic typing</p>
-      <div class="quick-key-grid">
-        <div class="quick-key-item">
-          <div class="quick-key">3</div>
-          <div class="quick-arabic">ع</div>
-        </div>
-        <div class="quick-key-item">
-          <div class="quick-key">7</div>
-          <div class="quick-arabic">ح</div>
-        </div>
-        <div class="quick-key-item">
-          <div class="quick-key">2</div>
-          <div class="quick-arabic">ء/ق</div>
-        </div>
-        <div class="quick-key-item">
-          <div class="quick-key">5</div>
-          <div class="quick-arabic">خ</div>
-        </div>
-        <div class="quick-key-item">
-          <div class="quick-key">6</div>
-          <div class="quick-arabic">ط</div>
-        </div>
-        <div class="quick-key-item">
-          <div class="quick-key">9</div>
-          <div class="quick-arabic">ض</div>
-        </div>
-        <div class="quick-key-item">
-          <div class="quick-key">1</div>
-          <div class="quick-arabic">أ/ا</div>
-        </div>
-        <div class="quick-key-item">
-          <div class="quick-key">-</div>
-          <div class="quick-arabic">ة</div>
-        </div>
-      </div>
-    </section>
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="lg:pl-64 pt-20 pb-28 lg:pb-12 flex-1">
+    <div class="max-w-2xl mx-auto px-3.5 space-y-4">
 
-    <!-- Franco Keys Section -->
-    <section class="cheat-sheet-section">
-      <div class="section-header">
-        <span class="material-symbols-outlined icon">keyboard</span>
-        <h2>Franco Keyboard Keys</h2>
-      </div>
-      <div class="franco-cards">
-        <div class="franco-card" onclick="insertCharacter('ع')">
-          <div class="franco-key">3</div>
-          <div class="franco-arabic">ع</div>
-          <div class="franco-pronunciation">ayn</div>
-        </div>
-        <div class="franco-card" onclick="insertCharacter('ح')">
-          <div class="franco-key">7</div>
-          <div class="franco-arabic">ح</div>
-          <div class="franco-pronunciation">ha</div>
-        </div>
-        <div class="franco-card" onclick="insertCharacter('ء')">
-          <div class="franco-key">2</div>
-          <div class="franco-arabic">ء</div>
-          <div class="franco-pronunciation">hamza</div>
-        </div>
-        <div class="franco-card" onclick="insertCharacter('خ')">
-          <div class="franco-key">5</div>
-          <div class="franco-arabic">خ</div>
-          <div class="franco-pronunciation">kha</div>
-        </div>
-        <div class="franco-card" onclick="insertCharacter('ط')">
-          <div class="franco-key">6</div>
-          <div class="franco-arabic">ط</div>
-          <div class="franco-pronunciation">ta</div>
-        </div>
-        <div class="franco-card" onclick="insertCharacter('ض')">
-          <div class="franco-key">9</div>
-          <div class="franco-arabic">ض</div>
-          <div class="franco-pronunciation">ad</div>
-        </div>
-        <div class="franco-card" onclick="insertCharacter('أ')">
-          <div class="franco-key">1</div>
-          <div class="franco-arabic">أ</div>
-          <div class="franco-pronunciation">alif</div>
-        </div>
-        <div class="franco-card" onclick="insertCharacter('ة')">
-          <div class="franco-key">-</div>
-          <div class="franco-arabic">ة</div>
-          <div class="franco-pronunciation">ta marbuta</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Common Patterns -->
-    <section class="cheat-sheet-section">
-      <div class="section-header">
-        <span class="material-symbols-outlined icon">repeat</span>
-        <h2>Common Patterns</h2>
-      </div>
-      <div class="patterns-grid">
-        <div class="pattern-card">
-          <div class="pattern-latin">sh</div>
-          <div class="pattern-arabic">ش</div>
-        </div>
-        <div class="pattern-card">
-          <div class="pattern-latin">gh</div>
-          <div class="pattern-arabic">غ</div>
-        </div>
-        <div class="pattern-card">
-          <div class="pattern-latin">dh</div>
-          <div class="pattern-arabic">ذ</div>
-        </div>
-        <div class="pattern-card">
-          <div class="pattern-latin">ss</div>
-          <div class="pattern-arabic">ص</div>
-        </div>
-        <div class="pattern-card">
-          <div class="pattern-latin">dd</div>
-          <div class="pattern-arabic">د</div>
-        </div>
-        <div class="pattern-card">
-          <div class="pattern-latin">tt</div>
-          <div class="pattern-arabic">ت</div>
-        </div>
-        <div class="pattern-card">
-          <div class="pattern-latin">bb</div>
-          <div class="pattern-arabic">ب</div>
-        </div>
-        <div class="pattern-card">
-          <div class="pattern-latin">mn</div>
-          <div class="pattern-arabic">من</div>
-        </div>
-        <div class="pattern-card">
-          <div class="pattern-latin">ls</div>
-          <div class="pattern-arabic">لس</div>
-        </div>
-        <div class="pattern-card">
-          <div class="pattern-latin">an</div>
-          <div class="pattern-arabic">ان</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Examples -->
-    <section class="cheat-sheet-section">
-      <div class="section-header">
-        <span class="material-symbols-outlined icon">lightbulb</span>
-        <h2>Practical Examples</h2>
-      </div>
-      <div class="examples-container">
-        <div class="example-item">
-          <div class="example-header">Typing "مرحبا"</div>
-          <div class="example-text">
-            <span class="latin">mr7b</span>
-            <span class="arabic">مرحبا</span>
+      <!-- Hero Banner -->
+      <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-primary-dim to-[#002658] p-6 text-white shadow-sm">
+        <div class="absolute -top-8 -left-8 w-36 h-36 rounded-full bg-primary-container/20 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col gap-2">
+          <div class="inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-medium tracking-wide">
+            <span class="material-symbols-outlined text-[14px]">auto_stories</span>
+            <span>المرجع المعتمد للفرانكو • Franco Guide</span>
+          </div>
+          <h2 class="text-2xl font-bold font-headline leading-tight">دليل الفرانكو الشامل</h2>
+          <p class="text-xs leading-relaxed text-white/90 max-w-md">
+            مرجعك السريع لفهم وكتابة لغة الفرانكو وتحويلها الفوري عبر محرك <span class="font-bold text-secondary-container">يملي</span> إلى العربية الفصحى والعامية بكل دقة.
+          </p>
+          <div class="flex items-center gap-3 pt-1 text-[11px] text-white/90">
+            <span><strong class="text-secondary-fixed text-sm">12+</strong> أرقام صوتية</span>
+            <span class="opacity-40">•</span>
+            <span><strong class="text-secondary-fixed text-sm">100%</strong> متوافق مع المحرر</span>
           </div>
         </div>
-        <div class="example-item">
-          <div class="example-header">Typing "شكراً"</div>
-          <div class="example-text">
-            <span class="latin">shkran</span>
-            <span class="arabic">شكراً</span>
-          </div>
-        </div>
-        <div class="example-item">
-          <div class="example-header">Typing "صباح الخير"</div>
-          <div class="example-text">
-            <span class="latin">ssab7 al5ayr</span>
-            <span class="arabic">صباح الخير</span>
-          </div>
-        </div>
-        <div class="example-item">
-          <div class="example-header">Typing "كيف حالك؟"</div>
-          <div class="example-text">
-            <span class="latin">kif halak?</span>
-            <span class="arabic">كيف حالك؟</span>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Tips -->
-    <section class="tips-section">
-      <h3>
-        <span class="material-symbols-outlined">tips_and_updates</span>
-        Tips for Franco Typing
-      </h3>
-      <ul class="tips-list">
-        <li>Numbers 1-9 and - are the most important Franco keys for common Arabic letters</li>
-        <li>Hold Shift for capital letters (A-Z)</li>
-        <li>Double letters create special characters (dd = د, ss = ص)</li>
-        <li>Vowels can be added after the main character (a = ا, i = ي, u = و)</li>
-        <li>Practice typing common words to build muscle memory</li>
-      </ul>
-    </section>
+      <!-- Search & Category Tabs -->
+      <section class="flex flex-col gap-2.5">
+        <div class="relative w-full">
+          <div class="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-primary dark:text-blue-400">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+          </div>
+          <input id="cheatSheetSearch" type="search" placeholder="ابحث عن رقم (مثال: 7، 3) أو كلمة فرانكو..." class="w-full h-12 pr-10 pl-10 rounded-xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/35 dark:border-[#2e3d56] text-on-surface dark:text-white placeholder:text-outline text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all" />
+          <button id="clearSearchBtn" type="button" class="absolute inset-y-0 left-0 hidden items-center pl-3 text-outline hover:text-on-surface dark:hover:text-white">
+            <span class="material-symbols-outlined text-[18px]">cancel</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-xs font-semibold">
+          <button type="button" data-cat="all" class="cat-pill active shrink-0 px-3.5 py-2 rounded-full bg-primary dark:bg-blue-600 text-white shadow-sm flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">apps</span>
+            <span>كل الرموز</span>
+          </button>
+          <button type="button" data-cat="numbers" class="cat-pill shrink-0 px-3.5 py-2 rounded-full bg-surface-container dark:bg-[#182030] text-on-surface-variant dark:text-slate-300 border border-transparent dark:border-[#2e3d56] flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">pin</span>
+            <span>أرقام الحروف</span>
+          </button>
+          <button type="button" data-cat="combos" class="cat-pill shrink-0 px-3.5 py-2 rounded-full bg-surface-container dark:bg-[#182030] text-on-surface-variant dark:text-slate-300 border border-transparent dark:border-[#2e3d56] flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">swap_horiz</span>
+            <span>الرموز المركبة</span>
+          </button>
+          <button type="button" data-cat="words" class="cat-pill shrink-0 px-3.5 py-2 rounded-full bg-surface-container dark:bg-[#182030] text-on-surface-variant dark:text-slate-300 border border-transparent dark:border-[#2e3d56] flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">chat</span>
+            <span>أشهر الكلمات</span>
+          </button>
+          <button type="button" data-cat="tips" class="cat-pill shrink-0 px-3.5 py-2 rounded-full bg-surface-container dark:bg-[#182030] text-on-surface-variant dark:text-slate-300 border border-transparent dark:border-[#2e3d56] flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">tips_and_updates</span>
+            <span>نصائح المحرك</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Live Mini Franco Tester -->
+      <section class="rounded-2xl bg-surface-container-lowest dark:bg-[#182030] p-4 shadow-sm border border-outline-variant/30 dark:border-[#2e3d56]">
+        <div class="flex items-center justify-between pb-2">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-secondary-container dark:bg-emerald-950/70 text-on-secondary-container dark:text-emerald-300 flex items-center justify-center font-bold">
+              <span class="material-symbols-outlined text-[16px]">bolt</span>
+            </div>
+            <div>
+              <h2 class="text-xs font-bold text-on-surface dark:text-white">جرّب التحويل الفوري</h2>
+              <p class="text-[10px] text-on-surface-variant dark:text-slate-400">اكتب أي جملة فرانكو لتراها فوراً بالعربية</p>
+            </div>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-primary-container/40 dark:bg-blue-500/20 text-on-primary-container dark:text-blue-300 font-semibold">محرك Yamli</span>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <input id="testerInput" type="text" dir="ltr" value="7abibi sba7 el 5er" placeholder="e.g. 7abibi kef el 7al ya 3asall" class="w-full h-11 px-3.5 rounded-xl bg-surface-container-low dark:bg-[#111722] border border-outline-variant/30 dark:border-[#2e3d56] text-on-surface dark:text-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-primary/30" />
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surface-container-high/60 dark:bg-[#131924] border border-transparent dark:border-[#2e3d56]">
+            <div class="flex flex-col">
+              <span class="text-[10px] text-on-surface-variant dark:text-slate-400 font-medium">النتيجة العربية المتوقعة:</span>
+              <span id="testerResult" class="text-base font-bold font-headline text-primary dark:text-blue-400">حبيبي صباح الخير</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="copyTesterBtn" type="button" title="نسخ النتيجة" class="w-8 h-8 rounded-lg bg-surface-container-lowest dark:bg-[#222d40] text-primary dark:text-blue-400 hover:bg-primary hover:text-white flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[16px]">content_copy</span>
+              </button>
+              <a id="openTesterInEditor" href="/index.html?text=%D8%AD%D8%A8%D9%8A%D8%A8%D9%8A%20%D8%B5%D8%A8%D8%A7%D8%AD%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1" class="h-8 px-2.5 rounded-lg bg-primary dark:bg-blue-600 text-white text-[11px] font-semibold flex items-center gap-1 hover:bg-primary-dim transition-colors">
+                <span>افتح في المحرر</span>
+                <span class="material-symbols-outlined text-[14px]">arrow_back</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Core Numbers Matrix -->
+      <section class="cheat-section space-y-2.5" data-section="numbers" id="sectionNumbers">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-4 rounded-full bg-primary dark:bg-blue-400"></span>
+            <h2 class="text-sm font-bold font-headline text-on-surface dark:text-white">أرقام الفرانكو الأساسية</h2>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-surface-container dark:bg-[#182030] text-on-surface-variant dark:text-slate-300 font-medium">12 رمز</span>
+          </div>
+          <span class="text-[11px] text-primary dark:text-blue-400 font-medium">انقر للنسخ الفوري</span>
+        </div>
+        <div id="numbersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </section>
+
+      <!-- Section 2: Combinations -->
+      <section class="cheat-section space-y-2.5" data-section="combos" id="sectionCombos">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-4 rounded-full bg-secondary dark:bg-teal-400"></span>
+            <h2 class="text-sm font-bold font-headline text-on-surface dark:text-white">التركيبات الصوتية وحروف المد</h2>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-surface-container dark:bg-[#182030] text-on-surface-variant dark:text-slate-300 font-medium">8 قواعد</span>
+          </div>
+        </div>
+        <div id="combosGrid" class="grid grid-cols-2 gap-2"></div>
+      </section>
+
+      <!-- Section 3: Daily Phrases -->
+      <section class="cheat-section space-y-2.5" data-section="words" id="sectionWords">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-4 rounded-full bg-tertiary dark:bg-emerald-400"></span>
+            <h2 class="text-sm font-bold font-headline text-on-surface dark:text-white">أشهر عبارات الفرانكو اليومية</h2>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-secondary-container dark:bg-emerald-950/70 text-on-secondary-container dark:text-emerald-300 font-semibold">ضغطة واحدة للنسخ</span>
+          </div>
+        </div>
+        <div id="wordsList" class="space-y-2"></div>
+      </section>
+
+      <!-- Section 4: Tips -->
+      <section class="cheat-section space-y-2.5" data-section="tips" id="sectionTips">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-4 rounded-full bg-amber-500"></span>
+          <h2 class="text-sm font-bold font-headline text-on-surface dark:text-white">نصائح لدقة 100% مع محرك يملي</h2>
+        </div>
+        <div class="space-y-2">
+          <div class="rounded-xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/30 dark:border-[#2e3d56] p-3.5 flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-primary/15 text-primary dark:text-blue-400 text-xs font-bold flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h3 class="text-xs font-bold text-on-surface dark:text-white">تجنب تكرار حروف العلة الطويل</h3>
+              <p class="text-[11px] text-on-surface-variant dark:text-slate-400 mt-0.5 leading-relaxed">اكتب <span class="font-mono font-semibold text-primary dark:text-blue-400">ktab</span> أو <span class="font-mono font-semibold text-primary dark:text-blue-400">kitab</span> بدلاً من الحروف المكررة بكثرة ليتعرف المحرك على الجذر بسلاسة.</p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/30 dark:border-[#2e3d56] p-3.5 flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-primary/15 text-primary dark:text-blue-400 text-xs font-bold flex items-center justify-center shrink-0">2</span>
+            <div>
+              <h3 class="text-xs font-bold text-on-surface dark:text-white">استخدم الأرقام القياسية المعتمدة</h3>
+              <p class="text-[11px] text-on-surface-variant dark:text-slate-400 mt-0.5 leading-relaxed">استعمال الأرقام (مثل 7 لحرف ح و 3 لحرف ع) يعطي المحرك إشارة قاطعة بنسبة 100%.</p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/30 dark:border-[#2e3d56] p-3.5 flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-primary/15 text-primary dark:text-blue-400 text-xs font-bold flex items-center justify-center shrink-0">3</span>
+            <div>
+              <h3 class="text-xs font-bold text-on-surface dark:text-white">فهم ذكي للسياق واللهجات</h3>
+              <p class="text-[11px] text-on-surface-variant dark:text-slate-400 mt-0.5 leading-relaxed">واصل كتابة الجملة كاملة واضغط مسافة لتحصل على أدق تحويل فوري.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA to Editor -->
+      <section class="rounded-2xl bg-gradient-to-r from-[#0f172a] to-[#1e3a8a] text-white p-4 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-bold">جاهز لبدء الكتابة؟</h3>
+          <p class="text-[11px] text-slate-300 mt-0.5">انتقل لمحرر النصوص واكتب بالفرانكو فوراً</p>
+        </div>
+        <a href="/index.html" class="h-10 px-4 rounded-xl bg-white text-primary font-bold text-xs flex items-center gap-1.5 shrink-0">
+          <span>المحرر</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        </a>
+      </section>
+
+    </div>
   </main>
 
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <a href="./index.html" class="nav-item">
-      <span class="material-symbols-outlined">edit_note</span>
-      <span>Editor</span>
-    </a>
-    <a href="./dictionary.html" class="nav-item">
-      <span class="material-symbols-outlined">menu_book</span>
-      <span>Dictionary</span>
-    </a>
-    <a href="./index.html" class="nav-item" data-path="arabic-search">
-      <span class="material-symbols-outlined">search</span>
-      <span>Search</span>
-    </a>
-    <a href="./cheat-sheet.html" class="nav-item active">
-      <span class="material-symbols-outlined">tag</span>
-      <span>Cheat Sheet</span>
-    </a>
-    <a href="./index.html" class="nav-item" data-path="pwa-app">
-      <span class="material-symbols-outlined">download</span>
-      <span>PWA / App</span>
-    </a>
+  <!-- ================= FIXED MOBILE BOTTOM NAV (< lg) ================= -->
+  <nav class="lg:hidden fixed bottom-0 w-full z-50 pb-safe bg-surface/90 dark:bg-[#0f141c]/95 backdrop-blur-xl border-t border-surface-container dark:border-[#222d40]" dir="ltr">
+    <div class="flex items-center justify-around h-16 px-1 max-w-md mx-auto">
+      <a href="/index.html" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400">
+        <span class="material-symbols-outlined text-[22px]">edit_note</span>
+        <span class="text-[10px] mt-0.5 font-label">المحرر</span>
+      </a>
+      <a href="/dictionary.html" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400">
+        <span class="material-symbols-outlined text-[22px]">menu_book</span>
+        <span class="text-[10px] mt-0.5 font-label">المعجم</span>
+      </a>
+      <a href="/index.html" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400">
+        <span class="material-symbols-outlined text-[22px]">search</span>
+        <span class="text-[10px] mt-0.5 font-label">البحث</span>
+      </a>
+      <a href="/cheat-sheet.html" class="flex flex-col items-center justify-center w-14 h-14 text-primary dark:text-blue-400 font-bold">
+        <span class="material-symbols-outlined text-[22px]">tag</span>
+        <span class="text-[10px] mt-0.5 font-label">الفرانكو</span>
+      </a>
+      <button type="button" onclick="YamliV2 && YamliV2.promptInstallPwa()" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400">
+        <span class="material-symbols-outlined text-[22px]">download</span>
+        <span class="text-[10px] mt-0.5 font-label">التطبيق</span>
+      </button>
+    </div>
   </nav>
 
-  <!-- Theme Toggle -->
-  <button id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
-    <span id="themeIcon">🌙</span>
-  </button>
-
   <script>
-    // Cheat Sheet state
-    let viewedCharacters = JSON.parse(localStorage.getItem('viewedCharacters') || '[]');
-    let copiedPatterns = JSON.parse(localStorage.getItem('copiedPatterns') || '[]');
+    (function() {
+      var NUMBERS = [
+        { num: '2', ar: 'ء / ق', label: 'Hamza / Qaf', desc: 'صوت الهمزة المقفلة أو القاف الشامية/المصرية', ex1: ['2albi', 'قلبي'], ex2: ['2ahwa', 'قهوة'] },
+        { num: '3', ar: 'ع', label: "'Ain", desc: 'يشبه شكل حرف العين معكوساً باللاتينية', ex1: ['3arab', 'عرب'], ex2: ['3alam', 'عالم'] },
+        { num: "3'", ar: 'غ', label: 'Ghain', desc: 'الفاصلة العليا تمثل النقطة فوق الحرف', ex1: ["3'aba", 'غابة'], ex2: ["ma3'rib", 'مغرب'] },
+        { num: '4', ar: 'ش / ذ', label: 'Shin / Dhal', desc: 'شائعة في بعض اللهجات للدلالة على الشين', ex1: ['4ams', 'شمس'], ex2: ['4okran', 'شكراً'] },
+        { num: '5', ar: 'خ', label: 'Kha', desc: 'أشهر رمز لحرف الخاء، بديل لـ kh', ex1: ['5obz', 'خبز'], ex2: ['5alas', 'خلاص'] },
+        { num: '6', ar: 'ط', label: "Ta' Emphatic", desc: 'الطاء المفخمة، تشبه في استدارتها الرقم 6', ex1: ['6aleb', 'طالب'], ex2: ['6ayeb', 'طيب'] },
+        { num: "6'", ar: 'ظ', label: "Zha'", desc: 'الظاء المفخمة المعجمة', ex1: ["6'afer", 'ظافر'], ex2: ["ma6'loom", 'مظلوم'] },
+        { num: '7', ar: 'ح', label: "Ha'", desc: 'يشبه الحاء في هندسته وزواياه، الأشهر عالمياً', ex1: ['7abibi', 'حبيبي'], ex2: ['7elw', 'حلو'] },
+        { num: "7'", ar: 'خ', label: "Alt Kha'", desc: 'بديل مباشر للرقم 5 في شمال أفريقيا والخليج', ex1: ["7'obz", 'خبز'], ex2: ["7'alas", 'خلاص'] },
+        { num: '8', ar: 'غ', label: 'Ghain', desc: "بديل لـ 3' أو gh في التواصل السريع", ex1: ['8aly', 'غالي'], ex2: ['8orob', 'غروب'] },
+        { num: '9', ar: 'ص', label: 'Sad', desc: 'يشبه حرف الصاد في تدويرته العلوية', ex1: ['9aba7', 'صباح'], ex2: ['9a7eb', 'صاحب'] },
+        { num: "9'", ar: 'ض', label: 'Dad', desc: 'حرف الضاد، لغة الضاد الأصيلة', ex1: ["9'a3", 'ضاع'], ex2: ["9'arab", 'ضرب'] }
+      ];
 
-    // Load saved theme
-    document.addEventListener('DOMContentLoaded', () => {
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-        document.getElementById('themeIcon').textContent = '☀️';
+      var COMBOS = [
+        { lat: 'kh', ar: 'خ', desc: 'بديل الرقم 5 المفضل في الكتابة الرسمية', exLat: 'khalas', exAr: 'خلاص' },
+        { lat: 'gh', ar: 'غ', desc: "بديل الرقم 8 أو '3 للغين", exLat: 'ghoroob', exAr: 'غروب' },
+        { lat: 'sh', ar: 'ش', desc: 'التركيبة الكلاسيكية للشين', exLat: 'shukran', exAr: 'شكراً' },
+        { lat: 'th', ar: 'ث / ذ', desc: 'للثاء اللثوية أو الذال أحياناً', exLat: 'thalathah', exAr: 'ثلاثة' },
+        { lat: 'dh', ar: 'ذ / ض', desc: 'الذال المعجمة أو الضاد المفخمة', exLat: 'dhahab', exAr: 'ذهب' },
+        { lat: 'ee / ii', ar: 'ي (مد)', desc: 'ياء المد الطويلة المكسورة', exLat: 'kabeer', exAr: 'كبير' },
+        { lat: 'oo / ou', ar: 'و (مد)', desc: 'واو المد الطويلة المضمومة', exLat: 'noor', exAr: 'نور' },
+        { lat: 'aa', ar: 'ا / آ (مد)', desc: 'ألف المد الطويلة المفتوحة', exLat: 'salam', exAr: 'سلام' }
+      ];
+
+      var PHRASES = [
+        { ar: 'صباح الخير', lat: 'sba7 el 5er / sbah el kheir', icon: 'wb_sunny' },
+        { ar: 'كيفك / عامل إيه', lat: 'kifak / kifek / 3amel eh', icon: 'forum' },
+        { ar: 'إن شاء الله', lat: 'inshallah / isa', icon: 'verified' },
+        { ar: 'ما شاء الله', lat: 'mashallah', icon: 'favorite' },
+        { ar: 'الحمد لله', lat: 'alhamdulillah', icon: 'sentiment_satisfied' },
+        { ar: 'مبروك', lat: 'mabrouk / mabrook', icon: 'celebration' },
+        { ar: 'تسلم', lat: 'teslam / tesslam', icon: 'thumb_up' },
+        { ar: 'والله', lat: 'wallah / wallahi', icon: 'sell' },
+        { ar: 'كل سنة وانت طيب', lat: 'kol sana w enta tayeb', icon: 'cake' },
+        { ar: 'يلا بينا', lat: 'yalla bina', icon: 'send' }
+      ];
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      // Mark viewed characters
-      viewedCharacters.forEach(char => {
-        const card = document.querySelector(`[onclick*="insertCharacter('${char}')"]`);
-        if (card) {
-          card.classList.add('viewed');
-        }
-      });
-
-      // Setup copy buttons for patterns
-      setupPatternCopies();
-    });
-
-    // Insert character into editor with animation
-    function insertCharacter(char) {
-      // Add to viewed characters
-      if (!viewedCharacters.includes(char)) {
-        viewedCharacters.push(char);
-        if (viewedCharacters.length > 20) {
-          viewedCharacters.shift();
-        }
-        localStorage.setItem('viewedCharacters', JSON.stringify(viewedCharacters));
-      }
-
-      // Visual feedback
-      const card = event.target.closest('.franco-card');
-      if (card) {
-        card.classList.add('animate-pulse');
-        setTimeout(() => card.classList.remove('animate-pulse'), 500);
-      }
-
-      // Copy to clipboard
-      navigator.clipboard.writeText(char).then(() => {
-        showToast(`Copied: ${char}`);
-      }).catch(() => {
-        showToast('Failed to copy character');
-      });
-
-      // Open editor page with character
-      window.location.href = './index.html#' + encodeURIComponent(char);
-    }
-
-    // Enhanced theme toggle with animation
-    function toggleTheme() {
-      const html = document.documentElement;
-      const themeIcon = document.getElementById('themeIcon');
-
-      if (html.classList.contains('dark')) {
-        html.classList.remove('dark');
-        themeIcon.textContent = '🌙';
-        localStorage.setItem('theme', 'light');
-        showToast('Switched to Light Mode');
-      } else {
-        html.classList.add('dark');
-        themeIcon.textContent = '☀️';
-        localStorage.setItem('theme', 'dark');
-        showToast('Switched to Dark Mode');
-      }
-    }
-
-    // Setup pattern copies functionality
-    function setupPatternCopies() {
-      const patternCards = document.querySelectorAll('.pattern-card');
-
-      patternCards.forEach(card => {
-        // Add copy button to each pattern
-        const copyBtn = document.createElement('span');
-        copyBtn.className = 'copy-pattern-btn';
-        copyBtn.innerHTML = '📋';
-        copyBtn.onclick = (e) => {
-          e.stopPropagation();
-          copyPattern(card);
-        };
-
-        // Insert copy button
-        const arabic = card.querySelector('.pattern-arabic');
-        if (arabic) {
-          arabic.style.cursor = 'pointer';
-          arabic.title = 'Click to copy';
-          arabic.onclick = (e) => {
-            e.stopPropagation();
-            copyPattern(card);
-          };
-        }
-      });
-    }
-
-    // Copy pattern to clipboard
-    function copyPattern(card) {
-      const latin = card.querySelector('.pattern-latin').textContent;
-      const arabic = card.querySelector('.pattern-arabic').textContent;
-
-      const text = `${latin} → ${arabic}`;
-
-      // Add to copied patterns
-      copiedPatterns.unshift({ latin, arabic, time: new Date().toISOString() });
-      if (copiedPatterns.length > 10) {
-        copiedPatterns.pop();
-      }
-      localStorage.setItem('copiedPatterns', JSON.stringify(copiedPatterns));
-
-      navigator.clipboard.writeText(text).then(() => {
-        showToast(`Copied: ${text}`);
-
-        // Visual feedback
-        card.classList.add('copied');
-        setTimeout(() => card.classList.remove('copied'), 1000);
-      }).catch(() => {
-        showToast('Failed to copy pattern');
-      });
-    }
-
-    // Recent patterns sidebar
-    function showRecentPatterns() {
-      const sidebar = document.createElement('div');
-      sidebar.className = 'recent-patterns-sidebar';
-      sidebar.innerHTML = `
-        <div class="sidebar-header">
-          <h3>Recent Patterns</h3>
-          <button onclick="closeSidebar()" class="close-btn">✕</button>
-        </div>
-        <div class="recent-patterns-list">
-          ${copiedPatterns.map(pattern => `
-            <div class="recent-pattern-item" onclick="copyRecentPattern('${pattern.latin}', '${pattern.arabic}')">
-              <span class="recent-pattern-latin">${pattern.latin}</span>
-              <span class="recent-pattern-arrow">→</span>
-              <span class="recent-pattern-arabic">${pattern.arabic}</span>
-            </div>
-          `).join('')}
-          ${copiedPatterns.length === 0 ? '<p style="text-align: center; color: var(--on-surface-variant);">No patterns copied yet</p>' : ''}
-        </div>
-      `;
-
-      // Add overlay
-      const overlay = document.createElement('div');
-      overlay.className = 'sidebar-overlay';
-      overlay.onclick = closeSidebar;
-
-      document.body.appendChild(overlay);
-      document.body.appendChild(sidebar);
-
-      // Animation
-      setTimeout(() => {
-        overlay.classList.add('show');
-        sidebar.classList.add('show');
-      }, 10);
-    }
-
-    // Copy recent pattern
-    function copyRecentPattern(latin, arabic) {
-      const text = `${latin} → ${arabic}`;
-      navigator.clipboard.writeText(text).then(() => {
-        showToast(`Copied: ${text}`);
-        closeSidebar();
-      });
-    }
-
-    // Close sidebar
-    function closeSidebar() {
-      const overlay = document.querySelector('.sidebar-overlay');
-      const sidebar = document.querySelector('.recent-patterns-sidebar');
-
-      if (overlay) overlay.classList.remove('show');
-      if (sidebar) sidebar.classList.remove('show');
-
-      setTimeout(() => {
-        overlay?.remove();
-        sidebar?.remove();
-      }, 300);
-    }
-
-    // Keyboard shortcuts
-    document.addEventListener('keydown', (e) => {
-      // Ctrl/Cmd + K to focus search (if we had search)
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-        e.preventDefault();
-        showToast('Search feature coming soon!');
-      }
-
-      // Escape to close sidebar
-      if (e.key === 'Escape') {
-        closeSidebar();
-      }
-    });
-
-    // Enhanced navigation handling
-    document.querySelectorAll('.nav-item').forEach(item => {
-      item.addEventListener('click', (e) => {
-        e.preventDefault();
-
-        // Remove active class from all items
-        document.querySelectorAll('.nav-item').forEach(nav => {
-          nav.classList.remove('active');
+      function bindCopyDelegation(container) {
+        if (!container || container._delegatedCopyClick) return;
+        container._delegatedCopyClick = true;
+        container.addEventListener('click', function(e) {
+          var target = e.target && e.target.closest ? e.target.closest('[data-copy]') : null;
+          if (target) window.copyText(target.getAttribute('data-copy'));
         });
+      }
 
-        // Add active class to clicked item
-        item.classList.add('active');
+      function renderCards(filter) {
+        var q = (filter || '').trim().toLowerCase();
 
-        // Handle special navigation
-        const path = item.dataset.path;
-        if (path === 'arabic-search') {
-          showToast('Arabic Search feature coming soon!');
-        } else if (path === 'pwa-app') {
-          // Trigger PWA install if available
-          if ('serviceWorker' in navigator && window.deferredPrompt) {
-            window.deferredPrompt.prompt();
-            window.deferredPrompt.userChoice.then((choiceResult) => {
-              if (choiceResult.outcome === 'accepted') {
-                showToast('PWA installed successfully!');
-              }
-              window.deferredPrompt = null;
-            });
-          } else {
-            showToast('PWA not available for install');
-          }
-        }
-      });
-    });
+        var numGrid = document.getElementById('numbersGrid');
+        numGrid.innerHTML = NUMBERS.filter(function(n) {
+          return !q || (n.num + ' ' + n.ar + ' ' + n.label + ' ' + n.ex1.join(' ') + ' ' + n.ex2.join(' ')).toLowerCase().indexOf(q) !== -1;
+        }).map(function(n) {
+          var copyVal = n.ex1[0] + ' (' + n.ex1[1] + ')';
+          return '<div class="rounded-xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/30 dark:border-[#2e3d56] p-3.5 shadow-sm flex flex-col gap-2">' +
+            '<div class="flex items-center justify-between">' +
+              '<div class="flex items-center gap-2.5">' +
+                '<div class="w-10 h-10 rounded-xl bg-primary/10 dark:bg-blue-500/15 text-primary dark:text-blue-400 flex items-center justify-center font-bold text-lg font-mono">' + escapeHtml(n.num) + '</div>' +
+                '<div>' +
+                  '<div class="flex items-center gap-1.5">' +
+                    '<span class="text-lg font-bold font-headline text-primary dark:text-blue-400">' + escapeHtml(n.ar) + '</span>' +
+                    '<span class="text-[10px] px-1.5 py-0.5 rounded bg-surface-container dark:bg-[#222d40] text-on-surface-variant dark:text-slate-300 font-mono">' + escapeHtml(n.label) + '</span>' +
+                  '</div>' +
+                  '<p class="text-[11px] text-on-surface-variant dark:text-slate-400">' + escapeHtml(n.desc) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" data-copy="' + escapeHtml(copyVal) + '" class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#222d40] hover:bg-primary hover:text-white text-on-surface-variant dark:text-slate-300 flex items-center justify-center transition-colors" title="نسخ">' +
+                '<span class="material-symbols-outlined text-[16px]">content_copy</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 bg-surface-container-low/70 dark:bg-[#131924] rounded-lg p-2 text-xs">' +
+              '<div class="flex-1 flex items-center justify-between font-mono" dir="ltr"><span class="font-semibold text-primary dark:text-blue-400">' + escapeHtml(n.ex1[0]) + '</span><span class="font-headline font-bold text-on-surface dark:text-white text-sm">' + escapeHtml(n.ex1[1]) + '</span></div>' +
+              '<span class="text-outline-variant font-light">|</span>' +
+              '<div class="flex-1 flex items-center justify-between font-mono" dir="ltr"><span class="font-semibold text-primary dark:text-blue-400">' + escapeHtml(n.ex2[0]) + '</span><span class="font-headline font-bold text-on-surface dark:text-white text-sm">' + escapeHtml(n.ex2[1]) + '</span></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+        bindCopyDelegation(numGrid);
 
-    // Share cheat sheet
-    function shareCheatSheet() {
-      const shareData = {
-        title: 'Yamli Mobile - Franco Cheat Sheet',
-        text: 'Essential Franco key mappings for Arabic typing',
-        url: window.location.href
+        var combosGrid = document.getElementById('combosGrid');
+        combosGrid.innerHTML = COMBOS.filter(function(c) {
+          return !q || (c.lat + ' ' + c.ar + ' ' + c.exLat + ' ' + c.exAr).toLowerCase().indexOf(q) !== -1;
+        }).map(function(c) {
+          var copyCombo = c.exLat + ' (' + c.exAr + ')';
+          return '<div data-copy="' + escapeHtml(copyCombo) + '" class="cursor-pointer rounded-xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/30 dark:border-[#2e3d56] p-3 shadow-sm hover:border-primary/40 transition-colors flex flex-col justify-between">' +
+            '<div class="flex items-center justify-between pb-1.5">' +
+              '<span class="text-xs font-mono font-bold text-primary dark:text-blue-400">' + escapeHtml(c.lat) + '</span>' +
+              '<span class="text-lg font-bold font-headline text-on-surface dark:text-white">' + escapeHtml(c.ar) + '</span>' +
+            '</div>' +
+            '<p class="text-[10px] text-on-surface-variant dark:text-slate-400 leading-tight">' + escapeHtml(c.desc) + '</p>' +
+            '<div class="mt-2 bg-surface-container-low dark:bg-[#131924] rounded p-1.5 flex items-center justify-between text-[11px] font-mono" dir="ltr">' +
+              '<span class="text-primary dark:text-blue-400 font-semibold">' + escapeHtml(c.exLat) + '</span>' +
+              '<span class="font-headline font-bold text-on-surface dark:text-white">' + escapeHtml(c.exAr) + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+        bindCopyDelegation(combosGrid);
+
+        var wordsList = document.getElementById('wordsList');
+        wordsList.innerHTML = PHRASES.filter(function(p) {
+          return !q || (p.ar + ' ' + p.lat).toLowerCase().indexOf(q) !== -1;
+        }).map(function(p) {
+          return '<div class="rounded-xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/30 dark:border-[#2e3d56] p-3 shadow-sm flex items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-2.5 min-w-0">' +
+              '<div class="w-8 h-8 rounded-lg bg-surface-container dark:bg-[#222d40] flex items-center justify-center text-primary dark:text-blue-400 shrink-0">' +
+                '<span class="material-symbols-outlined text-[16px]">' + escapeHtml(p.icon) + '</span>' +
+              '</div>' +
+              '<div class="flex flex-col min-w-0">' +
+                '<span class="font-headline font-bold text-sm text-on-surface dark:text-white truncate">' + escapeHtml(p.ar) + '</span>' +
+                '<span class="font-mono text-[11px] text-on-surface-variant dark:text-slate-400 truncate" dir="ltr">' + escapeHtml(p.lat) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" data-copy="' + escapeHtml(p.ar) + '" class="shrink-0 h-8 px-2.5 rounded-lg bg-surface-container dark:bg-[#222d40] text-xs text-primary dark:text-blue-400 font-semibold flex items-center gap-1 hover:bg-primary hover:text-white transition-colors">' +
+              '<span class="material-symbols-outlined text-[14px]">content_copy</span>' +
+              '<span>نسخ</span>' +
+            '</button>' +
+          '</div>';
+        }).join('');
+        bindCopyDelegation(wordsList);
+      }
+
+      window.copyText = function(val) {
+        if (window.YamliV2) window.YamliV2.copyToClipboard(val, 'تم نسخ: ' + val);
       };
 
-      if (navigator.share) {
-        navigator.share(shareData).then(() => {
-          showToast('Shared successfully!');
-        }).catch(() => {
-          showToast('Share cancelled');
+      document.addEventListener('DOMContentLoaded', function() {
+        renderCards('');
+
+        var testerInput = document.getElementById('testerInput');
+        var testerResult = document.getElementById('testerResult');
+        var openTesterBtn = document.getElementById('openTesterInEditor');
+        var copyTesterBtn = document.getElementById('copyTesterBtn');
+
+        function updateTester() {
+          if (!window.YamliV2) return;
+          var ar = window.YamliV2.transliterateText(testerInput.value);
+          testerResult.textContent = ar || 'اكتب نصاً بالفرانكو...';
+          openTesterBtn.href = '/index.html?text=' + encodeURIComponent(ar);
+        }
+
+        testerInput.addEventListener('input', updateTester);
+        copyTesterBtn.addEventListener('click', function() {
+          if (window.YamliV2) window.YamliV2.copyToClipboard(testerResult.textContent, 'تم نسخ النتيجة');
         });
-      } else {
-        // Fallback to copying link
-        navigator.clipboard.writeText(window.location.href).then(() => {
-          showToast('Link copied to clipboard!');
+        updateTester();
+
+        var searchInput = document.getElementById('cheatSheetSearch');
+        var clearBtn = document.getElementById('clearSearchBtn');
+        searchInput.addEventListener('input', function() {
+          clearBtn.classList.toggle('hidden', !searchInput.value);
+          clearBtn.classList.toggle('flex', !!searchInput.value);
+          renderCards(searchInput.value);
         });
-      }
-    }
+        clearBtn.addEventListener('click', function() {
+          searchInput.value = '';
+          clearBtn.classList.add('hidden');
+          clearBtn.classList.remove('flex');
+          renderCards('');
+        });
 
-    // Show notification
-    function showToast(message) {
-      const toast = document.createElement('div');
-      toast.className = 'toast-notification';
-      toast.textContent = message;
-      document.body.appendChild(toast);
-
-      // Trigger animation
-      setTimeout(() => {
-        toast.classList.add('show');
-      }, 10);
-
-      setTimeout(() => {
-        toast.classList.remove('show');
-        setTimeout(() => toast.remove(), 300);
-      }, 3000);
-    }
+        var pills = document.querySelectorAll('.cat-pill');
+        var sections = document.querySelectorAll('.cheat-section');
+        pills.forEach(function(pill) {
+          pill.addEventListener('click', function() {
+            var cat = pill.getAttribute('data-cat');
+            pills.forEach(function(p) {
+              p.className = 'cat-pill shrink-0 px-3.5 py-2 rounded-full bg-surface-container dark:bg-[#182030] text-on-surface-variant dark:text-slate-300 border border-transparent dark:border-[#2e3d56] flex items-center gap-1';
+            });
+            pill.className = 'cat-pill active shrink-0 px-3.5 py-2 rounded-full bg-primary dark:bg-blue-600 text-white shadow-sm flex items-center gap-1';
+            sections.forEach(function(sec) {
+              sec.classList.toggle('hidden', cat !== 'all' && sec.getAttribute('data-section') !== cat);
+            });
+          });
+        });
+      });
+    })();
   </script>
-
 </body>
 </html>

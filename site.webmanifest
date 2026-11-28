@@ -1,48 +1,63 @@
 {
-    "background_color": "#0a1018",
-    "description": "Yamli Mobile : Your Arabic Keyboard Assistant",
-    "display_override": ["fullscreen", "minimal-ui"],
-    "display": "standalone",
-    "icons": [
-        {
-            "src": "/images/favicon/web-app-manifest-192x192.png",
-            "sizes": "192x192",
-            "type": "image/png",
-            "purpose": "maskable"
-        },
-        {
-            "src": "/images/favicon/web-app-manifest-512x512.png",
-            "sizes": "512x512",
-            "type": "image/png",
-            "purpose": "maskable"
-        }
-    ],
-    "name": "Yamli Mobile",
-    "short_name": "Yamli",
-    "start_url": "/index.html",
-    "share_target": {
-      "action": "/",
-      "method": "POST",
-      "enctype": "multipart/form-data",
-      "params": {
-        "title": "title",
-        "text": "text"
-      }
+  "id": "/",
+  "name": "Yamli Mobile Pro",
+  "short_name": "Yamli",
+  "description": "Yamli Mobile Pro : Your smart Arabic Franco keyboard assistant and offline-ready editor.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "theme_color": "#315da9",
+  "background_color": "#f9f9ff",
+  "icons": [
+    {
+      "src": "/images/favicon/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
     },
-    "screenshots" : [
-      {
-        "src": "/images/screenshot1.png",
-        "sizes": "720x1268",
-        "type": "image/png",
-        "form_factor": "narrow",
-        "label": "Phone"
-      },
-      {
-        "src": "/images/screenshot2.png",
-        "sizes": "1560x720",
-        "type": "image/png",
-        "form_factor": "wide",
-        "label": "PhoneLS"
-      }
-    ]
-  }
+    {
+      "src": "/images/favicon/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/favicon/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/favicon/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text"
+    }
+  },
+  "screenshots": [
+    {
+      "src": "/images/screenshot1.png",
+      "sizes": "720x1268",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Yamli Mobile Pro Editor"
+    },
+    {
+      "src": "/images/screenshot2.png",
+      "sizes": "1560x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Yamli Mobile Pro Desktop"
+    }
+  ]
+}

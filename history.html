@@ -876,6 +876,15 @@
       });
     }
 
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     // Create history item element
     function createHistoryItem(item, index) {
       const div = document.createElement('div');
@@ -884,7 +893,9 @@
         div.classList.add('pinned');
       }
 
-      const timeAgo = getTimeAgo(new Date(item.timestamp));
+      const timeAgo = escapeHtml(getTimeAgo(new Date(item.timestamp)));
+      const safeIndex = Number(index) || 0;
+      const tags = Array.isArray(item.tags) ? item.tags : [];
 
       div.innerHTML = `
         <div class="history-header">
@@ -895,7 +906,7 @@
             <button class="action-btn" onclick="copyToClipboard(this)" title="نسخ">
               <span class="material-symbols-outlined">content_copy</span>
             </button>
-            <button class="action-btn ${item.pinned ? 'pinned' : ''}" onclick="togglePin(${index})" title="دوّن">
+            <button class="action-btn ${item.pinned ? 'pinned' : ''}" onclick="togglePin(${safeIndex})" title="دوّن">
               <span class="material-symbols-outlined">push_pin</span>
             </button>
           </div>
@@ -907,7 +918,7 @@
             <span>الترجمة العربية</span>
           </div>
           <div class="history-text">
-            ${item.arabic || '(لم يتم حفظ النص الإنجليزي)'}
+            ${escapeHtml(item.arabic || '(لم يتم حفظ النص الإنجليزي)')}
           </div>
         </div>
 
@@ -917,7 +928,7 @@
             <span>النص الإنجليزي</span>
           </div>
           <div class="history-english">
-            ${item.english || ''}
+            ${escapeHtml(item.english || '')}
           </div>
         </div>
 
@@ -927,10 +938,10 @@
             <span>الوسوم</span>
           </div>
           <div class="history-tags">
-            ${item.tags.map(tag => `
+            ${tags.map(tag => `
               <span class="tag">
                 <span class="material-symbols-outlined icon">star</span>
-                ${tag}
+                ${escapeHtml(tag)}
               </span>
             `).join('')}
           </div>
