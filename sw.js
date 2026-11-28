@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const PRECACHE_NAME = `yamli-pro-core-${CACHE_VERSION}`;
 const RUNTIME_ASSETS_CACHE = `yamli-pro-assets-${CACHE_VERSION}`;
 const FONTS_CACHE = `yamli-pro-fonts-${CACHE_VERSION}`;
@@ -23,7 +23,11 @@ const PRECACHE_URLS = [
   '/return-policy/',
   '/return-policy/index.html',
   '/theme.js',
+  '/theme.js?v=6',
   '/v2-core.js',
+  '/v2-core.js?v=6',
+  '/stripe-config.js',
+  '/stripe-config.js?v=6',
   '/yamli_spacebar_handler_v4.js',
   '/style.css',
   '/site.webmanifest',
@@ -210,7 +214,7 @@ async function handleStaleWhileRevalidate(request, cacheName) {
   return Response.error();
 }
 
-// Strategy 4: Network-first with short timeout for Yamli external JS bundle
+// Strategy 4: Network-first with short timeout for JS/CSS & Yamli external JS bundle
 async function handleExternalScriptWithFallback(request, cacheName) {
   const cache = await caches.open(cacheName);
   try {
@@ -221,7 +225,7 @@ async function handleExternalScriptWithFallback(request, cacheName) {
     }
   } catch (err) {}
 
-  const cached = await cache.match(request);
+  const cached = await caches.match(request, { ignoreSearch: true });
   if (cached) return cached;
   return Response.error();
 }
@@ -262,7 +266,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static assets (JS, CSS, WOFF2 fonts, SVG/PNG/ICO icons, Web App Manifest)
+  // Same-origin JS/CSS use network-first (2.5s timeout) so updated modules never lag behind HTML
+  if (reqUrl.pathname.endsWith('.js') || reqUrl.pathname.endsWith('.css')) {
+    event.respondWith(handleExternalScriptWithFallback(request, PRECACHE_NAME));
+    return;
+  }
+
+  // Same-origin static assets (WOFF2 fonts, SVG/PNG/ICO icons, Web App Manifest)
   event.respondWith(handleStaleWhileRevalidate(request, RUNTIME_ASSETS_CACHE));
 });
 
