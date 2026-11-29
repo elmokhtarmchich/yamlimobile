@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v7';
+const CACHE_VERSION = 'v13';
 const PRECACHE_NAME = `yamli-pro-core-${CACHE_VERSION}`;
 const RUNTIME_ASSETS_CACHE = `yamli-pro-assets-${CACHE_VERSION}`;
 const FONTS_CACHE = `yamli-pro-fonts-${CACHE_VERSION}`;
@@ -23,15 +23,24 @@ const PRECACHE_URLS = [
   '/return-policy/',
   '/return-policy/index.html',
   '/theme.js',
-  '/theme.js?v=6',
+  '/theme.js?v=7',
   '/v2-core.js',
   '/v2-core.js?v=6',
   '/stripe-config.js',
   '/stripe-config.js?v=6',
   '/yamli_spacebar_handler_v4.js',
   '/style.css',
+  '/fonts.css',
+  '/fonts.css?v=4',
   '/site.webmanifest',
   '/font/regular.woff2',
+  '/font/ioskeley/IoskeleyMono-Light.woff2',
+  '/font/ioskeley/IoskeleyMono-Regular.woff2',
+  '/font/ioskeley/IoskeleyMono-Medium.woff2',
+  '/font/ioskeley/IoskeleyMono-SemiBold.woff2',
+  '/font/ioskeley/IoskeleyMono-Bold.woff2',
+  '/font/ioskeley/IoskeleyMono-ExtraBold.woff2',
+  '/font/ioskeley/IoskeleyMono-Black.woff2',
   '/assets/aistudio/screen_7392185d.png',
   '/images/favicon/apple-touch-icon.png',
   '/images/favicon/favicon-96x96.png',
@@ -46,7 +55,7 @@ const PRECACHE_URLS = [
 // Best-effort external critical assets (fonts CSS, Material Icons CSS, Tailwind Play CDN)
 const EXTERNAL_WARM_URLS = [
   {
-    url: 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500;600;700&family=Lateef&family=Manrope:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap',
+    url: 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Lateef&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@400;600;700&family=Scheherazade+New:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap',
     cache: FONTS_CACHE
   },
   {
@@ -167,7 +176,7 @@ async function handleNavigationRequest(event) {
   const fallbackHome = await caches.match('/index.html');
   if (fallbackHome) return fallbackHome;
 
-  return new Response('<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><title>Yamli Mobile Offline</title><body style="font-family:sans-serif;text-align:center;padding:3rem"><h2>تعذر الاتصال بالشبكة</h2><p>أعد المحاولة عند توفر الاتصال.</p></body></html>', {
+  return new Response('<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><title>YamliMobile Offline</title><body style="font-family:sans-serif;text-align:center;padding:3rem"><h2>تعذر الاتصال بالشبكة</h2><p>أعد المحاولة عند توفر الاتصال.</p></body></html>', {
     status: 503,
     headers: { 'Content-Type': 'text/html; charset=utf-8' }
   });
@@ -287,17 +296,17 @@ self.addEventListener('push', (event) => {
         try {
           data = JSON.parse(text);
         } catch {
-          data = { title: 'Yamli Mobile', body: text };
+          data = { title: 'YamliMobile', body: text };
         }
       } catch (textErr) {
-        data = { title: 'Yamli Mobile', body: 'New notification' };
+        data = { title: 'YamliMobile', body: 'New notification' };
       }
     }
   } else {
-    data = { title: 'Yamli Mobile', body: 'New notification received' };
+    data = { title: 'YamliMobile', body: 'New notification received' };
   }
 
-  const title = data.title || data.notification?.title || 'Yamli Mobile';
+  const title = data.title || data.notification?.title || 'YamliMobile';
   const body = data.body || data.message || data.notification?.body || 'New notification';
   const icon = data.icon || '/images/favicon/web-app-manifest-192x192.png';
 
@@ -318,7 +327,7 @@ self.addEventListener('push', (event) => {
 
   event.waitUntil(
     self.registration.showNotification(title, options).catch(() => {
-      return self.registration.showNotification('Yamli Mobile', {
+      return self.registration.showNotification('YamliMobile', {
         body: 'New notification',
         icon: '/images/favicon/web-app-manifest-192x192.png'
       });

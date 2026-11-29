@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * YAMLI MOBILE PRO — CENTRALIZED STRIPE DONATION CONFIGURATION
+ * YAMLIMOBILE PRO — CENTRALIZED STRIPE DONATION CONFIGURATION
  * ============================================================================
  * Edit ONLY this file to update every Donate / Support button across the app:
  * - index.html (header, sidebar, banner)

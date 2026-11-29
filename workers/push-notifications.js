@@ -380,7 +380,7 @@ export default {
 
         const safeTitle = typeof payload.title === 'string' && payload.title.trim()
           ? payload.title.trim().slice(0, 120)
-          : 'Yamli Mobile';
+          : 'YamliMobile';
         const safeBody = typeof payload.body === 'string' && payload.body.trim()
           ? payload.body.trim().slice(0, 1000)
           : 'New notification';
@@ -451,7 +451,7 @@ export default {
       }
 
       // Default response
-      return new Response('Yamli Push Notification API', {
+      return new Response('YamliMobile Push Notification API', {
         status: 200,
         headers: corsHeaders
       });

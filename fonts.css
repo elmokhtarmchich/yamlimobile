@@ -1,0 +1,182 @@
+/* Dual-Script Typography System for YamliMobile
+ * Latin  (Kilo.ai 3-role architecture): IoskeleyMono (UI/code/hero) + Hanken Grotesk (display/prose) + Inter (sans)
+ * Arabic (Amiri-centered Naskh family): Amiri (400/700 primary) -> Scheherazade New (400-700 mid-weight companion) -> Noto Naskh Arabic (screen fallback)
+ */
+
+@font-face {
+  font-family: "IoskeleyMono";
+  src: url("/font/ioskeley/IoskeleyMono-Light.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IoskeleyMono";
+  src: url("/font/ioskeley/IoskeleyMono-Regular.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IoskeleyMono";
+  src: url("/font/ioskeley/IoskeleyMono-Medium.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IoskeleyMono";
+  src: url("/font/ioskeley/IoskeleyMono-SemiBold.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IoskeleyMono";
+  src: url("/font/ioskeley/IoskeleyMono-Bold.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IoskeleyMono";
+  src: url("/font/ioskeley/IoskeleyMono-ExtraBold.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IoskeleyMono";
+  src: url("/font/ioskeley/IoskeleyMono-Black.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* Metric-adjusted Latin fallback faces matching kilo.ai to minimize CLS (Latin-only unicode-range so Arabic always hits Amiri) */
+@font-face {
+  font-family: "IoskeleyMono Fallback";
+  src: local("Arial");
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F;
+  ascent-override: 73.39%;
+  descent-override: 16.73%;
+  line-gap-override: 4.94%;
+  size-adjust: 131.49%;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk Fallback";
+  src: local("Arial");
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F;
+  ascent-override: 99.07%;
+  descent-override: 30.02%;
+  line-gap-override: 0.00%;
+  size-adjust: 100.94%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0.00%;
+  size-adjust: 107.12%;
+}
+
+:root {
+  /* Core Amiri-anchored Arabic family */
+  --font-arabic: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Tajawal", serif;
+
+  /* Core Kilo.ai Latin variables with Amiri Arabic stack directly behind Latin glyphs */
+  --font-ioskeley-mono: "IoskeleyMono", "IoskeleyMono Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", ui-monospace, monospace;
+  --font-hanken: "Hanken Grotesk", "Hanken Grotesk Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif;
+  --font-inter: "Inter", "Inter Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", sans-serif;
+
+  --font-mono: var(--font-ioskeley-mono);
+  --font-display: var(--font-hanken);
+  --font-sans: var(--font-inter);
+}
+
+/* Page-wide text size scale (A / A+ / A++ switcher) */
+html[data-text-size="normal"] {
+  font-size: 16px;
+}
+
+html[data-text-size="large"] {
+  font-size: 18px;
+}
+
+html[data-text-size="xlarge"] {
+  font-size: 20px;
+}
+
+/* Base UI: IoskeleyMono for Latin/Franco + Amiri for Arabic */
+body {
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Enable full OpenType Arabic contextual ligatures & kerning for Amiri */
+[dir="rtl"],
+[lang="ar"],
+#textbox_id_1,
+#searchModalInput,
+.font-arabic {
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+/* Editorial prose descriptions: Hanken Grotesk for Latin + Amiri with generous Naskh line-height */
+p.leading-relaxed {
+  font-family: var(--font-display);
+  line-height: 1.72;
+}
+
+/* Tight tracking on Latin/LTR headings matching kilo.ai without affecting Arabic ligatures */
+[lang="en"] h1,
+[lang="en"] h2,
+[dir="ltr"] h1,
+[dir="ltr"] h2,
+[dir="ltr"] .hero-title,
+.text-h1,
+.text-h2,
+.text-h3,
+.text-h4 {
+  letter-spacing: -0.025em;
+}
+
+.hero-title {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.hero-copy {
+  font-family: var(--font-display);
+  line-height: 1.72;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+code, kbd, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}

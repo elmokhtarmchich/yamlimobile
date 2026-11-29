@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>دليل الفرانكو الشامل — Yamli Mobile Pro</title>
+  <title>دليل الفرانكو الشامل — YamliMobile Pro</title>
   <meta name="description" content="مرجعك السريع لفهم وكتابة أرقام وحروف الفرانكو وتحويلها الفوري عبر محرك يملي إلى العربية." />
   <meta name="theme-color" content="#f9f9ff" />
 
@@ -12,12 +12,16 @@
   <link rel="icon" type="image/x-icon" href="/images/favicon/favicon.ico" />
   <link rel="manifest" href="/site.webmanifest" />
 
+  <link rel="preload" href="/font/ioskeley/IoskeleyMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/font/ioskeley/IoskeleyMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/font/ioskeley/IoskeleyMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts.css?v=4" />
 
-  <script src="/theme.js?v=6"></script>
+  <script src="/theme.js?v=7"></script>
   <script src="/v2-core.js?v=6" defer></script>
   <script src="/stripe-config.js?v=6" defer></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -53,10 +57,13 @@
             "background": "#f9f9ff"
           },
           fontFamily: {
-            headline: ["Amiri", "EB Garamond", "Noto Naskh Arabic", "serif"],
-            body: ["Manrope", "Noto Naskh Arabic", "sans-serif"],
-            label: ["Manrope", "Noto Naskh Arabic", "sans-serif"],
-            mono: ["JetBrains Mono", "monospace"]
+            headline: ["Hanken Grotesk", "Hanken Grotesk Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "serif"],
+            display: ["Hanken Grotesk", "Hanken Grotesk Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "serif"],
+            body: ["IoskeleyMono", "IoskeleyMono Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "ui-monospace", "monospace"],
+            label: ["IoskeleyMono", "IoskeleyMono Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "ui-monospace", "monospace"],
+            sans: ["Inter", "Inter Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "sans-serif"],
+            arabic: ["Amiri", "Scheherazade New", "Noto Naskh Arabic", "serif"],
+            mono: ["IoskeleyMono", "IoskeleyMono Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "ui-monospace", "monospace"]
           }
         }
       }
@@ -89,13 +96,13 @@
   <aside class="hidden lg:flex fixed left-0 top-0 h-full w-64 bg-surface-container-low dark:bg-[#131924] border-r border-outline-variant/30 dark:border-[#2e3d56] z-50 flex-col justify-between py-6 px-4" dir="ltr">
     <div class="flex flex-col gap-6">
       <a href="/index.html" class="flex items-center gap-3 px-2">
-        <img src="/assets/aistudio/screen_7392185d.png" alt="Yamli Mobile Logo" class="w-9 h-9 rounded-xl shadow-sm object-cover bg-white shrink-0" />
+        <img src="/assets/aistudio/screen_7392185d.png" alt="YamliMobile Logo" class="w-9 h-9 rounded-xl shadow-sm object-cover bg-white shrink-0" />
         <div class="flex flex-col">
           <div class="flex items-center gap-1.5">
-            <span class="font-headline text-xl font-bold text-on-surface dark:text-white leading-none">Yamli</span>
+            <span class="font-headline text-lg font-bold text-on-surface dark:text-white leading-none">YamliMobile</span>
             <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white">PRO</span>
           </div>
-          <span class="text-[11px] font-medium text-primary dark:text-blue-400 mt-0.5">Mobile &amp; Web v2.0</span>
+          <span class="text-[11px] font-medium text-primary dark:text-blue-400 mt-0.5">Web &amp; Mobile v2.0</span>
         </div>
       </a>
       <nav class="flex flex-col gap-1">
@@ -121,11 +128,21 @@
         </a>
       </nav>
     </div>
-    <div class="flex items-center justify-between px-3 py-2 border-t border-outline-variant/40 dark:border-[#2e3d56] text-on-surface-variant dark:text-slate-400">
-      <span class="text-xs font-medium uppercase tracking-wider">Theme Mode</span>
-      <button type="button" onclick="toggleTheme()" class="p-1.5 rounded-lg bg-surface-container dark:bg-[#1c2637] text-primary dark:text-amber-400">
-        <span data-theme-icon class="material-symbols-outlined text-[18px]">dark_mode</span>
-      </button>
+    <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant/40 dark:border-[#2e3d56]">
+      <div class="flex items-center justify-between px-3 py-1.5 text-on-surface-variant dark:text-slate-400">
+        <span class="text-xs font-medium uppercase tracking-wider">Text Size</span>
+        <div class="inline-flex items-center gap-0.5 bg-surface-container dark:bg-[#1c2637] p-0.5 rounded-lg" role="group" aria-label="Page text size">
+          <button type="button" data-text-size-btn="normal" onclick="setPageTextSize('normal')" title="Standard text size (100%)" class="px-2 py-1 rounded-md text-[11px] font-bold transition-colors">A</button>
+          <button type="button" data-text-size-btn="large" onclick="setPageTextSize('large')" title="Large text size (112.5%)" class="px-2 py-1 rounded-md text-xs font-bold transition-colors">A+</button>
+          <button type="button" data-text-size-btn="xlarge" onclick="setPageTextSize('xlarge')" title="Extra large text size (125%)" class="px-2 py-1 rounded-md text-[13px] font-bold transition-colors">A++</button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between px-3 py-2 text-on-surface-variant dark:text-slate-400">
+        <span class="text-xs font-medium uppercase tracking-wider">Theme Mode</span>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded-lg bg-surface-container dark:bg-[#1c2637] text-primary dark:text-amber-400">
+          <span data-theme-icon class="material-symbols-outlined text-[18px]">dark_mode</span>
+        </button>
+      </div>
     </div>
   </aside>
 
@@ -134,11 +151,11 @@
     <div class="h-16 px-3.5 lg:px-8 flex items-center justify-between gap-2">
       <a href="/index.html" class="flex items-center gap-2.5 shrink-0 lg:hidden" dir="ltr">
         <div class="w-9 h-9 rounded-xl overflow-hidden shadow-sm ring-1 ring-black/5 bg-white flex items-center justify-center">
-          <img alt="Yamli Mobile Pro" class="w-full h-full object-cover" src="/assets/aistudio/screen_7392185d.png" />
+          <img alt="YamliMobile Pro" class="w-full h-full object-cover" src="/assets/aistudio/screen_7392185d.png" />
         </div>
         <div class="flex flex-col leading-tight">
           <div class="flex items-center gap-1.5">
-            <span class="text-sm font-extrabold tracking-tight text-primary dark:text-blue-400">Yamli Mobile</span>
+            <span class="text-sm font-extrabold tracking-tight text-primary dark:text-blue-400">YamliMobile</span>
             <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white">PRO</span>
           </div>
           <span class="text-[11px] font-medium text-on-surface-variant dark:text-slate-400 font-headline">دليل الفرانكو الشامل</span>
@@ -238,7 +255,7 @@
               <p class="text-[10px] text-on-surface-variant dark:text-slate-400">اكتب أي جملة فرانكو لتراها فوراً بالعربية</p>
             </div>
           </div>
-          <span class="text-[10px] px-2 py-0.5 rounded-full bg-primary-container/40 dark:bg-blue-500/20 text-on-primary-container dark:text-blue-300 font-semibold">محرك Yamli</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-primary-container/40 dark:bg-blue-500/20 text-on-primary-container dark:text-blue-300 font-semibold">محرك YamliMobile</span>
         </div>
 
         <div class="space-y-2 pt-1">
