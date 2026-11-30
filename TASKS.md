@@ -59,6 +59,8 @@
 | Set mobile top bar layout to LTR | AI Studio | Complete | Added `dir="ltr"` to `header:nth-of-type(2) > div:nth-of-type(1)` in `index.html` and bumped `sw.js` (`v19`) |
 | Remove mobile header theme & share buttons and add share to settings | AI Studio | Complete | Removed `#themeToggle` and the Share button from the mobile top header (`header:nth-of-type(2)`) in `index.html`, added `مشاركة التطبيق` (`shareApp()`) to `settings.html`, and bumped `sw.js` (`v20`) |
 | Add GCC institutional outreach playbook & verified directory | AI Studio | Complete | Added persisted 5-step outreach checklist, verified 19-institution GCC email/form directory (UAE, KSA, Qatar, Kuwait, Bahrain), and bilingual Grant/Diaspora & Gov Portal Integration pitch drafter to `support.html`, updated `grants-brief.html`, and bumped `sw.js` (`v21`) |
+| Add Email Signature builder with logo for Zoho Mail | AI Studio | Complete | Added customizable table-based email signature builder using live logo `https://yamlimobile.com/assets/aistudio/screen_7392185d.png` with rich paste + HTML copy inside `support.html` and bumped `sw.js` (`v22`) |
+| Build per-tab ON/OFF Chrome Extension & download page | AI Studio | Complete | Built MV3 extension in `/extension/` (`manifest.json`, `background.js`, `content.js`, `engine-fallback.js`, ON/OFF PNG icons) with per-tab `chrome.storage.session` isolation, packaged `/yamlimobile-extension.zip`, created `/extension.html` with live 2-tab simulator, linked from `settings.html`, and bumped `sw.js` (`v23`) |
 
 ## Handoff rules
 

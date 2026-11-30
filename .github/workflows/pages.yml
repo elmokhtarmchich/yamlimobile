@@ -31,8 +31,8 @@ jobs:
           rm -rf _site
           mkdir -p _site/assets/aistudio
 
-          # Copy public HTML, CSS, JS (excluding Express server.js), manifest, SEO & CNAME
-          for f in *.html *.css *.js site.webmanifest robots.txt sitemap.xml CNAME; do
+          # Copy public HTML, CSS, JS, ZIP (excluding Express server.js), manifest, SEO & CNAME
+          for f in *.html *.css *.js *.zip site.webmanifest robots.txt sitemap.xml CNAME; do
             if [ -f "$f" ] && [ "$f" != "server.js" ]; then
               cp "$f" _site/
             fi

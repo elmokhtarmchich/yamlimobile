@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YamliMobile — إضافة المتصفح (تشغيل/إيقاف لكل تبويب)</title>
+  <meta name="description" content="حمّل إضافة YamliMobile للمتصفح لتفعيل محرك الكتابة العربية الفوري في أي حقل نصي على أي موقع، بزر تشغيل وإيقاف مستقل لكل تبويب." />
+  <meta name="theme-color" content="#f9f9ff" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="/images/favicon/favicon.ico" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preload" href="/font/ioskeley/IoskeleyMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/font/ioskeley/IoskeleyMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/font/ioskeley/IoskeleyMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts.css?v=4" />
+
+  <script src="/theme.js?v=7"></script>
+  <script src="/v2-core.js?v=6" defer></script>
+  <script src="/stripe-config.js?v=6" defer></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f9f9ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f1f3ff",
+            "surface-container": "#e9edff",
+            "surface-container-high": "#e0e8ff",
+            "surface-container-highest": "#d8e2ff",
+            "on-surface": "#1f3256",
+            "on-surface-variant": "#4d5f86",
+            "inverse-surface": "#050e20",
+            "outline": "#687aa3",
+            "outline-variant": "#9fb2dd",
+            "primary": "#315da9",
+            "primary-dim": "#22519c",
+            "on-primary": "#f9f8ff",
+            "primary-container": "#a4c1ff",
+            "on-primary-container": "#003a80",
+            "secondary": "#3f6757",
+            "secondary-container": "#cefbe6",
+            "on-secondary-container": "#3a6252",
+            "tertiary": "#006d49",
+            "tertiary-container": "#8bf8c3",
+            "on-tertiary-container": "#005e3f",
+            "tertiary-fixed": "#8bf8c3"
+          },
+          fontFamily: {
+            headline: ["Hanken Grotesk", "Hanken Grotesk Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "serif"],
+            display: ["Hanken Grotesk", "Hanken Grotesk Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "serif"],
+            body: ["IoskeleyMono", "IoskeleyMono Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "ui-monospace", "monospace"],
+            label: ["IoskeleyMono", "IoskeleyMono Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "ui-monospace", "monospace"],
+            sans: ["Inter", "Inter Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "sans-serif"],
+            arabic: ["Amiri", "Scheherazade New", "Noto Naskh Arabic", "serif"],
+            mono: ["IoskeleyMono", "IoskeleyMono Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "ui-monospace", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; overflow-x: clip; overflow-y: visible; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block; vertical-align: middle; line-height: 1;
+    }
+    html.dark body { background-color: #0f141c; color: #f0f4f9; }
+  </style>
+</head>
+<body class="bg-surface dark:bg-[#0f141c] text-on-surface dark:text-[#f0f4f9] font-body antialiased min-h-screen pb-28 lg:pb-12">
+
+  <!-- Toast -->
+  <div id="v2Toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] bg-inverse-surface dark:bg-[#1e293b] text-white px-4 py-2.5 rounded-full shadow-lg text-xs font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-2 border border-white/10">
+    <span class="material-symbols-outlined text-[16px] text-tertiary-fixed">check_circle</span>
+    <span id="v2ToastMsg">تم النسخ</span>
+  </div>
+
+  <!-- ================= DESKTOP SIDEBAR (lg+) ================= -->
+  <aside class="hidden lg:flex fixed left-0 top-0 h-full w-64 bg-surface-container-low dark:bg-[#131924] border-r border-outline-variant/30 dark:border-[#2e3d56] z-50 flex-col justify-between py-6 px-4" dir="ltr">
+    <div class="flex flex-col gap-6">
+      <a href="/index.html" class="flex items-center gap-3 px-2">
+        <img src="/assets/aistudio/screen_7392185d.png" alt="YamliMobile Logo" class="w-9 h-9 rounded-xl shadow-sm object-cover bg-white shrink-0" />
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-headline text-lg font-bold text-on-surface dark:text-white leading-none">YamliMobile</span>
+          </div>
+          <span class="text-[11px] font-medium text-primary dark:text-blue-400 mt-0.5">Browser Extension</span>
+        </div>
+      </a>
+      <nav class="flex flex-col gap-1">
+        <a href="/index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">translate</span>
+          <span class="text-sm font-medium">Transliterate / Editor</span>
+        </a>
+        <a href="/dictionary.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">menu_book</span>
+          <span class="text-sm font-medium">Dictionary</span>
+        </a>
+        <a href="/cheat-sheet.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">tag</span>
+          <span class="text-sm font-medium">Franco Cheat Sheet</span>
+        </a>
+        <a href="/extension.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-primary-container/70 dark:bg-blue-600/20 text-on-primary-container dark:text-blue-300 font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[20px]">extension</span>
+          <span class="text-sm">Browser Extension</span>
+        </a>
+        <a href="/settings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span class="text-sm font-medium">Settings</span>
+        </a>
+        <a href="/support.html" data-donate-cta="sidebar" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-orange-500">favorite</span>
+          <span class="text-sm font-medium">Support / Donate</span>
+        </a>
+      </nav>
+    </div>
+    <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant/40 dark:border-[#2e3d56]">
+      <div class="flex items-center justify-between px-3 py-1.5 text-on-surface-variant dark:text-slate-400">
+        <span class="text-xs font-medium uppercase tracking-wider">Text Size</span>
+        <div class="inline-flex items-center gap-0.5 bg-surface-container dark:bg-[#1c2637] p-0.5 rounded-lg" role="group" aria-label="Page text size">
+          <button type="button" data-text-size-btn="normal" onclick="setPageTextSize('normal')" class="px-2 py-1 rounded-md text-[11px] font-bold transition-colors">A</button>
+          <button type="button" data-text-size-btn="large" onclick="setPageTextSize('large')" class="px-2 py-1 rounded-md text-xs font-bold transition-colors">A+</button>
+          <button type="button" data-text-size-btn="xlarge" onclick="setPageTextSize('xlarge')" class="px-2 py-1 rounded-md text-[13px] font-bold transition-colors">A++</button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between px-3 py-2 text-on-surface-variant dark:text-slate-400">
+        <span class="text-xs font-medium uppercase tracking-wider">Theme Mode</span>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded-lg bg-surface-container dark:bg-[#1c2637] text-primary dark:text-amber-400">
+          <span data-theme-icon class="material-symbols-outlined text-[18px]">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= TOP APP BAR ================= -->
+  <header class="fixed top-0 left-0 lg:left-64 right-0 z-50 flex items-center justify-between px-4 lg:px-8 h-16 bg-surface/90 dark:bg-[#0f141c]/90 backdrop-blur-xl border-b border-surface-container dark:border-[#222d40]">
+    <div class="flex items-center gap-3">
+      <a href="/settings.html" aria-label="الرجوع إلى الإعدادات" class="w-10 h-10 flex items-center justify-center rounded-lg text-primary dark:text-blue-400 hover:bg-surface-container dark:hover:bg-[#182030] transition-colors">
+        <span class="material-symbols-outlined text-2xl transform rtl:rotate-180">arrow_back</span>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <img alt="YamliMobile Logo" class="w-8 h-8 rounded-lg shadow-sm object-cover bg-white p-0.5 border border-outline-variant/40" src="/assets/aistudio/screen_7392185d.png" />
+        <h1 class="font-headline text-lg md:text-xl font-bold tracking-tight text-on-surface dark:text-white">إضافة المتصفح لكل تبويب</h1>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button id="themeToggle" type="button" onclick="toggleTheme()" class="w-9 h-9 rounded-lg bg-surface-container-low dark:bg-amber-500/15 text-on-surface-variant dark:text-amber-400 border border-transparent dark:border-amber-500/30 flex items-center justify-center">
+        <span id="themeIcon" class="text-[15px]">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="lg:pl-64 pt-20 px-4 space-y-6 max-w-3xl mx-auto">
+
+    <!-- Hero & Direct Download -->
+    <section class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-6 shadow-sm border border-outline-variant/35 dark:border-[#2e3d56] space-y-4">
+      <div class="space-y-2">
+        <p class="text-xs font-medium text-on-surface-variant dark:text-slate-400">
+          Chrome · Edge · Brave · Arc · Manifest V3
+        </p>
+        <h2 class="font-headline text-2xl font-bold text-on-surface dark:text-white leading-snug" style="text-wrap: balance;">
+          الكتابة العربية في أي موقع، بزر تشغيل وإيقاف مستقل لكل تبويب
+        </h2>
+        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+          بضغطة واحدة على أيقونة الإضافة في شريط المتصفح (أو اختصار <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-surface-container dark:bg-[#131924]">Alt+Y</span>)، يتحول التبويب الحالي إلى <strong>ON</strong> وتعمل جميع حقول الإدخال فيه (<span class="font-mono text-xs">input</span>، <span class="font-mono text-xs">textarea</span>، <span class="font-mono text-xs">contenteditable</span>) بمحرك يملي، بينما تبقى بقية التبويبات <strong>OFF</strong> تماماً دون أي تدخل.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="/yamlimobile-extension.zip" download="yamlimobile-extension.zip" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dim text-white text-sm font-bold shadow-sm transition-colors">
+          <span class="material-symbols-outlined text-[20px]">download</span>
+          <span>تحميل الإضافة (ZIP)</span>
+        </a>
+        <a href="#live-tab-simulator" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-surface-container border border-outline-variant/40 dark:border-[#2e3d56] text-on-surface dark:text-slate-200 text-sm font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[18px]">play_circle</span>
+          <span>تجربة محاكي التبويبات أدناه</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3-Step Installation -->
+    <section class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-6 shadow-sm border border-outline-variant/35 dark:border-[#2e3d56] space-y-4">
+      <h3 class="font-headline text-lg font-bold text-on-surface dark:text-white">طريقة التثبيت في المتصفح (3 خطوات)</h3>
+      <ol class="space-y-3 text-sm text-on-surface-variant dark:text-slate-300">
+        <li class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-lg bg-primary/10 dark:bg-blue-500/20 text-primary dark:text-blue-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <div>
+            حمّل ملف <span class="font-mono text-xs font-semibold text-on-surface dark:text-white">yamlimobile-extension.zip</span> وفك الضغط عنه في مجلد على جهازك (أو استخدم مجلد <span class="font-mono text-xs font-semibold">extension/</span> مباشرة من المستودع).
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-lg bg-primary/10 dark:bg-blue-500/20 text-primary dark:text-blue-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <div>
+            افتح <button type="button" onclick="copyExtensionsUrl()" class="font-mono text-xs font-bold text-primary dark:text-blue-400 underline">chrome://extensions</button> في متصفحك، ثم فعّل خيار <strong>وضع المطور (Developer mode)</strong> في أعلى الصفحة.
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-lg bg-primary/10 dark:bg-blue-500/20 text-primary dark:text-blue-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div>
+            اضغط <strong>تحميل إضافة غير محزمة (Load unpacked)</strong> واختر مجلد الإضافة، ثم ثبّت أيقونة YamliMobile في الشريط العلوي. ضغطة واحدة على أي تبويب تشغّله (<span class="font-mono text-xs text-tertiary dark:text-emerald-400 font-bold">ON</span>)، وضغطة أخرى توقفه (<span class="font-mono text-xs font-bold">OFF</span>).
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Live Per-Tab ON/OFF Interactive Simulator -->
+    <section id="live-tab-simulator" class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-6 shadow-sm border border-outline-variant/35 dark:border-[#2e3d56] space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-headline text-lg font-bold text-on-surface dark:text-white">محاكي التبويبات المستقلة (تجربة حية)</h3>
+          <p class="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5">بدّل بين التبويبين وشغّل الزر لكل تبويب على حدة ثم اكتب باللاتينية واضغط Space</p>
+        </div>
+
+        <!-- Toolbar ON/OFF Button for the active simulated tab -->
+        <button id="simToggleBtn" type="button" onclick="toggleSimActiveTab()" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border text-xs font-bold transition-all min-h-[40px]">
+          <img src="/assets/aistudio/screen_7392185d.png" alt="" class="w-5 h-5 rounded-md object-cover bg-white" />
+          <span id="simToggleLabel">YamliMobile: OFF</span>
+        </button>
+      </div>
+
+      <!-- Simulated Browser Tabs -->
+      <div class="flex items-center gap-1 p-1 bg-surface-container-low dark:bg-[#131924] rounded-xl border border-outline-variant/25 dark:border-[#2e3d56]" role="tablist" aria-label="Simulated browser tabs">
+        <button type="button" role="tab" data-sim-tab="tab1" onclick="selectSimTab('tab1')" class="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-colors">
+          <span>تبويب 1 · بريد وبحث</span>
+          <span id="tab1StateText" class="font-mono text-[11px]">OFF</span>
+        </button>
+        <button type="button" role="tab" data-sim-tab="tab2" onclick="selectSimTab('tab2')" class="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-colors">
+          <span>تبويب 2 · نموذج عام</span>
+          <span id="tab2StateText" class="font-mono text-[11px]">OFF</span>
+        </button>
+      </div>
+
+      <!-- Tab 1 Panel -->
+      <div id="simPanel-tab1" class="space-y-3 pt-1">
+        <div>
+          <label for="simTab1Input" class="block text-xs font-semibold text-on-surface-variant dark:text-slate-300 mb-1.5">حقل نصي مفرد (Input)</label>
+          <input id="simTab1Input" type="text" placeholder="اكتب مثلاً: marhaban bikum" class="w-full rounded-xl border border-outline-variant/50 dark:border-[#2e3d56] bg-surface-container-low/60 dark:bg-[#131924] px-3.5 py-2.5 text-sm text-on-surface dark:text-white focus:border-primary focus:ring-primary" />
+        </div>
+        <div>
+          <label for="simTab1Textarea" class="block text-xs font-semibold text-on-surface-variant dark:text-slate-300 mb-1.5">مربع نص متعدد الأسطر (Textarea)</label>
+          <textarea id="simTab1Textarea" rows="3" placeholder="جرّب: ahlan ya sadiqi shukran" class="w-full rounded-xl border border-outline-variant/50 dark:border-[#2e3d56] bg-surface-container-low/60 dark:bg-[#131924] px-3.5 py-2.5 text-sm text-on-surface dark:text-white focus:border-primary focus:ring-primary"></textarea>
+        </div>
+      </div>
+
+      <!-- Tab 2 Panel -->
+      <div id="simPanel-tab2" class="hidden space-y-3 pt-1">
+        <div>
+          <label for="simTab2Input" class="block text-xs font-semibold text-on-surface-variant dark:text-slate-300 mb-1.5">حقل بحث مستقل (Tab 2 Input)</label>
+          <input id="simTab2Input" type="search" placeholder="هذا التبويب منفصل في حالته (ON/OFF)" class="w-full rounded-xl border border-outline-variant/50 dark:border-[#2e3d56] bg-surface-container-low/60 dark:bg-[#131924] px-3.5 py-2.5 text-sm text-on-surface dark:text-white focus:border-primary focus:ring-primary" />
+        </div>
+        <div>
+          <span class="block text-xs font-semibold text-on-surface-variant dark:text-slate-300 mb-1.5">محرر غني (ContentEditable — مثل Gmail و WhatsApp Web)</span>
+          <div id="simTab2Editable" contenteditable="true" role="textbox" aria-multiline="true" class="min-h-[84px] rounded-xl border border-outline-variant/50 dark:border-[#2e3d56] bg-surface-container-low/60 dark:bg-[#131924] px-3.5 py-2.5 text-sm text-on-surface dark:text-white focus:outline-none focus:ring-2 focus:ring-primary"></div>
+        </div>
+      </div>
+
+      <!-- Floating Suggestion Preview inside Simulator -->
+      <div id="simSuggestBar" class="hidden flex-wrap items-center gap-1.5 pt-2 border-t border-outline-variant/20 dark:border-[#222d40]">
+        <span class="text-[11px] font-semibold text-tertiary dark:text-emerald-400">اقتراحات التبويب النشط:</span>
+        <div id="simSuggestChips" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= BOTTOM MOBILE NAV (< lg) ================= -->
+  <nav class="lg:hidden fixed bottom-0 w-full z-50 pb-safe bg-surface/90 dark:bg-[#0f141c]/95 backdrop-blur-xl border-t border-surface-container dark:border-[#222d40]" dir="ltr">
+    <div class="flex items-center justify-around h-16 px-1 max-w-md mx-auto">
+      <a href="/index.html" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400">
+        <span class="material-symbols-outlined text-[22px]">edit_note</span>
+        <span class="text-[10px] mt-0.5 font-label">المحرر</span>
+      </a>
+      <a href="/dictionary.html" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400">
+        <span class="material-symbols-outlined text-[22px]">menu_book</span>
+        <span class="text-[10px] mt-0.5 font-label">المعجم</span>
+      </a>
+      <a href="/cheat-sheet.html" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400">
+        <span class="material-symbols-outlined text-[22px]">tag</span>
+        <span class="text-[10px] mt-0.5 font-label">الفرانكو</span>
+      </a>
+      <a href="/settings.html" class="flex flex-col items-center justify-center w-14 h-14 text-primary dark:text-blue-400 font-bold">
+        <span class="material-symbols-outlined text-[22px]">settings</span>
+        <span class="text-[10px] mt-0.5 font-label">الإعدادات</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function() {
+      var tabStates = { tab1: true, tab2: false };
+      var activeTab = 'tab1';
+      var activeTokenInfo = null;
+      var activeCandidates = [];
+
+      window.copyExtensionsUrl = function() {
+        if (window.YamliV2) {
+          window.YamliV2.copyToClipboard('chrome://extensions', 'تم نسخ chrome://extensions — الصقه في شريط العنوان');
+        }
+      };
+
+      function syncSimUI() {
+        var on = Boolean(tabStates[activeTab]);
+        var btn = document.getElementById('simToggleBtn');
+        var lbl = document.getElementById('simToggleLabel');
+        if (btn && lbl) {
+          lbl.textContent = on ? 'YamliMobile: ON' : 'YamliMobile: OFF';
+          btn.className = on
+            ? 'inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-emerald-600/40 bg-emerald-600 text-white text-xs font-bold transition-all min-h-[40px] shadow-sm'
+            : 'inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-outline-variant/50 dark:border-[#2e3d56] bg-surface-container-low dark:bg-[#131924] text-on-surface-variant dark:text-slate-300 text-xs font-bold transition-all min-h-[40px]';
+        }
+
+        ['tab1', 'tab2'].forEach(function(id) {
+          var tabBtn = document.querySelector('[data-sim-tab="' + id + '"]');
+          var stateSpan = document.getElementById(id + 'StateText');
+          var panel = document.getElementById('simPanel-' + id);
+          var isSelected = id === activeTab;
+          var isOn = Boolean(tabStates[id]);
+
+          if (stateSpan) {
+            stateSpan.textContent = isOn ? 'ON' : 'OFF';
+            stateSpan.className = isOn
+              ? 'font-mono text-[11px] text-tertiary dark:text-emerald-400'
+              : 'font-mono text-[11px] text-on-surface-variant dark:text-slate-500';
+          }
+          if (tabBtn) {
+            tabBtn.className = isSelected
+              ? 'flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-bold bg-white dark:bg-[#182030] text-on-surface dark:text-white shadow-sm transition-colors'
+              : 'flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-on-surface-variant dark:text-slate-400 transition-colors';
+          }
+          if (panel) {
+            panel.classList.toggle('hidden', !isSelected);
+          }
+        });
+
+        if (!on) {
+          hideSimSuggestions();
+        }
+      }
+
+      window.selectSimTab = function(tabId) {
+        activeTab = tabId === 'tab2' ? 'tab2' : 'tab1';
+        hideSimSuggestions();
+        syncSimUI();
+      };
+
+      window.toggleSimActiveTab = function() {
+        tabStates[activeTab] = !tabStates[activeTab];
+        syncSimUI();
+        if (window.YamliV2) {
+          window.YamliV2.showToast(
+            tabStates[activeTab]
+              ? 'تم تشغيل المحرك في ' + (activeTab === 'tab1' ? 'تبويب 1' : 'تبويب 2')
+              : 'تم إيقاف المحرك في ' + (activeTab === 'tab1' ? 'تبويب 1' : 'تبويب 2')
+          );
+        }
+      };
+
+      function hideSimSuggestions() {
+        activeTokenInfo = null;
+        activeCandidates = [];
+        var bar = document.getElementById('simSuggestBar');
+        var chips = document.getElementById('simSuggestChips');
+        if (bar) bar.classList.add('hidden');
+        if (chips) chips.textContent = '';
+      }
+
+      function getFieldTabId(el) {
+        if (!el) return null;
+        if (el.id && el.id.indexOf('simTab1') === 0) return 'tab1';
+        if (el.id && el.id.indexOf('simTab2') === 0) return 'tab2';
+        return null;
+      }
+
+      function extractToken(el) {
+        if (!el) return null;
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+          var pos = typeof el.selectionStart === 'number' ? el.selectionStart : el.value.length;
+          var before = el.value.slice(0, pos);
+          var m = before.match(/([A-Za-z0-9']+)$/);
+          if (!m || !/[A-Za-z]/.test(m[1])) return null;
+          return { kind: 'input', el: el, token: m[1], start: pos - m[1].length, end: pos };
+        }
+        if (el.isContentEditable) {
+          var sel = window.getSelection();
+          if (!sel || !sel.isCollapsed || !sel.focusNode || sel.focusNode.nodeType !== 3) return null;
+          var offset = sel.focusOffset;
+          var tBefore = sel.focusNode.nodeValue.slice(0, offset);
+          var cm = tBefore.match(/([A-Za-z0-9']+)$/);
+          if (!cm || !/[A-Za-z]/.test(cm[1])) return null;
+          return { kind: 'ce', el: el, node: sel.focusNode, token: cm[1], start: offset - cm[1].length, end: offset };
+        }
+        return null;
+      }
+
+      function commitSimChoice(choice, appendSpace) {
+        if (!activeTokenInfo) return;
+        var insert = choice + (appendSpace ? ' ' : '');
+        var info = activeTokenInfo;
+        if (info.kind === 'input') {
+          var val = info.el.value;
+          info.el.value = val.slice(0, info.start) + insert + val.slice(info.end);
+          var p = info.start + insert.length;
+          info.el.setSelectionRange(p, p);
+          info.el.setAttribute('dir', 'auto');
+        } else if (info.kind === 'ce') {
+          var sel = window.getSelection();
+          var range = document.createRange();
+          range.setStart(info.node, info.start);
+          range.setEnd(info.node, info.end);
+          sel.removeAllRanges();
+          sel.addRange(range);
+          document.execCommand('insertText', false, insert);
+          info.el.setAttribute('dir', 'auto');
+        }
+        hideSimSuggestions();
+      }
+
+      function handleSimInput(el) {
+        var tabId = getFieldTabId(el);
+        if (!tabId || !tabStates[tabId]) {
+          hideSimSuggestions();
+          return;
+        }
+        var info = extractToken(el);
+        if (!info || !window.YamliV2) {
+          hideSimSuggestions();
+          return;
+        }
+        activeTokenInfo = info;
+        var list = window.YamliV2.getSuggestionsForWord(info.token).map(function(x) { return x.ar; });
+        if (list.indexOf(info.token) === -1) list.push(info.token);
+        activeCandidates = list;
+
+        var bar = document.getElementById('simSuggestBar');
+        var chips = document.getElementById('simSuggestChips');
+        chips.textContent = '';
+        list.forEach(function(word, idx) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = idx === 0
+            ? 'px-3 py-1 rounded-lg bg-primary text-white text-sm font-bold font-arabic'
+            : 'px-3 py-1 rounded-lg bg-surface-container dark:bg-[#131924] text-on-surface dark:text-slate-200 text-sm font-semibold font-arabic border border-outline-variant/30 dark:border-[#2e3d56]';
+          b.textContent = word;
+          b.addEventListener('mousedown', function(ev) {
+            ev.preventDefault();
+            commitSimChoice(word, false);
+          });
+          chips.appendChild(b);
+        });
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+      }
+
+      function attachSimulator() {
+        var root = document.getElementById('live-tab-simulator');
+        if (!root) return;
+        root.addEventListener('input', function(e) {
+          handleSimInput(e.target);
+        });
+        root.addEventListener('keydown', function(e) {
+          var tabId = getFieldTabId(e.target);
+          if (!tabId || !tabStates[tabId]) return;
+          if (e.key === ' ' && activeTokenInfo && activeCandidates.length) {
+            e.preventDefault();
+            commitSimChoice(activeCandidates[0], true);
+          } else if (e.key === 'Escape') {
+            hideSimSuggestions();
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        syncSimUI();
+        attachSimulator();
+      });
+    })();
+  </script>
+</body>
+</html>

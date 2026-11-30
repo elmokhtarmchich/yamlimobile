@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v21';
+const CACHE_VERSION = 'v23';
 const PRECACHE_NAME = `yamli-pro-core-${CACHE_VERSION}`;
 const RUNTIME_ASSETS_CACHE = `yamli-pro-assets-${CACHE_VERSION}`;
 const FONTS_CACHE = `yamli-pro-fonts-${CACHE_VERSION}`;
@@ -20,6 +20,7 @@ const PRECACHE_URLS = [
   '/settings.html',
   '/support.html',
   '/grants-brief.html',
+  '/extension.html',
   '/contact.html',
   '/return-policy/',
   '/return-policy/index.html',
