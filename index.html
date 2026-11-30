@@ -133,7 +133,14 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* Keep Yamli's floating popup readable above modals on dark and light modes */
+    /* Hide Yamli API floating purple icon & tips chrome while keeping candidate dropdown styled */
+    .yamliapi_settingsDiv,
+    .yamliapi_settingsDiv * {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
     .yamliapi_menuPanel, .yamliapi_menuContent {
       z-index: 90 !important;
       border-radius: 10px !important;
@@ -141,6 +148,7 @@
     }
     #textbox_id_1 {
       min-height: 170px;
+      scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 8.5rem);
       border: none !important;
       outline: none !important;
       box-shadow: none !important;
@@ -152,6 +160,7 @@
       transition: max-height 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     #editorCardSection {
+      scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 4.75rem);
       transition: margin-top 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 280ms ease;
     }
     body.editor-focused #engineStatusSection {
@@ -162,16 +171,28 @@
       pointer-events: none;
     }
     body.editor-focused #editorCardSection {
-      margin-top: 0 !important;
+      position: relative;
+      z-index: 40;
+      margin-top: env(safe-area-inset-top, 0px) !important;
       border-color: rgba(49, 93, 169, 0.45);
       box-shadow: 0 12px 36px rgba(49, 93, 169, 0.14);
+    }
+    @media (min-width: 1024px) {
+      body.editor-focused #editorCardSection {
+        margin-top: 0 !important;
+      }
     }
     html.dark body.editor-focused #editorCardSection {
       border-color: rgba(96, 165, 250, 0.5);
       box-shadow: 0 12px 36px rgba(15, 23, 42, 0.55);
     }
     body.editor-focused #textbox_id_1 {
-      min-height: 210px;
+      min-height: 135px;
+    }
+    @media (min-width: 640px) {
+      body.editor-focused #textbox_id_1 {
+        min-height: 210px;
+      }
     }
     html.dark body {
       background-color: #0f141c;
@@ -295,7 +316,7 @@
 
   <!-- ================= MOBILE TOP BAR (< lg) ================= -->
   <header class="lg:hidden fixed top-0 w-full z-50 pt-safe bg-surface/90 dark:bg-[#0f141c]/90 backdrop-blur-xl border-b border-surface-container dark:border-[#222d40] shadow-[0_1px_12px_rgba(49,93,169,0.06)]">
-    <div class="h-16 px-3.5 flex items-center justify-between gap-2">
+    <div class="h-16 px-3.5 flex items-center justify-between gap-2" dir="ltr">
       <!-- Logo & Brand Identity -->
       <a href="/index.html" class="flex items-center gap-2.5 shrink-0" dir="ltr">
         <div class="relative w-9 h-9 rounded-xl overflow-hidden shadow-sm ring-1 ring-black/5 dark:ring-amber-500/30 shrink-0 bg-white flex items-center justify-center">
@@ -312,30 +333,11 @@
 
       <!-- Mobile Action Items -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Translate Target Dropdown Toggle -->
-        <div class="relative">
-          <button id="mobileLangToggleBtn" type="button" onclick="toggleLanguageMenu()" class="h-8 px-2 rounded-lg bg-surface-container dark:bg-[#182030] hover:bg-surface-container-high dark:hover:bg-[#222d40] text-primary dark:text-blue-400 font-semibold text-[11px] flex items-center gap-1 transition-colors border border-outline-variant/30 dark:border-[#2e3d56]" title="لغة الترجمة">
-            <span class="material-symbols-outlined text-[15px]">translate</span>
-            <span id="mobileLangCode">EN</span>
-            <span class="material-symbols-outlined text-[12px] opacity-70">expand_more</span>
-          </button>
-        </div>
-
-        <!-- Dark/Light Toggle -->
-        <button id="themeToggle" type="button" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي" class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-amber-500/15 hover:bg-surface-container dark:hover:bg-amber-500/25 text-on-surface-variant dark:text-amber-400 border border-transparent dark:border-amber-500/30 flex items-center justify-center transition-colors" title="تبديل المظهر">
-          <span id="themeIcon" class="text-[14px]">🌙</span>
-        </button>
-
         <!-- Donate CTA -->
         <a href="/support.html" data-donate-cta="mobile-header" class="h-8 px-2.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-[11px] flex items-center gap-1 shadow-xs active:scale-95 transition-all" title="تبرع لدعم يملي">
           <span class="material-symbols-outlined text-[14px]">favorite</span>
           <span class="hidden sm:inline">تبرع</span>
         </a>
-
-        <!-- Share Button -->
-        <button type="button" onclick="shareEditorText()" aria-label="مشاركة" class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#182030] hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 border border-transparent dark:border-[#2e3d56] flex items-center justify-center transition-colors">
-          <span class="material-symbols-outlined text-[17px]">share</span>
-        </button>
 
         <!-- Settings link -->
         <a href="/settings.html" aria-label="الإعدادات" class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#182030] hover:bg-surface-container dark:hover:bg-[#222d40] text-on-surface-variant dark:text-slate-300 border border-transparent dark:border-[#2e3d56] flex items-center justify-center transition-colors">
@@ -416,7 +418,7 @@
               </div>
             </div>
           </div>
-          <span id="yamliApiBadge" class="text-[11px] font-semibold text-primary dark:text-blue-400 bg-surface-container-low dark:bg-[#222d40] px-2.5 py-1 rounded-lg border border-outline-variant/30 dark:border-[#2e3d56]">يملي مفعل</span>
+          <span id="yamliApiBadge" class="text-[11px] font-semibold text-primary dark:text-blue-400 bg-surface-container-low dark:bg-[#222d40] px-2.5 py-1 rounded-lg border border-outline-variant/30 dark:border-[#2e3d56]">محرك ذكي نشط</span>
         </div>
 
         <!-- Desktop Workspace Mode Controls -->
@@ -774,24 +776,24 @@
           </button>
         </div>
 
-        <!-- Ad Blocker Advisory Card -->
+        <!-- Dual Engine & Privacy Card -->
         <div class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-5 border border-outline-variant/30 dark:border-[#2e3d56] shadow-sm flex flex-col justify-between gap-3">
           <div>
-            <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 mb-2">
-              <span class="material-symbols-outlined text-[20px]">warning</span>
-              <h3 class="text-sm font-bold">هام ⚠ ملاحظة التوافق</h3>
+            <div class="flex items-center gap-2 text-tertiary dark:text-emerald-400 mb-2">
+              <span class="material-symbols-outlined text-[20px]">bolt</span>
+              <h3 class="text-sm font-bold">التحويل التلقائي والخصوصية الكاملة</h3>
             </div>
             <p class="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed">
-              إذا لم تشتغل أداة يملي بظهور أيقونة يملي البنفسجية وتحول الكتابة من اليمين إلى اليسار، المرجو إيقاف تفعيل <strong class="font-mono text-on-surface dark:text-white">"Ad Blocker"</strong> مؤقتاً. هذا الموقع لا يحتوي على أية برمجيات خبيثة أو ضارة، كما يتوفر المحرك المحلي كبديل فوري دائماً.
+              يعمل المحرر بمحرك تحويل ثنائي تلقائي (سحابي + محلي أوفلاين) دون أية إضافات مزعجة أو تتبع. اكتب بالفرانكو واضغط <strong class="font-mono text-on-surface dark:text-white">Space</strong> أو اختر من شريط الاقتراحات لتحويل الكلمات فوراً إلى العربية مع حفظ نصوصك على جهازك فقط.
             </p>
           </div>
           <details class="rounded-xl bg-surface-container-low dark:bg-[#131924] p-3 border border-outline-variant/25 dark:border-[#2e3d56]">
             <summary class="text-xs font-bold text-primary dark:text-blue-400 cursor-pointer flex items-center justify-between list-none">
-              <span>كيفية إيقاف مانع الإعلانات</span>
+              <span>إرشادات سريعة لأفضل دقة</span>
               <span class="material-symbols-outlined text-[16px]">expand_more</span>
             </summary>
             <p class="text-[11px] text-on-surface-variant dark:text-slate-400 mt-2 leading-relaxed">
-              لا يستطيع الموقع إيقاف مانع الإعلانات تلقائياً. افتح إعدادات المتصفح أو إضافة الحجب، اسمح لهذا الموقع، ثم أعد تحميل الصفحة.
+              استخدم أرقام الفرانكو (<span class="font-mono">2, 3, 5, 6, 7, 8, 9</span>) للحروف العربية الخاصة، أو انتقل إلى <a href="/cheat-sheet.html" class="underline text-primary dark:text-blue-400 font-semibold">دليل الفرانكو الشامل</a> ووضع العرض الثنائي على الحاسوب لتحرير أسرع.
             </p>
           </details>
         </div>
@@ -802,12 +804,12 @@
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2">
             <span class="w-2 h-5 rounded-full bg-primary dark:bg-blue-400"></span>
-            <h2 class="text-lg sm:text-xl font-bold font-headline text-on-surface dark:text-white">من هو يملي موبايل 🟐</h2>
+            <h2 class="text-lg sm:text-xl font-bold font-headline text-on-surface dark:text-white">عن منصة YamliMobile Pro</h2>
           </div>
           <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-surface-container-low dark:bg-[#131924] text-on-surface-variant dark:text-slate-300">YamliMobile Core v2.0</span>
         </div>
         <p class="text-xs sm:text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
-          يتيح يملي موبايل للمستخدمين الكتابة باللغة العربية بدون لوحة مفاتيح عربية، من داخل متصفح الويب الخاص بهم وخاصةً على الهواتف الذكية. تعتمد هذه التقنية على محرك التحويل الحرفي في الوقت الفعلي والذي يحول الكلمات المكتوبة بأحرف لاتينية إلى أقرب ما يعادلها باللغة العربية. تعتمد هذه الخدمة على محرك يملي عربي، وهو محرك بحث يركز على تقديم نتائج بحث أكثر صلة لاستعلام عربي من خلال توسيعه ليشمل التمثيلات اللاتينية الأكثر استخدامًا. يمكن للمستخدم أيضاً من خلال هذه الخدمة أن يقوم بنسخ، لصق، حذف، البحث على جوجل، الترجمة عبر DeepL، ومشاركة النص عبر التطبيقات.
+          تُتيح منصة <strong class="font-mono text-on-surface dark:text-white">YamliMobile</strong> الكتابة باللغة العربية بدقة وسرعة من أي هاتف أو متصفح لا يحتوي على لوحة مفاتيح عربية، عبر تحويل الحروف اللاتينية والأرقام الصوتية (الفرانكو) فوراً إلى العربية الفصحى واللهجات الدارجة. تضم المنصة محركاً احتياطياً يعمل دون إنترنت، ومعجماً تفاعلياً للجذور، ودليل الفرانكو الشامل، وترجمة فورية عبر <strong class="font-mono text-on-surface dark:text-white">DeepL</strong>، إضافة إلى خطوط عربية أصيلة مرتكزة على خط أميري وأدوات النسخ والمشاركة والبحث السريع.
         </p>
       </section>
 
@@ -1009,9 +1011,10 @@
           settingsLinkColor: '#315da9'
         })) {
           Yamli.yamlify('textbox_id_1', {
-            settingsPlacement: 'inside',
-            showTutorialLink: true,
-            showDirectionLink: true
+            settingsPlacement: 'hide',
+            showTutorialLink: false,
+            showDirectionLink: false,
+            showReportWord: false
           });
           yamliExternalReady = true;
         }
@@ -1029,8 +1032,8 @@
           if (badge) badge.textContent = 'وضع أوفلاين نشط';
           if (sub) sub.textContent = 'لا يوجد اتصال — المحرك المحلي والخطوط المخبأة جاهزة';
         } else if (yamliExternalReady) {
-          if (badge) badge.textContent = 'يملي متصل + أوفلاين';
-          if (sub) sub.textContent = 'محرك يملي الرسمي نشط مع النسخة الاحتياطية المحلية';
+          if (badge) badge.textContent = 'متصل + أوفلاين';
+          if (sub) sub.textContent = 'محرك التحويل السحابي والمحلي جاهز للكتابة الفورية';
         } else {
           if (badge) badge.textContent = 'المحرك المحلي نشط';
           if (sub) sub.textContent = 'جاهز للتحويل الفوري محلياً بدون قيود';
@@ -1205,10 +1208,31 @@
 
       // Editor Focus / Slide-Up Mode when the user starts using it
       var editorCardSection = document.getElementById('editorCardSection');
+      var mobileHeaderEl = document.querySelector('header.lg\\:hidden');
       var exitEditorFocusBtn = document.getElementById('exitEditorFocusBtn');
       var isEditorFocused = false;
+      var pendingFocusUntil = 0;
+
+      function keepEditorCardBelowHeader() {
+        if (window.innerWidth >= 1024 || !editorCardSection) return;
+        var headerRect = mobileHeaderEl ? mobileHeaderEl.getBoundingClientRect() : null;
+        var headerHeight = mobileHeaderEl ? mobileHeaderEl.offsetHeight : 64;
+        var headerBottom = headerRect ? headerRect.bottom : 64;
+        var vpOffsetTop = (window.visualViewport && typeof window.visualViewport.offsetTop === 'number') ? window.visualViewport.offsetTop : 0;
+        var minSafeTop = Math.max(headerBottom, vpOffsetTop + headerHeight) + 10;
+        var cardRect = editorCardSection.getBoundingClientRect();
+        if (cardRect.top < minSafeTop) {
+          var nextTop = Math.max(0, window.scrollY + (cardRect.top - minSafeTop));
+          try {
+            window.scrollTo({ top: nextTop, behavior: 'instant' });
+          } catch (_) {
+            window.scrollTo(0, nextTop);
+          }
+        }
+      }
 
       window.enterEditorFocusMode = function() {
+        pendingFocusUntil = Date.now() + 900;
         if (!isEditorFocused) {
           isEditorFocused = true;
           document.body.classList.add('editor-focused');
@@ -1217,7 +1241,11 @@
             exitEditorFocusBtn.classList.add('flex');
           }
         }
-        if (window.scrollY > 12) {
+        if (window.innerWidth < 1024) {
+          keepEditorCardBelowHeader();
+          setTimeout(keepEditorCardBelowHeader, 120);
+          setTimeout(keepEditorCardBelowHeader, 350);
+        } else if (window.scrollY > 12) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       };
@@ -1225,6 +1253,7 @@
       window.exitEditorFocusMode = function() {
         if (!isEditorFocused) return;
         isEditorFocused = false;
+        pendingFocusUntil = 0;
         document.body.classList.remove('editor-focused');
         if (exitEditorFocusBtn) {
           exitEditorFocusBtn.classList.add('hidden');
@@ -1232,7 +1261,16 @@
         }
       };
 
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', function() {
+          if (isEditorFocused && Date.now() <= pendingFocusUntil) {
+            keepEditorCardBelowHeader();
+          }
+        });
+      }
+
       editor.addEventListener('pointerdown', window.enterEditorFocusMode);
+      editor.addEventListener('focus', window.enterEditorFocusMode);
       editor.addEventListener('input', function() {
         window.enterEditorFocusMode();
         refreshEditorState();
@@ -1243,6 +1281,7 @@
       // Split View live input sync
       if (splitInput) {
         splitInput.addEventListener('pointerdown', window.enterEditorFocusMode);
+        splitInput.addEventListener('focus', window.enterEditorFocusMode);
         splitInput.addEventListener('input', function() {
           if (!window.YamliV2) return;
           window.enterEditorFocusMode();
@@ -1755,9 +1794,10 @@
         try {
           if (typeof Yamli === 'object' && typeof Yamli.yamlify === 'function') {
             Yamli.yamlify('searchModalInput', {
-              settingsPlacement: 'inside',
+              settingsPlacement: 'hide',
               showTutorialLink: false,
-              showDirectionLink: true
+              showDirectionLink: false,
+              showReportWord: false
             });
             searchYamlified = true;
           }

@@ -327,7 +327,7 @@
       <div class="flex items-center justify-between py-2">
         <div class="max-w-[80%]">
           <span class="text-xs font-bold text-on-surface dark:text-white block">المحرك الاحتياطي أوفلاين (Offline Fallback)</span>
-          <span class="text-[11px] text-on-surface-variant dark:text-slate-400">تفعيل التحويل الصوتي المحلي عند ضعف الاتصال أو تفعيل مانع الإعلانات.</span>
+          <span class="text-[11px] text-on-surface-variant dark:text-slate-400">تفعيل التحويل الصوتي المحلي الفوري عند ضعف الاتصال أو تعذر الوصول للخادم الخارجي.</span>
         </div>
         <label class="relative inline-flex items-center cursor-pointer">
           <input id="toggleOfflineEngine" type="checkbox" class="sr-only peer" />
@@ -422,7 +422,11 @@
 
     <!-- About -->
     <section class="bg-surface-container-lowest dark:bg-[#182030] rounded-2xl p-5 shadow-sm border border-outline-variant/35 dark:border-[#2e3d56] space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+        <button type="button" onclick="shareApp()" class="p-2.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-surface-container border border-outline-variant/30 dark:border-[#2e3d56] text-xs font-semibold text-primary dark:text-blue-400 flex items-center justify-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-base">share</span>
+          <span>مشاركة التطبيق</span>
+        </button>
         <a href="/cheat-sheet.html" class="p-2.5 rounded-xl bg-surface-container-low dark:bg-[#131924] hover:bg-surface-container border border-outline-variant/30 dark:border-[#2e3d56] text-xs font-semibold text-primary dark:text-blue-400 flex items-center justify-center gap-1.5">
           <span class="material-symbols-outlined text-base">auto_stories</span>
           <span>دليل الفرانكو</span>
@@ -520,6 +524,19 @@
         } catch (e) {}
         updateCounts();
         if (window.YamliV2) window.YamliV2.showToast('تم مسح السجل والمفضلة بنجاح');
+      };
+
+      window.shareApp = function() {
+        var shareUrl = window.location.origin + '/';
+        if (navigator.share) {
+          navigator.share({
+            title: 'YamliMobile Pro',
+            text: 'اكتب بالعربية بدون كيبورد عربي مع YamliMobile Pro',
+            url: shareUrl
+          }).catch(function() {});
+        } else if (window.YamliV2) {
+          window.YamliV2.copyToClipboard(shareUrl, 'تم نسخ رابط التطبيق للمشاركة');
+        }
       };
 
       document.addEventListener('DOMContentLoaded', function() {

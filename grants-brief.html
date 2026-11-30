@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>YamliMobile Pro — الملف التعريفي للمنح والشراكات المؤسسية (GCC Institutional Brief)</title>
+  <meta name="description" content="ملف مؤسسي ثنائي اللغة للوزارات والمجامع اللغوية وصناديق الابتكار في الإمارات وقطر والسعودية والكويت والبحرين لدعم مشروع يملي موبايل." />
+  <meta name="theme-color" content="#f9f9ff" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="/images/favicon/favicon.ico" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preload" href="/font/ioskeley/IoskeleyMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/font/ioskeley/IoskeleyMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/font/ioskeley/IoskeleyMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts.css?v=4" />
+
+  <script src="/theme.js?v=7"></script>
+  <script src="/v2-core.js?v=6" defer></script>
+  <script src="/stripe-config.js?v=6" defer></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f9f9ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f1f3ff",
+            "surface-container": "#e9edff",
+            "surface-container-high": "#e0e8ff",
+            "surface-container-highest": "#d8e2ff",
+            "on-surface": "#1f3256",
+            "on-surface-variant": "#4d5f86",
+            "inverse-surface": "#050e20",
+            "outline": "#687aa3",
+            "outline-variant": "#9fb2dd",
+            "primary": "#315da9",
+            "primary-dim": "#22519c",
+            "on-primary": "#f9f8ff",
+            "primary-container": "#a4c1ff",
+            "on-primary-container": "#003a80",
+            "secondary": "#3f6757",
+            "secondary-container": "#cefbe6",
+            "on-secondary-container": "#3a6252",
+            "tertiary": "#006d49",
+            "tertiary-fixed": "#8bf8c3",
+            "background": "#f9f9ff"
+          },
+          fontFamily: {
+            headline: ["Hanken Grotesk", "Hanken Grotesk Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "serif"],
+            display: ["Hanken Grotesk", "Hanken Grotesk Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "serif"],
+            body: ["IoskeleyMono", "IoskeleyMono Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "ui-monospace", "monospace"],
+            label: ["IoskeleyMono", "IoskeleyMono Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "ui-monospace", "monospace"],
+            sans: ["Inter", "Inter Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "sans-serif"],
+            arabic: ["Amiri", "Scheherazade New", "Noto Naskh Arabic", "serif"],
+            mono: ["IoskeleyMono", "IoskeleyMono Fallback", "Amiri", "Scheherazade New", "Noto Naskh Arabic", "ui-monospace", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; overflow-x: clip; overflow-y: visible; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block; vertical-align: middle; line-height: 1;
+    }
+    html.dark body { background-color: #0f141c; color: #f0f4f9; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @media print {
+      @page { size: A4; margin: 14mm 15mm; }
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      main {
+        padding-left: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-paper {
+        background: #ffffff !important;
+        border-color: #d1d5db !important;
+        box-shadow: none !important;
+        color: #111827 !important;
+      }
+      .print-muted {
+        color: #4b5563 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface dark:bg-[#0f141c] text-on-surface dark:text-[#f0f4f9] font-body antialiased min-h-screen pb-28 lg:pb-12">
+
+  <!-- Toast -->
+  <div id="v2Toast" class="print:hidden fixed top-20 left-1/2 -translate-x-1/2 z-[80] bg-inverse-surface dark:bg-[#1e293b] text-white px-4 py-2.5 rounded-full shadow-lg text-xs font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 -translate-y-2 border border-white/10">
+    <span class="material-symbols-outlined text-[16px] text-tertiary-fixed">check_circle</span>
+    <span id="v2ToastMsg">تم التحديث</span>
+  </div>
+
+  <!-- ================= DESKTOP SIDEBAR (lg+) ================= -->
+  <aside class="print:hidden hidden lg:flex fixed left-0 top-0 h-full w-64 bg-surface-container-low dark:bg-[#131924] border-r border-outline-variant/30 dark:border-[#2e3d56] z-50 flex-col justify-between py-6 px-4" dir="ltr">
+    <div class="flex flex-col gap-6">
+      <a href="/index.html" class="flex items-center gap-3 px-2">
+        <img src="/assets/aistudio/screen_7392185d.png" alt="YamliMobile Logo" class="w-9 h-9 rounded-xl shadow-sm object-cover bg-white shrink-0" />
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-headline text-lg font-bold text-on-surface dark:text-white leading-none">YamliMobile</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white">PRO</span>
+          </div>
+          <span class="text-[11px] font-medium text-primary dark:text-blue-400 mt-0.5">Web &amp; Mobile v2.0</span>
+        </div>
+      </a>
+      <nav class="flex flex-col gap-1">
+        <a href="/index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">translate</span>
+          <span class="text-sm font-medium">Transliterate / Editor</span>
+        </a>
+        <a href="/dictionary.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">menu_book</span>
+          <span class="text-sm font-medium">Dictionary</span>
+        </a>
+        <a href="/cheat-sheet.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">tag</span>
+          <span class="text-sm font-medium">Franco Cheat Sheet</span>
+        </a>
+        <a href="/settings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-[#1c2637] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+          <span class="text-sm font-medium">Settings</span>
+        </a>
+        <a href="/support.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-primary-container/70 dark:bg-blue-600/20 text-on-primary-container dark:text-blue-300 font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-orange-500">favorite</span>
+          <span class="text-sm">Support / Grants</span>
+        </a>
+      </nav>
+    </div>
+    <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant/40 dark:border-[#2e3d56]">
+      <div class="flex items-center justify-between px-3 py-1.5 text-on-surface-variant dark:text-slate-400">
+        <span class="text-xs font-medium uppercase tracking-wider">Text Size</span>
+        <div class="inline-flex items-center gap-0.5 bg-surface-container dark:bg-[#1c2637] p-0.5 rounded-lg" role="group" aria-label="Page text size">
+          <button type="button" data-text-size-btn="normal" onclick="setPageTextSize('normal')" title="Standard text size (100%)" class="px-2 py-1 rounded-md text-[11px] font-bold transition-colors">A</button>
+          <button type="button" data-text-size-btn="large" onclick="setPageTextSize('large')" title="Large text size (112.5%)" class="px-2 py-1 rounded-md text-xs font-bold transition-colors">A+</button>
+          <button type="button" data-text-size-btn="xlarge" onclick="setPageTextSize('xlarge')" title="Extra large text size (125%)" class="px-2 py-1 rounded-md text-[13px] font-bold transition-colors">A++</button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between px-3 py-2 text-on-surface-variant dark:text-slate-400">
+        <span class="text-xs font-medium uppercase tracking-wider">Theme Mode</span>
+        <button type="button" onclick="toggleTheme()" class="p-1.5 rounded-lg bg-surface-container dark:bg-[#1c2637] text-primary dark:text-amber-400">
+          <span data-theme-icon class="material-symbols-outlined text-[18px]">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= TOP APP BAR ================= -->
+  <header class="print:hidden fixed top-0 left-0 lg:left-64 right-0 z-50 h-16 px-4 lg:px-8 flex items-center justify-between bg-surface/90 dark:bg-[#0f141c]/90 backdrop-blur-xl border-b border-surface-container dark:border-[#222d40]">
+    <div class="flex items-center gap-2.5">
+      <a href="/support.html#institutional-grants" aria-label="الرجوع إلى صفحة الدعم والمنح" class="w-9 h-9 flex items-center justify-center rounded-lg text-primary dark:text-blue-400 hover:bg-surface-container dark:hover:bg-[#182030] transition-colors">
+        <span class="material-symbols-outlined text-2xl transform rtl:rotate-180">arrow_back</span>
+      </a>
+      <img src="/assets/aistudio/screen_7392185d.png" alt="YamliMobile Logo" class="w-8 h-8 rounded-xl shadow-sm object-cover bg-white border border-outline-variant/40" />
+      <span class="font-headline text-sm sm:text-base font-bold text-on-surface dark:text-white whitespace-nowrap">الملف المؤسسي للمنح والشراكات</span>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" onclick="window.print()" class="h-9 px-3.5 rounded-lg bg-primary dark:bg-blue-600 text-white text-xs font-bold flex items-center gap-1.5 hover:opacity-95 transition-opacity whitespace-nowrap">
+        <span class="material-symbols-outlined text-[16px]">print</span>
+        <span>طباعة / حفظ PDF</span>
+      </button>
+      <button id="themeToggle" type="button" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي" class="w-9 h-9 rounded-lg bg-surface-container-low dark:bg-amber-500/15 text-on-surface-variant dark:text-amber-400 border border-transparent dark:border-amber-500/30 flex items-center justify-center">
+        <span id="themeIcon" class="text-[15px]">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN INSTITUTIONAL BRIEF ================= -->
+  <main class="lg:pl-64 pt-20 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto space-y-6">
+
+      <!-- Document Header Banner -->
+      <section class="print-paper rounded-2xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/40 dark:border-[#2e3d56] p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-outline-variant/30 dark:border-[#2e3d56]">
+          <div class="flex items-center gap-3.5">
+            <img src="/assets/aistudio/screen_7392185d.png" alt="YamliMobile" class="w-12 h-12 rounded-2xl bg-white p-1 border border-outline-variant/30 shrink-0" />
+            <div>
+              <div class="text-xs font-mono text-on-surface-variant dark:text-slate-400 print-muted">
+                YamliMobile Pro · Institutional Partnership &amp; Grant Brief · 2026
+              </div>
+              <h1 class="text-xl sm:text-2xl font-bold font-headline text-on-surface dark:text-white mt-0.5">
+                مذكرة الشراكة والمنح لدعم اللغة العربية الرقمية في دول الخليج
+              </h1>
+            </div>
+          </div>
+          <div class="text-xs font-mono text-on-surface-variant dark:text-slate-400 print-muted sm:text-left shrink-0" dir="ltr">
+            <div>Contact: support@yamlimobile.com</div>
+            <div>Web: https://yamlimobile.com</div>
+          </div>
+        </div>
+
+        <!-- 01. Executive Summary AR + EN -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div class="space-y-2.5" dir="rtl">
+            <h2 class="text-sm font-bold text-primary dark:text-blue-400">01. الملخص التنفيذي</h2>
+            <p class="text-xs sm:text-sm leading-relaxed text-on-surface dark:text-slate-200">
+              يعتمد ملايين المستخدمين في العالم العربي اليوم على لوحات المفاتيح اللاتينية، كما يواجه أبناء الجاليات والمغتربون في الدول الغربية والأجنبية صعوبة في كتابة العربية والتواصل بها. تُمكّن منصة <strong>YamliMobile</strong> هذه الفئات من الكتابة بالعربية الفصحى واللهجات فوراً دون لوحة مفاتيح عربية، كما توفر حلاً قابلاً للتكامل البرمجي (Web Widget / SDK) داخل المواقع الحكومية والمؤسسية والبوابات التعليمية.
+            </p>
+          </div>
+          <div class="space-y-2.5 md:border-r md:border-outline-variant/25 dark:md:border-[#2e3d56] md:pr-6" dir="ltr">
+            <h2 class="text-sm font-bold font-mono text-primary dark:text-blue-400">01. Executive Summary</h2>
+            <p class="text-xs sm:text-sm leading-relaxed text-on-surface dark:text-slate-200 !font-mono">
+              Most users across the Arab world today rely on Latin keyboards daily, while second-generation sons and daughters of immigrants in Western countries often lack Arabic typing skills altogether. YamliMobile bridges this gap with real-time phonetic transliteration, offline PWA support, and an embeddable Web Widget ready for integration into government portals, ministries, and institutional websites.
+            </p>
+          </div>
+        </div>
+
+        <!-- Operational Action Strip (hidden on print) -->
+        <div class="print:hidden pt-3 border-t border-outline-variant/25 dark:border-[#2e3d56] flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-on-surface-variant dark:text-slate-400">
+            جاهز للإرفاق مع طلبات المنح في الإمارات وقطر والسعودية والكويت والبحرين
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="window.print()" class="h-10 px-4 rounded-xl bg-primary dark:bg-blue-600 text-white text-xs font-bold flex items-center gap-1.5 hover:opacity-95 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+              <span>حفظ كملف PDF / طباعة</span>
+            </button>
+            <button type="button" onclick="copyBriefUrl()" class="h-10 px-4 rounded-xl bg-surface-container dark:bg-[#222d40] text-on-surface dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 hover:bg-surface-container-high whitespace-nowrap">
+              <span class="material-symbols-outlined text-[16px]">link</span>
+              <span>نسخ رابط الملف</span>
+            </button>
+            <a href="/support.html#institutional-inquiry" class="h-10 px-4 rounded-xl bg-secondary-container dark:bg-emerald-950/60 text-on-secondary-container dark:text-emerald-300 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[16px]">mail</span>
+              <span>طلب فاتورة أو منحة رسمية</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. GCC Strategic Alignment Matrix -->
+      <section class="print-paper print-break-avoid rounded-2xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/40 dark:border-[#2e3d56] p-6 sm:p-8 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-base font-bold font-headline text-on-surface dark:text-white">
+            02. التوافق الاستراتيجي مع أولويات المؤسسات والوزارات الخليجية
+          </h2>
+          <p class="text-xs text-on-surface-variant dark:text-slate-400 mt-1 print-muted">
+            مجالات التقاطع المباشر مع برامج دعم اللغة العربية، التعليم الرقمي، والذكاء الاصطناعي في دول مجلس التعاون
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-outline-variant/40 dark:border-[#2e3d56] text-on-surface-variant dark:text-slate-400 print-muted">
+                <th class="py-2.5 px-3 font-bold">الدولة / State</th>
+                <th class="py-2.5 px-3 font-bold">الأولوية الوطنية ومسار المنح</th>
+                <th class="py-2.5 px-3 font-bold">أثر YamliMobile المباشر</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/20 dark:divide-[#222d40]">
+              <tr>
+                <td class="py-3 px-3 font-bold text-on-surface dark:text-white whitespace-nowrap">الإمارات (UAE)</td>
+                <td class="py-3 px-3 text-on-surface-variant dark:text-slate-300">إثراء المحتوى الرقمي العربي، اللغويات الحاسوبية، والمنح الثقافية والابتكار الرقمي</td>
+                <td class="py-3 px-3 text-on-surface-variant dark:text-slate-300">تسهيل إنتاج النص العربي الصحيح رقمياً ودمج الخط العربي الكلاسيكي (أميري) عبر الويب والهاتف</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold text-on-surface dark:text-white whitespace-nowrap">السعودية (KSA)</td>
+                <td class="py-3 px-3 text-on-surface-variant dark:text-slate-300">رؤية 2030، حوسبة اللغة العربية، النشر الرقمي وتقنيات الثقافة والذكاء الاصطناعي</td>
+                <td class="py-3 px-3 text-on-surface-variant dark:text-slate-300">تطوير محرك تحويل صوتي محلي (Offline Engine) ومعاجم لهجات وفصحى تخدم الملايين مجاناً</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold text-on-surface dark:text-white whitespace-nowrap">قطر (Qatar)</td>
+                <td class="py-3 px-3 text-on-surface-variant dark:text-slate-300">تعزيز حضور اللغة العربية وتقنيات التعليم (EdTech) والبحث التطبيقي</td>
+                <td class="py-3 px-3 text-on-surface-variant dark:text-slate-300">تمكين الطلبة والناطقين بغير العربية ومستخدمي الأجهزة غير المعربة من الكتابة الفورية</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold text-on-surface dark:text-white whitespace-nowrap">الكويت (Kuwait)</td>
+                <td class="py-3 px-3 text-on-surface-variant dark:text-slate-300">دعم المشاريع التقنية التطبيقية، التراث الثقافي الرقمي، واقتصاد المعرفة</td>
+                <td class="py-3 px-3 text-on-surface-variant dark:text-slate-300">تطبيق ويب تقدمي (PWA) خفيف يعمل دون إنترنت مع أدوات تعليمية ومعجم جذور</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold text-on-surface dark:text-white whitespace-nowrap">البحرين (Bahrain)</td>
+                <td class="py-3 px-3 text-on-surface-variant dark:text-slate-300">التحول الرقمي، الحلول البرمجية المفتوحة والوصول الشامل للخدمات الرقمية</td>
+                <td class="py-3 px-3 text-on-surface-variant dark:text-slate-300">منصة خالية من الإعلانات تحفظ خصوصية المستخدم بالكامل دون تتبع تجاري</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 03. Sponsorship Tiers & Transparent Budget Allocation -->
+      <section class="print-paper print-break-avoid rounded-2xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/40 dark:border-[#2e3d56] p-6 sm:p-8 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-base font-bold font-headline text-on-surface dark:text-white">
+            03. مسارات الرعاية المؤسسية وتوزيع الميزانية التشغيلية
+          </h2>
+          <p class="text-xs text-on-surface-variant dark:text-slate-400 mt-1 print-muted">
+            تُوجّه المنح بالكامل لتغطية تكاليف الخوادم والترجمة والتطوير والتوعية التعليمية دون إعلانات
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-outline-variant/35 dark:border-[#2e3d56] p-4 space-y-2">
+            <div class="text-xs font-mono text-primary dark:text-blue-400 font-bold tabular-nums">$2,500 / Year</div>
+            <h3 class="text-sm font-bold text-on-surface dark:text-white">رعاية الاستضافة والترجمة</h3>
+            <p class="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed">
+              تغطية البنية السحابية، اسم النطاق، شهادات الأمان، وواجهات الترجمة الفورية (DeepL Worker) لمدة عام كامل مع ذكر الجهة الداعمة في صفحة الرعاة.
+            </p>
+          </div>
+          <div class="rounded-xl border border-outline-variant/35 dark:border-[#2e3d56] p-4 space-y-2">
+            <div class="text-xs font-mono text-primary dark:text-blue-400 font-bold tabular-nums">$10,000 / Grant</div>
+            <h3 class="text-sm font-bold text-on-surface dark:text-white">منحة البحث والمعجم واللهجات</h3>
+            <p class="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed">
+              توسيع محرك التحويل أوفلاين ليشمل المفردات الخليجية والأكاديمية، تطوير لوحة مفاتيح أندرويد المرافقة، وإطلاق دليل تعليمي تفاعلي لمتعلمي العربية.
+            </p>
+          </div>
+          <div class="rounded-xl border border-outline-variant/35 dark:border-[#2e3d56] p-4 space-y-2">
+            <div class="text-xs font-mono text-primary dark:text-blue-400 font-bold">Custom MOU</div>
+            <h3 class="text-sm font-bold text-on-surface dark:text-white">التكامل مع المواقع الحكومية والمؤسسية</h3>
+            <p class="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed">
+              تضمين محرك الكتابة الصوتية كإضافة خفيفة (Web Widget / SDK) داخل بوابات الوزارات، الخدمات الإلكترونية، الجامعات، والمكتبات لخدمة المراجعين والمغتربين الذين يستخدمون لوحة مفاتيح لاتينية.
+            </p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto pt-2">
+          <table class="w-full text-right border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-outline-variant/40 dark:border-[#2e3d56] text-on-surface-variant dark:text-slate-400 print-muted">
+                <th class="py-2 px-3 font-bold">البند التشغيلي / Cost Category</th>
+                <th class="py-2 px-3 font-bold">النسبة</th>
+                <th class="py-2 px-3 font-bold">الغرض التفصيلي</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/20 dark:divide-[#222d40]">
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-on-surface dark:text-white">الخوادم، الشبكة وواجهات الترجمة (Cloud &amp; DeepL API)</td>
+                <td class="py-2.5 px-3 font-mono font-bold tabular-nums">40%</td>
+                <td class="py-2.5 px-3 text-on-surface-variant dark:text-slate-300">استضافة Cloudflare Workers، رسوم النطاقات، وسعة الترجمة الفورية المجانية للزوار</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-on-surface dark:text-white">التكامل الحكومي وحزمة SDK وتطبيق أندرويد (Gov Widget &amp; NLP)</td>
+                <td class="py-2.5 px-3 font-mono font-bold tabular-nums">35%</td>
+                <td class="py-2.5 px-3 text-on-surface-variant dark:text-slate-300">تطوير إضافة التكامل لمواقع الوزارات والمؤسسات، القواميس المحلية، ولوحة مفاتيح أندرويد</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-on-surface dark:text-white">حملات الوصول للجاليات وأبناء المغتربين (Diaspora &amp; Youth Reach)</td>
+                <td class="py-2.5 px-3 font-mono font-bold tabular-nums">15%</td>
+                <td class="py-2.5 px-3 text-on-surface-variant dark:text-slate-300">إيصال المنصة للطلبة وأبناء المهاجرين في الغرب ومستخدمي لوحات المفاتيح اللاتينية في العالم العربي</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-on-surface dark:text-white">الأمان والخصوصية والتوثيق المؤسسي (Compliance)</td>
+                <td class="py-2.5 px-3 font-mono font-bold tabular-nums">10%</td>
+                <td class="py-2.5 px-3 text-on-surface-variant dark:text-slate-300">تدقيق الحماية، إبقاء المنصة خالية من التتبع، وإعداد تقارير الأثر الدورية</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04. Governance & Contact -->
+      <section class="print-paper print-break-avoid rounded-2xl bg-surface-container-lowest dark:bg-[#182030] border border-outline-variant/40 dark:border-[#2e3d56] p-6 sm:p-8 shadow-sm space-y-3">
+        <h2 class="text-base font-bold font-headline text-on-surface dark:text-white">
+          04. الخصوصية، الجاهزية المؤسسية، وآلية التواصل الرسمي
+        </h2>
+        <p class="text-xs sm:text-sm leading-relaxed text-on-surface-variant dark:text-slate-300">
+          تلتزم منصة YamliMobile بمعيار <strong>Zero-Log Local Privacy</strong>؛ إذ تُحفظ نصوص المستخدم وتفضيلاته محلياً داخل متصفحه فقط دون شبكات إعلانية أو بيع للبيانات. للجهات والمؤسسات الراغبة في الرعاية أو تقديم منحة أو طلب مذكرة تفاهم (MOU) أو فاتورة رسمية للتحويل البنكي، يُرجى التواصل مباشرة عبر البريد الرسمي <span class="font-mono text-primary dark:text-blue-400">support@yamlimobile.com</span> أو تعبئة نموذج الشراكات في <a href="/support.html#institutional-inquiry" class="underline text-primary dark:text-blue-400 font-semibold">صفحة الدعم والمنح</a>.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= BOTTOM MOBILE NAV (< lg) ================= -->
+  <nav class="print:hidden lg:hidden fixed bottom-0 w-full z-50 pb-safe bg-surface/90 dark:bg-[#0f141c]/95 backdrop-blur-xl border-t border-surface-container dark:border-[#222d40]" dir="ltr">
+    <div class="flex items-center justify-around h-16 px-1 max-w-md mx-auto">
+      <a href="/index.html" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400">
+        <span class="material-symbols-outlined text-[22px]">edit_note</span>
+        <span class="text-[10px] mt-0.5 font-label">المحرر</span>
+      </a>
+      <a href="/dictionary.html" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400">
+        <span class="material-symbols-outlined text-[22px]">menu_book</span>
+        <span class="text-[10px] mt-0.5 font-label">المعجم</span>
+      </a>
+      <a href="/support.html" class="flex flex-col items-center justify-center w-14 h-14 text-primary dark:text-blue-400 font-bold">
+        <span class="material-symbols-outlined text-[22px]">volunteer_activism</span>
+        <span class="text-[10px] mt-0.5 font-label">الدعم</span>
+      </a>
+      <a href="/settings.html" class="flex flex-col items-center justify-center w-14 h-14 text-on-surface-variant dark:text-slate-400">
+        <span class="material-symbols-outlined text-[22px]">settings</span>
+        <span class="text-[10px] mt-0.5 font-label">الإعدادات</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    function copyBriefUrl() {
+      if (window.YamliV2) {
+        window.YamliV2.copyToClipboard(window.location.href, 'تم نسخ رابط الملف المؤسسي');
+      }
+    }
+  </script>
+</body>
+</html>
